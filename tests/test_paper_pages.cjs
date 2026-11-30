@@ -27,7 +27,7 @@ test("paper pages survive direct requests and contain only the selected paper's 
     const papers = [{ arxivId, title: "Curve <risk>", authors: ["A & B"], schedulerRating: 8, schedulerRatingScale: 10, schedulerSummary: "日本語の概要" },
       { arxivId: "2610.12346", title: "Another paper", authors: [], schedulerSummary: "別の内容" }];
     const source = lang => ["## 1. Curve", "**[arXiv:" + arxivId + "](https://arxiv.org/abs/" + arxivId + ")**", "### " + (lang === "en" ? "Assessment" : "判定結果"),
-      "| Stage | Score |", "| --- | --- |", "| PDF | 8 |", "", "Alpha is $\\alpha$.", "## 2. Another paper", "Other paper's private phrase"].join("\n");
+      "| Stage | Score |", "| --- | --- |", "| PDF | 8 |", "", "Alpha is $\\alpha$.", "$$", "\\beta^2", "$$", "## 2. Another paper", "Other paper's private phrase"].join("\n");
     const filename = editionId + ".json";
     records.push({ editionId, date: "2026-10-01", path: filename, kind });
     write("archive/" + filename, { papers, sourceText: source("ja") });
@@ -48,7 +48,8 @@ test("paper pages survive direct requests and contain only the selected paper's 
     assert.equal(doc.querySelectorAll("section.detail-review").length, 2);
     for (const r of records) {
       const review = doc.getElementById(r.editionId);
-      assert.ok(review.querySelector("math"));
+      assert.ok(review.querySelector('math[display="inline"]'));
+      assert.ok(review.querySelector('math[display="block"]'));
       assert.ok(review.querySelector("table tbody"));
       assert.equal(review.querySelector("h3").textContent, language === "en" ? "Assessment" : "判定結果");
       const editionLink = new URL(review.querySelector(".detail-edition-link").href);

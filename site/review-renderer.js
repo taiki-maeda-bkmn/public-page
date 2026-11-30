@@ -125,9 +125,9 @@
 
   function appendSourcePre(parent, value, equation) {
     if (equation) {
-      var math = math && math.render(value, true, document);
-      if (math) {
-        parent.appendChild(math);
+      var displayMath = math && math.render(value, true, document);
+      if (displayMath) {
+        parent.appendChild(displayMath);
         return;
       }
     }
