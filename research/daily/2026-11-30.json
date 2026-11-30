@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 2,
+  "reportKind": "daily",
+  "reportDate": "2026-11-30",
+  "generatedAt": "2026-11-30T12:49:04Z",
+  "status": "UPDATE_CONFIRMED",
+  "message": "arXiv batch 2026-11-30 was confirmed with 2 relevant paper(s).",
+  "expectedBatchDate": "2026-11-30",
+  "observedBatchDate": "2026-11-30",
+  "periodStart": null,
+  "periodEnd": null,
+  "papers": [
+    {
+      "metadata": {
+        "arxivId": "2611.36234v1",
+        "title": "Calibration of the Hull-White One-Factor Model for amortizing Bermudan swaptions: How much calibration is actually necessary?",
+        "authors": [
+          "Kamil Domagała"
+        ],
+        "submittedDate": "2026-11-26",
+        "updatedDate": "2026-11-26",
+        "categories": [
+          "q-fin.CP",
+          "q-fin.PR"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "interest_rate_models",
+        "summary": "元本が逓減するバミューダン・スワップションについて、Hull–White 1因子モデルの較正銘柄をどこまで減らせるかを検証した。ユーロ市場データを使った実験では、すべての行使日に合わせて較正するよりも、ストライク別のボラティリティと元本返済予定を反映する銘柄を選ぶ方が、評価額を左右した。",
+        "mainResult": "各行使日に対応する欧州型と同じマネーネスの元本一定スワップションを使う「Local Bullet Core」では、較正銘柄を15本に絞っても、全銘柄使用時との価格差が当初元本の1 bp未満だった割合は年次行使で95.6%、四半期行使で95.8%だった。平均較正時間はそれぞれ54%、92%短縮した。別の実験では、Hagan法の中間較正を欧州型価格の上界で置き換えると、平均較正時間が70%短縮し、バミューダン価格の差は94.1%のケースで1.5 bp未満、最大でも3.47 bpだった。一方、較正方法そのものを変えた比較では、3 bp未満で一致する割合が、固定テナーのグローバル較正と上界法では6.9%、二つのバスケット法では99.2%だった。",
+        "practicalApplication": "同様のユーロ建て商品の評価では、最初と最後の行使日を残し、その間から均等に選んだ計15本を、全銘柄較正に代わる候補として検証できる。元本逓減を反映する場合は、複製バスケットの欧州型オプション価格の合計を較正目標に使えば、行使日ごとの中間モデルを省ける。残差の大きかった長期テナー、特に銘柄削減では初回行使までが短い取引を優先して従来法と照合するのが有用である。",
+        "methodology": "2021年12月から2025年11月の€STR割引曲線、3・6か月EURIBOR予測曲線、ユーロのノーマル・ボラティリティ・キューブを使用した。ランダム生成した商品群に過去の評価日を割り当て、銘柄数の検証には年次・四半期行使を各1,000件、上界の検証には欧州型10,000件とバミューダン型1,000件、7種類の較正方法の比較には別のバミューダン型1,000件を用いた。主モデルは平均回帰速度を3%に固定し、区分一定のボラティリティを逐次較正して、Crank–Nicolson法で行使価値と継続価値を比較した。Hagan法が複製バスケットに合わせて中間モデルの平均回帰速度を較正するのに対し、上界法は、各構成スワップを個別に行使できるオプションの方が、一括行使より不利にならないことを利用する。",
+        "limitations": "元本逓減型バミューダンの市場価格を継続的に観測できないため、測ったのは手法間の一致度であり、市場価格に対する正確さやヘッジ性能ではない。15本という目安はLocal Bullet Coreで得たもので、対象もユーロ、年率1～5%の規則的な元本返済、固定平均回帰速度の1因子モデルに限られる。上界は欧州型の較正目標に対するもので、最終的なバミューダン価格の誤差保証ではない。報告された時間短縮率も評価処理全体ではなく較正部分の値である。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "較正銘柄を減らす判断と、スマイルや元本返済予定を無視する判断を区別し、それぞれの価格への影響を同じ元本基準で示した点が有用である。ユーロ金利デリバティブの評価実装やモデル検証に、速度改善の候補と重点的に再検証すべき取引条件の両方を提示している。",
+        "tags": [
+          "Hull–White 1因子モデル",
+          "バミューダン・スワップション",
+          "元本逓減スワップ",
+          "較正銘柄の選定",
+          "バスケット複製",
+          "欧州型価格の上界",
+          "ボラティリティ・スマイル",
+          "ユーロ金利"
+        ],
+        "english": {
+          "classification": "interest_rate_models",
+          "summary": "The paper tests how far the calibration set for the Hull–White one-factor model can be reduced when pricing amortizing Bermudan swaptions. In experiments using euro market data, valuations depended more on selecting instruments that reflected strike-specific volatility and the amortization schedule than on calibrating at every exercise date.",
+          "mainResult": "Under Local Bullet Core, which uses constant-notional swaptions matching the moneyness of the European at each exercise date, reducing the set to 15 instruments kept prices within 1 bp of initial notional of the full-set valuation in 95.6% of annual-exercise cases and 95.8% of quarterly-exercise cases. Mean calibration time fell by 54% and 92%, respectively. In a separate experiment, replacing Hagan’s intermediate calibrations with European price upper bounds reduced mean calibration time by 70%. Bermudan prices differed by less than 1.5 bp in 94.1% of cases, with a maximum difference of 3.47 bp. Changing the calibration method itself had a different effect: agreement within 3 bp was 6.9% between global fixed-tenor calibration and the upper-bound method, versus 99.2% between the two basket methods.",
+          "practicalApplication": "For comparable euro products, desks can test a 15-instrument alternative to full-set calibration by retaining the first and last exercises and spacing the remaining selections evenly between them. To reflect amortization, the sum of European option prices on the replicating basket components can serve as the calibration target, removing the need for an intermediate model at each selected exercise. Comparisons against the original method are most useful for long tenors, where discrepancies were larger, particularly for trades with short first expiries when reducing the instrument count.",
+          "methodology": "The study used €STR discounting curves, three- and six-month EURIBOR projection curves, and a euro normal-volatility cube from December 2021 through November 2025. Historical valuation dates were assigned to groups of randomly generated contracts. The instrument-count test used 1,000 annual- and 1,000 quarterly-exercise Bermudans; the upper-bound test used 10,000 Europeans and 1,000 Bermudans; and a separate 1,000 Bermudans were used to compare seven calibration methods. The main model fixed mean reversion at 3%, fitted piecewise-constant volatility sequentially, and used Crank–Nicolson to compare exercise and continuation values. Hagan’s method fits an intermediate model’s mean reversion to the replicating basket. The upper-bound method instead uses the fact that separate exercise rights on the component swaps are worth at least as much as a single right to exercise them together.",
+          "limitations": "Amortizing Bermudan market prices are not consistently observable, so the study measures agreement between methods, not market pricing accuracy or hedge performance. The 15-instrument result was obtained with Local Bullet Core, and the tests were limited to euro contracts with regular annual amortization of 1–5% and a one-factor pricing model with fixed mean reversion. The upper bound applies to the European calibration target; it does not guarantee an error bound for the final Bermudan price. The reported time savings are for calibration, not the entire valuation process.",
+          "reason": "The paper distinguishes reducing the number of calibration instruments from discarding smile or amortization information, and measures the price impact of each decision on the same initial-notional basis. For euro rates pricing and model validation, it identifies both a practical way to reduce runtime and the trade characteristics that warrant closer benchmarking.",
+          "tags": [
+            "Hull–White one-factor model",
+            "Bermudan swaptions",
+            "Amortizing swaps",
+            "Calibration instrument selection",
+            "Basket replication",
+            "European price upper bounds",
+            "Volatility smile",
+            "Euro interest rates"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 727,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 781,
+          "estimatedCostUsd": 3.0534e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2611.36234v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 882,
+          "outputTokens": 852,
+          "reasoningTokens": 102,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1734,
+          "estimatedCostUsd": 0.000514,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2611.36234v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 40218,
+          "outputTokens": 2344,
+          "reasoningTokens": 321,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 40006,
+          "totalTokens": 42562,
+          "estimatedCostUsd": 0.495516,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 42,
+          "paperIds": [
+            "2611.36234v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2611.37691v1",
+        "title": "Disentangling the Impact of Contracts for Difference on Sequential Electricity Markets: An Iberian Case Study",
+        "authors": [
+          "Silke Johanndeiter",
+          "Ricardo Faia",
+          "Fernando Lezama",
+          "Zita Vale"
+        ],
+        "submittedDate": "2026-11-27",
+        "updatedDate": "2026-11-27",
+        "categories": [
+          "econ.GN"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "発電量に応じて精算する双方向の差金決済契約（CfD）が、イベリア電力市場の前日・日内オークションにどう影響するかを調べた研究。シミュレーションでは、日内価格を動かす主な要因は、風力事業者が日内の入札価格を変えることよりも、前日の約定量が変わり、日内で売れる余剰電力や不足を埋めるための買い注文量が変わることだった。参照価格の算定期間を延ばしても歪みは消えず、価格と出力抑制への影響の現れ方が変わる。",
+        "mainResult": "行使価格が20ユーロ/MWhの場合、年間の市場取引に伴う風力出力抑制は、基準ケースの6.89 TWhに対し、時間別参照で0.18 TWh、月次参照で22.08 TWh、年次参照で25.66 TWhだった。いずれのCfD設計でも、日内取引は前日段階で売れ残った電力の一部を吸収し、年間の抑制量を減らした。価格が基準ケースと異なる時間の割合は、日内のほうが前日より高い設計が9通り中8通りで、唯一の例外は年次参照・行使価格20ユーロ/MWh（日内44.82%、前日45.24%）だった。日内の年平均価格の差は最大でも1.53ユーロ/MWhだったが、個別時間の差は最大で上方に92.64ユーロ/MWh、下方に107.33ユーロ/MWhに達した。",
+        "practicalApplication": "契約設計の比較では、行使価格と参照期間を組み合わせて前日市場を清算し、その約定量を引き継いで日内の売買注文を組み直す必要がある。平均価格だけでなく、負価格の時間数、時間別の価格差、最終的な出力抑制量を比較すれば、風力事業者や調整力を提供するガス火力の価格リスクを評価しやすい。短期の価格シグナルを保つことが目的なら、実発電量に依存しない精算は比較対象になる。",
+        "methodology": "価格受容者である風力事業者の利潤から入札ルールを導出した。発電量が変わる日内の追加売りと買い戻しの判断基準は $c+r-S$（$c$ は限界発電費、$r$ は前日約定価格または予想参照価格、$S$ は行使価格）だが、予測不足分を補う買い注文の価格は予想インバランス価格で決まる。2025年のOMIE注文データ8,760時間分を使い、他主体の注文を固定して前日・日内の単一価格オークションを順に再清算した。過去注文の再現、風力が限界費用で入札する基準ケース、参照期間3通りと行使価格3水準を組み合わせた9ケースを比較した。",
+        "limitations": "対象はイベリア市場の1年と前日市場に続く1回の日内オークションで、追加の日内オークション、連続取引、系統混雑による出力抑制は含まない。日内予測は受渡時に正しいと仮定し、インバランス精算も簡略化している。基準ケースの平均価格は過去注文の再現値に近いが、日内取引量は再現値33.74 TWhに対し29.23 TWhにとどまる。風力以外の再入札、月次・年次参照価格の予想更新、長期投資の反応も扱わないため、数値は実際の制度変更の因果効果ではなく、条件付きの反実仮想である。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "先行するオークションの約定量が後続市場の需給曲線と清算価格をどう変えるかを、実注文に基づいて示した点で推薦する。特に、日内取引が年間の出力抑制を軽減することと、個別時間の日内価格が大きく動くことを区別できる。知見の直接の適用先は逐次型の電力オークションであり、連続板での執行や金利商品の価格付けではない。",
+        "tags": [
+          "電力市場のマイクロストラクチャー",
+          "逐次オークション",
+          "差金決済契約",
+          "前日・日内市場",
+          "注文データによる市場再現",
+          "風力の出力抑制",
+          "イベリア電力市場"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "The paper studies how two-way contracts for difference (CfDs) settled on actual generation affect Iberian day-ahead and intraday electricity auctions. In the simulations, intraday prices move mainly because day-ahead awards change how much surplus wind power remains to sell and how much generators must buy to cover shortfalls, rather than because generators change their intraday bid prices. Lengthening the reference-price period does not remove distortions; it changes how they appear in prices and curtailment.",
+          "mainResult": "At a strike of €20/MWh, annual market-based wind curtailment was 6.89 TWh in the baseline, compared with 0.18 TWh under hourly referencing, 22.08 TWh under monthly referencing, and 25.66 TWh under annual referencing. For every CfD design, intraday trading absorbed some energy left unsold day-ahead and reduced annual curtailment. Prices differed from baseline more often intraday than day-ahead in eight of nine designs. The exception was the €20/MWh annual-reference contract: 44.82% of hours intraday versus 45.24% day-ahead. The annual mean intraday price differed from baseline by at most €1.53/MWh, but individual hourly deviations reached €92.64/MWh upward and €107.33/MWh downward.",
+          "practicalApplication": "To compare contract designs, clear the day-ahead auction for each combination of strike and reference period, then rebuild intraday orders from the resulting awards. Comparing negative-price hours, hourly price deviations, and final curtailment alongside mean prices helps assess price exposure for wind generators and balancing providers such as gas plants. Settlement independent of actual generation is a useful comparator when preserving short-term price signals is the objective.",
+          "methodology": "The authors derive bidding rules from the profits of price-taking wind generators. For additional intraday sales and buy-backs that change generation, the threshold is $c+r-S$, where $c$ is marginal generation cost, $r$ is the cleared day-ahead price or expected reference price, and $S$ is the strike. A bid to cover a forecast shortfall is instead priced at the expected imbalance price. Using 8,760 hours of 2025 OMIE orders, the authors re-clear uniform-price day-ahead and intraday auctions in sequence while holding other participants’ orders fixed. They compare a historical order reconstruction, a marginal-cost wind bidding baseline, and nine combinations of three reference periods and three strikes.",
+          "limitations": "The model covers one Iberian market year and one intraday auction after day-ahead clearing. It excludes further intraday auctions, continuous trading, and congestion-driven curtailment. Intraday forecasts are assumed correct at delivery, and imbalance settlement is simplified. Baseline mean prices are close to those in the historical order reconstruction, but baseline intraday volume is 29.23 TWh versus 33.74 TWh in the reconstruction. Other participants do not rebid, monthly and annual reference-price expectations are not updated, and investment does not respond. The figures are therefore conditional counterfactuals, not causal estimates of an implemented policy change.",
+          "reason": "Recommended for showing, with historical orders, how awards in one auction change supply, demand, and clearing prices in the next. It usefully distinguishes two outcomes: intraday trading reduces annual curtailment even as individual intraday prices can move sharply. The findings apply directly to sequential power auctions, not to continuous order-book execution or rates pricing.",
+          "tags": [
+            "Electricity market microstructure",
+            "Sequential auctions",
+            "Contracts for difference",
+            "Day-ahead and intraday markets",
+            "Order-based market reconstruction",
+            "Wind curtailment",
+            "Iberian electricity market"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 756,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 810,
+          "estimatedCostUsd": 3.1752e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2611.37691v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 921,
+          "outputTokens": 908,
+          "reasoningTokens": 112,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1829,
+          "estimatedCostUsd": 0.000546,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2611.37691v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 34427,
+          "outputTokens": 2502,
+          "reasoningTokens": 462,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 34215,
+          "totalTokens": 36929,
+          "estimatedCostUsd": 0.443926,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 47,
+          "paperIds": [
+            "2611.37691v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 700,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 754,
+      "estimatedCostUsd": 2.94e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.34963v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 761,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 815,
+      "estimatedCostUsd": 3.1962e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35123v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 709,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 763,
+      "estimatedCostUsd": 2.9778e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35130v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 654,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 708,
+      "estimatedCostUsd": 2.7468e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35139v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 656,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 710,
+      "estimatedCostUsd": 2.7552e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35157v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 800,
+      "outputTokens": 720,
+      "reasoningTokens": 103,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1520,
+      "estimatedCostUsd": 0.00044,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35157v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 733,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 787,
+      "estimatedCostUsd": 3.0786e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35557v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 891,
+      "outputTokens": 957,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1848,
+      "estimatedCostUsd": 0.000568,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35557v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 2538,
+      "outputTokens": 1788,
+      "reasoningTokens": 177,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 2326,
+      "totalTokens": 4326,
+      "estimatedCostUsd": 0.096476,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "abstract_introduction",
+      "pdfPages": 71,
+      "paperIds": [
+        "2611.35557v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 763,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 817,
+      "estimatedCostUsd": 3.2046e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35740v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 913,
+      "outputTokens": 715,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1628,
+      "estimatedCostUsd": 0.000449,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35740v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 709,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 763,
+      "estimatedCostUsd": 2.9778e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.35922v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 658,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 712,
+      "estimatedCostUsd": 2.7636e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.36023v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 741,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 795,
+      "estimatedCostUsd": 3.1122e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.36154v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 548,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 602,
+      "estimatedCostUsd": 2.3016e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.36159v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 727,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 781,
+      "estimatedCostUsd": 3.0534e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.36234v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 882,
+      "outputTokens": 852,
+      "reasoningTokens": 102,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1734,
+      "estimatedCostUsd": 0.000514,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.36234v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 40218,
+      "outputTokens": 2344,
+      "reasoningTokens": 321,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 40006,
+      "totalTokens": 42562,
+      "estimatedCostUsd": 0.495516,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 42,
+      "paperIds": [
+        "2611.36234v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 573,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 627,
+      "estimatedCostUsd": 2.4066e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.36589v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 731,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 785,
+      "estimatedCostUsd": 3.0702e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.36701v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 970,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 1024,
+      "estimatedCostUsd": 4.074e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.36770v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 553,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 607,
+      "estimatedCostUsd": 2.3226e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37067v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 791,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 845,
+      "estimatedCostUsd": 3.3222e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37124v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 603,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 657,
+      "estimatedCostUsd": 2.5326e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37163v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 769,
+      "outputTokens": 677,
+      "reasoningTokens": 82,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1446,
+      "estimatedCostUsd": 0.000415,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37163v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 731,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 785,
+      "estimatedCostUsd": 3.0702e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37177v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 889,
+      "outputTokens": 832,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1721,
+      "estimatedCostUsd": 0.000505,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37177v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 27407,
+      "outputTokens": 2196,
+      "reasoningTokens": 336,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 27195,
+      "totalTokens": 29603,
+      "estimatedCostUsd": 0.361486,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 16,
+      "paperIds": [
+        "2611.37177v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 679,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 733,
+      "estimatedCostUsd": 2.8518e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37390v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 866,
+      "outputTokens": 717,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1583,
+      "estimatedCostUsd": 0.000445,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37390v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 609,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 663,
+      "estimatedCostUsd": 2.5578e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37536v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 729,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 783,
+      "estimatedCostUsd": 3.0618e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37645v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 756,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 810,
+      "estimatedCostUsd": 3.1752e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37691v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 921,
+      "outputTokens": 908,
+      "reasoningTokens": 112,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1829,
+      "estimatedCostUsd": 0.000546,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.37691v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 34427,
+      "outputTokens": 2502,
+      "reasoningTokens": 462,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 34215,
+      "totalTokens": 36929,
+      "estimatedCostUsd": 0.443926,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 47,
+      "paperIds": [
+        "2611.37691v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}

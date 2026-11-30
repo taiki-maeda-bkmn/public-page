@@ -2,6 +2,41 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-11-30-daily-openai-01",
+      "date": "2026-11-30",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2611.36234v1",
+          "title": "Calibration of the Hull-White One-Factor Model for amortizing Bermudan swaptions: How much calibration is actually necessary?",
+          "authors": [
+            "Kamil Domagała"
+          ],
+          "topics": [
+            "Interest-rate models"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2611.37691v1",
+          "title": "Disentangling the Impact of Contracts for Difference on Sequential Electricity Markets: An Iberian Case Study",
+          "authors": [
+            "Silke Johanndeiter",
+            "Ricardo Faia",
+            "Fernando Lezama",
+            "Zita Vale"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-11-29-daily-openai-01",
       "date": "2026-11-29",
       "kind": "daily",
