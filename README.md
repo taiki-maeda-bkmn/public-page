@@ -3,7 +3,7 @@
 Rates & Execution is a privacy-first automated research pipeline and static
 archive for arXiv papers on electronic trading, market microstructure, fixed
 income, interest-rate models, rates, and yield curves. The public site is
-[beautysamurai.github.io/public-page](https://beautysamurai.github.io/public-page/).
+[beautysamurai.github.io/public-page](https://taiki-maeda-bkmn.github.io/public-page/).
 
 The pipeline checks official arXiv new-list pages, screens every candidate from
 its abstract with the OpenAI Responses API, and sends only papers at or above
