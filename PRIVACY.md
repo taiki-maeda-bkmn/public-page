@@ -6,7 +6,7 @@ This repository produces a public static digest from sanitized scheduled-task
 reviews, automated Responses API reviews, and public arXiv metadata. It does not
 require an account for public reading. An optional personal library uses
 Supabase Auth and its database, separately from public research. The dedicated
-research workflow queries arXiv and OpenAI on a schedule; the separate Pages
+research workflow queries arXiv, TypeSafe AI and OpenAI on a schedule; the separate Pages
 workflow validates files and builds **site/** into **.local/site/** for deployment.
 
 External sites linked from the digest, including arXiv, Google Search, and X,
@@ -114,8 +114,10 @@ Before adding any file, use **git status** and inspect the staged diff.
 ## Network behavior
 
 Running **scripts/research_pipeline.py** locally or in the research workflow
-sends configured public categories to arXiv. It sends public titles, abstracts,
-validated metadata, and only high-importance canonical PDF URLs to OpenAI. It
+sends configured public categories to arXiv. For Jev screening it sends the public
+title, abstract and arXiv categories to TypeSafe AI. OpenAI receives public metadata,
+abstracts and selected PDF inputs, limited to the abstract and Introduction for
+papers longer than 50 pages. The pipeline
 does not send the repository, local notes, browser state, or Git credentials.
 The local launchers write state, reports, and logs under **.local/**. Importing
 **content/chatgpt_scheduler_history.json** remains offline.

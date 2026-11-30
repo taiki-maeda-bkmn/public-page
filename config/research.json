@@ -8,6 +8,7 @@
     "q-fin.EC"
   ],
   "pdfImportanceThreshold": 3,
+  "screeningProvider": "jev",
   "screenModel": "gpt-6-luna",
   "fullModel": "gpt-6.2-astra",
   "weeklyModel": "gpt-6.2-astra",

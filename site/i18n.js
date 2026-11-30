@@ -3,6 +3,7 @@
 
   var copy = {
     ja: {
+      "archive.paperDirectory": "論文索引",
       "personal.title": "マイライブラリ · 登録 / ログイン",
       "tools.label": "検索とマイライブラリ",
       "tools.filtersTitle": "検索・フィルター · 日付 / 評価 / タグ",
@@ -253,6 +254,7 @@
       "kind.daily": "日次",
       "source.chatgpt": "ChatGPT スケジュールタスク · 公開用アーカイブ",
       "source.openai": "OpenAI Responses API · 自動リサーチ",
+      "source.automated": "{providers} · 自動リサーチ",
       "source.local": "ローカル arXiv 更新機能",
       "source.unknown": "出典情報",
       "source.weeklyTitle": "週次スケジュール・リサーチレビュー",
@@ -548,6 +550,7 @@
       "hjb.eqQuoteConclusion": "近似予約価格と最適総スプレッド",
     },
     en: {
+      "archive.paperDirectory": "Paper index",
       "personal.title": "My library · Sign up / Sign in",
       "tools.label": "Search and personal library",
       "tools.filtersTitle": "Search & filters · Date / Rating / Tag",
@@ -798,6 +801,7 @@
       "kind.daily": "Daily",
       "source.chatgpt": "ChatGPT scheduled task · sanitized public archive",
       "source.openai": "OpenAI Responses API · automated research",
+      "source.automated": "{providers} · automated research",
       "source.local": "Local arXiv updater",
       "source.unknown": "Source unavailable",
       "source.weeklyTitle": "Weekly scheduled research review",

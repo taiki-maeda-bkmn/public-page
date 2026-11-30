@@ -158,6 +158,7 @@ jobs:
             config/research.json
             scripts/research_language.py
             scripts/research_pdf.py
+            scripts/research_jev.py
             scripts/research_usage.py
             scripts/research_pipeline.py
             scripts/research_recovery.py
@@ -667,6 +668,7 @@ jobs:
         id: research
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          TYPESAFE_API_KEY: ${{ secrets.TYPESAFE_API_KEY }}
           RECOVER_PENDING: ${{ steps.plan.outputs.recover_pending }}
         shell: bash
         run: |

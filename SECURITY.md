@@ -18,9 +18,9 @@ should be acknowledged and assessed before public disclosure whenever possible.
 
 - The deployed product is a static site. It has no account system, server-side
   application, or runtime repository credentials.
-- arXiv and OpenAI processing can run locally or in the dedicated scheduled
+- arXiv, Jev and OpenAI processing can run locally or in the dedicated scheduled
   research workflow. That workflow has no pull-request trigger, receives the
-  OpenAI key only from Actions secrets, and writes to a fixed review branch.
+  research provider keys only from Actions secrets, and writes to a fixed review branch.
 - The research workflow never pushes `main` directly. After all output tests,
   scope checks, and privacy scans pass, an isolated job may merge the exact
   validated bot-owned, same-repository data-only PR. It rechecks the base/head,
@@ -42,13 +42,13 @@ generated **site/data/** files before every push.
 
 ## Credential handling
 
-The Responses API pipeline requires `OPENAI_API_KEY` when candidate papers need
-analysis:
+The pipeline uses `TYPESAFE_API_KEY` for Jev screening and `OPENAI_API_KEY`
+for OpenAI analysis:
 
 1. For local use, store it in ignored `.env` or the operating-system credential
    store and pass it only at runtime.
 2. For scheduled Actions, store it only as the repository secret named
-   `OPENAI_API_KEY`; never place it in variables, workflow text, artifacts, or
+   `OPENAI_API_KEY` or `TYPESAFE_API_KEY`; never place it in variables, workflow text, artifacts, or
    pull-request content.
 3. Do not serialize credentials, request headers, or raw API responses into
    reports, state, site data, or logs.

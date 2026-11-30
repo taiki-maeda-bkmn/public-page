@@ -269,7 +269,8 @@ class InterfaceLocaleContractTests(unittest.TestCase):
 
     def test_research_tex_uses_safe_native_mathml(self):
         styles = STYLES_PATH.read_text(encoding="utf-8")
-        self.assertIn("window.RatesTexMath.render", self.app)
+        self.assertIn("window.RatesReviewRenderer(document, window.RatesTexMath", self.app)
+        self.assertIn("math.render", (ROOT / "site" / "review-renderer.js").read_text(encoding="utf-8"))
         self.assertIn("documentRef.createElementNS", (ROOT / "site" / "tex-math.js").read_text(encoding="utf-8"))
         self.assertNotIn("innerHTML", (ROOT / "site" / "tex-math.js").read_text(encoding="utf-8"))
         for class_name in ("source-inline-math", "source-block-math"):
@@ -314,7 +315,7 @@ class InterfaceLocaleContractTests(unittest.TestCase):
         self.assertIn('class="method-intro"', method)
         self.assertIn('class="method-summary"', method)
         self.assertIn(
-            'href="https://github.com/beautysamurai/public-page"', method
+            'href="https://github.com/taiki-maeda-bkmn/public-page"', method
         )
         self.assertIn('rel="noopener noreferrer"', method)
         self.assertNotIn("method-grid", method)

@@ -69,9 +69,10 @@ def validate(calls):
                 continue
             if not isinstance(item[field], str) or not re.fullmatch(r"[a-zA-Z0-9._:-]{1,100}", item[field]):
                 raise ValueError("Invalid research model")
-        if item["effort"] not in {"none", "low", "medium", "high", "xhigh", "max"}:
+        efforts = {"n/a"} if item["stage"] == "triage" else {"none", "low", "medium", "high", "xhigh", "max"}
+        if item["effort"] not in efforts:
             raise ValueError("Invalid research effort")
-        if item["stage"] not in {"screen", "paper", "weekly", "monthly"} or item["sourceScope"] not in SCOPES:
+        if item["stage"] not in {"triage", "screen", "paper", "weekly", "monthly"} or item["sourceScope"] not in SCOPES:
             raise ValueError("Invalid research stage")
         if item["outcome"] not in {"completed", "unconfirmed"}:
             raise ValueError("Invalid research record")
@@ -107,7 +108,7 @@ def describe(calls, *, english=False):
     validate(calls)
     texts = []
     for c in calls:
-        stage = {"screen": "一次判定", "paper": "論文解析", "weekly": "週次統合", "monthly": "月次統合"}[c["stage"]]
+        stage = {"triage": "抄録振り分け", "screen": "一次判定", "paper": "論文解析", "weekly": "週次統合", "monthly": "月次統合"}[c["stage"]]
         if english:
             stage = c["stage"]
         n = lambda key: f"{c[key]:,}" if c[key] is not None else ("unknown" if english else "未記録")
@@ -126,7 +127,8 @@ def describe(calls, *, english=False):
         if c["outcome"] != "completed":
             label += " · " + ("unconfirmed attempt" if english else "未完了の試行")
         if c["estimatedCostUsd"] is not None:
-            label += f" · {'estimated' if english else '推定'} ${c['estimatedCostUsd']:.4f}"
+            precision = 6 if c["stage"] == "triage" else 4
+            label += f" · {'estimated' if english else '推定'} ${c['estimatedCostUsd']:.{precision}f}"
         texts.append(label)
     return "\n".join(texts)
 

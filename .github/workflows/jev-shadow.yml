@@ -1,10 +1,6 @@
 name: Jev shadow (first 100 new papers)
 
 on:
-  workflow_run:
-    workflows: ["Automated arXiv research"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
     inputs:
       resume_after_fix:
@@ -19,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   compare:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || github.event.workflow_run.head_repository.full_name == github.repository)
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:

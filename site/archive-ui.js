@@ -78,6 +78,12 @@
     return typeof value === "string" ? value.trim().replace(/v\d+$/i, "") : "";
   }
 
+  function paperPath(id, language) {
+    var base = versionlessArxivId(id).toLowerCase();
+    if (!/^(?:\d{4}\.\d{4,5}|[a-z][a-z0-9.-]*\/\d{7})$/.test(base)) return "";
+    return "./papers/" + base.replace("/", "-") + (language === "en" ? "/en/" : "/");
+  }
+
   function normaliseTag(value) {
     return typeof value === "string" ? value.replace(/\s+/g, " ").trim().toLowerCase().slice(0, 120) : "";
   }
@@ -195,6 +201,7 @@
     normalisePaperSort: normalisePaperSort,
     normaliseRange: normaliseRange,
     normaliseTag: normaliseTag,
+    paperPath: paperPath,
     paperTags: paperTags,
     paperSearchQuery: paperSearchQuery,
     ratingOutOfTen: ratingOutOfTen,

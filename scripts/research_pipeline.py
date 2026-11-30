@@ -39,6 +39,7 @@ from typing import Any, Callable, Iterable, Mapping, Protocol, Sequence
 from zoneinfo import ZoneInfo
 
 try:  # Direct script execution puts scripts/ on sys.path.
+    import research_jev
     import research_usage
     from research_pdf import inspect_pdf, PdfInspectionError
     import arxiv_digest as digest
@@ -50,7 +51,7 @@ try:  # Direct script execution puts scripts/ on sys.path.
         contains_latin_characters,
     )
 except ImportError:  # pragma: no cover - useful when imported as a package.
-    from . import research_usage
+    from . import research_jev, research_usage
     from .research_pdf import inspect_pdf, PdfInspectionError
     from . import arxiv_digest as digest  # type: ignore
     from .import_scheduler_history import (  # type: ignore
@@ -227,7 +228,7 @@ CHECKPOINT_FIELDS = (
 )
 CHECKPOINT_RESULT_FIELDS = ("status", "screenAnalysis", "finalAnalysis")
 CHECKPOINT_RESULT_STATUSES = frozenset(
-    {"awaiting_pdf", "completed", "screened_out", "pdf_out_of_scope", "withdrawn"}
+    {"awaiting_screen", "jev_excluded", "awaiting_pdf", "completed", "screened_out", "pdf_out_of_scope", "withdrawn"}
 )
 
 
@@ -297,8 +298,11 @@ class PipelineConfig:
     synthesis_chunk_max_items: int = 20
     synthesis_chunk_max_bytes: int = 200_000
     no_announcement_dates: tuple[date, ...] = ()
+    screening_provider: str = "luna"
 
     def __post_init__(self) -> None:
+        if self.screening_provider not in ("luna", "jev"):
+            raise ConfigurationError("screeningProvider must be luna or jev")
         if not isinstance(self.text_verbosity, str) or self.text_verbosity not in {"low", "medium", "high"}:
             raise ConfigurationError("textVerbosity must be low, medium, or high")
         for name, value, upper in (
@@ -1383,7 +1387,7 @@ def _restore_batch_versions(entries, target, usage, fetch_versions):
     """Reuse the screened version, or the latest revision available on the batch date."""
     screened = {}
     for call in usage:
-        if call["stage"] != "screen" or call["outcome"] != "completed" or len(call["paperIds"]) != 1:
+        if call["stage"] not in {"screen", "triage"} or call["outcome"] != "completed" or len(call["paperIds"]) != 1:
             continue
         vid = call["paperIds"][0]
         if re.search(r"v[1-9]\d*$", vid):
@@ -1954,6 +1958,8 @@ def _checkpoint_fingerprint(
             for key in sorted(candidates)
         },
     }
+    if config.screening_provider == "jev" and schema_version >= 2:
+        source["jevTriage"] = [research_jev.MODEL, research_jev.EXCLUDE_BELOW, research_jev.QUESTIONS]
     return hashlib.sha256(
         json.dumps(
             source, ensure_ascii=False, sort_keys=True, separators=(",", ":")
@@ -2025,13 +2031,22 @@ def _validate_checkpoint(
             raise StateError(f"checkpoint result {key} must be an object")
         try:
             _require_exact_keys(
-                raw_result, CHECKPOINT_RESULT_FIELDS, f"checkpoint result {key}"
+                raw_result, set(CHECKPOINT_RESULT_FIELDS) | ({"jevScores"} & raw_result.keys()), f"checkpoint result {key}"
             )
         except StructuredOutputError as exc:
             raise StateError(str(exc)) from exc
         status = raw_result["status"]
         if status not in CHECKPOINT_RESULT_STATUSES:
             raise StateError(f"checkpoint result {key} status is invalid")
+        scores = raw_result.get("jevScores")
+        if scores is not None and not research_jev.valid_scores(scores):
+            raise StateError(f"checkpoint result {key} Jev scores are invalid")
+        if status in {"awaiting_screen", "jev_excluded"}:
+            if ("jevScores" not in raw_result or raw_result["screenAnalysis"] is not None
+                    or raw_result["finalAnalysis"] is not None
+                    or (status == "jev_excluded") != (scores is not None and research_jev.should_exclude(scores))):
+                raise StateError(f"checkpoint result {key} triage is inconsistent")
+            continue
         try:
             screen = validate_analysis(raw_result["screenAnalysis"])
             final_value = raw_result["finalAnalysis"]
@@ -3106,7 +3121,15 @@ def run_daily(
                     ) from exc
             return analyzer
 
+        def persist_progress() -> None:
+            _save_checkpoint(checkpoint_path, checkpoint, target=target,
+                             fingerprint=fingerprint, candidate_keys=candidate_keys)
+
+        jev_key = os.environ.get("TYPESAFE_API_KEY") if config.screening_provider == "jev" else None
+        if config.screening_provider == "jev" and not jev_key:
+            print("Jev key unavailable; using Luna abstract screening.", file=sys.stderr)
         papers: list[dict[str, Any]] = []
+
         def tracked_analysis(candidate, method):
             try:
                 return validate_analysis(getattr(require_analyzer(), method)(candidate))
@@ -3115,12 +3138,31 @@ def run_daily(
                 if calls:
                     checkpoint.setdefault("usage", []).extend(calls)
                     calls.clear()
-                    _save_checkpoint(checkpoint_path, checkpoint, target=target,
-                                     fingerprint=fingerprint, candidate_keys=candidate_keys)
+                    persist_progress()
 
         for key, candidate in candidates.items():
             result = checkpoint_results.get(key)
-            if result is None:
+            if result is None and jev_key:
+                stage = "abstract_triage"
+                if monotonic_fn() >= deadline:
+                    raise WorkBudgetExceeded("daily research soft deadline reached")
+                # Reserve before sending. An interrupted POST resumes with Luna.
+                result = {"status": "awaiting_screen", "jevScores": None,
+                          "screenAnalysis": None, "finalAnalysis": None}
+                checkpoint_results[key] = result
+                calls = checkpoint.setdefault("usage", [])
+                calls.append(research_jev.usage_record(candidate.entry.arxiv_id, None))
+                persist_progress()
+                answer = research_jev.try_triage(jev_key, candidate.entry)
+                if answer is None:
+                    jev_key = None  # A provider outage must not stall the rest of this batch.
+                else:
+                    calls[-1] = research_jev.usage_record(candidate.entry.arxiv_id, answer)
+                    result["jevScores"] = answer["scores"]
+                    if research_jev.should_exclude(answer["scores"]):
+                        result["status"] = "jev_excluded"
+                persist_progress()
+            if result is None or result["status"] == "awaiting_screen":
                 stage = "abstract_analysis"
                 screen = _retry(
                     lambda candidate=candidate: tracked_analysis(candidate, "analyze_abstract"),
@@ -3130,31 +3172,15 @@ def run_daily(
                     monotonic_fn=monotonic_fn,
                 )
                 if screen["classification"] == "out_of_scope":
-                    result = {
-                        "status": "screened_out",
-                        "screenAnalysis": screen,
-                        "finalAnalysis": None,
-                    }
+                    status = "screened_out"
                 elif screen["importance"] < config.pdf_importance_threshold:
-                    result = {
-                        "status": "completed",
-                        "screenAnalysis": screen,
-                        "finalAnalysis": screen,
-                    }
+                    status = "completed"
                 else:
-                    result = {
-                        "status": "awaiting_pdf",
-                        "screenAnalysis": screen,
-                        "finalAnalysis": None,
-                    }
+                    status = "awaiting_pdf"
+                result = {**(result or {}), "status": status, "screenAnalysis": screen,
+                          "finalAnalysis": screen if status == "completed" else None}
                 checkpoint_results[key] = result
-                _save_checkpoint(
-                    checkpoint_path,
-                    checkpoint,
-                    target=target,
-                    fingerprint=fingerprint,
-                    candidate_keys=candidate_keys,
-                )
+                persist_progress()
 
             if result["status"] == "awaiting_pdf":
                 stage = "paper_analysis"
@@ -3171,22 +3197,16 @@ def run_daily(
                     withdrawn = True
                     final_analysis = None
                 result = {
+                    **result,
                     "status": (
                         "withdrawn" if withdrawn else "pdf_out_of_scope"
                         if final_analysis["classification"] == "out_of_scope"
                         else "completed"
                     ),
-                    "screenAnalysis": result["screenAnalysis"],
                     "finalAnalysis": final_analysis,
                 }
                 checkpoint_results[key] = result
-                _save_checkpoint(
-                    checkpoint_path,
-                    checkpoint,
-                    target=target,
-                    fingerprint=fingerprint,
-                    candidate_keys=candidate_keys,
-                )
+                persist_progress()
 
             if result["status"] == "completed":
                 papers.append(
@@ -3663,6 +3683,7 @@ def run_aggregate(
 
 _CONFIG_FIELDS = frozenset(
     {
+        "screeningProvider",
         "categories",
         "pdfImportanceThreshold",
         "screenModel",
@@ -3825,6 +3846,7 @@ def load_pipeline_config(path: Path | None) -> PipelineConfig:
     if not isinstance(pdf_detail, str) or pdf_detail not in {"auto", "low", "high"}:
         raise ConfigurationError("pdfDetail must be auto, low, or high")
     config = PipelineConfig(
+        screening_provider=os.environ.get("SCREENING_PROVIDER", value.get("screeningProvider", "luna")),
         categories=tuple(categories),
         pdf_importance_threshold=integer("pdfImportanceThreshold", 3, 1, 5),
         screen_model=model(

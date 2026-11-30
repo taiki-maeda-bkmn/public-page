@@ -47,6 +47,12 @@ class ArxivResearchWorkflowTests(unittest.TestCase):
         self.assertIn("scripts/research_language.py", verification)
         self.assertIn('git ls-tree origin/main -- "$path"', verification)
 
+    def test_jev_secret_is_scoped_to_the_daily_research_step(self) -> None:
+        secret = "${{ secrets.TYPESAFE_API_KEY }}"
+        self.assertIn(secret, self.step("Run daily research"))
+        self.assertEqual(self.workflow.count(secret), 1)
+        self.assertIn("scripts/research_jev.py", self.step("Verify the automation branch is data-only"))
+
     def test_durable_branch_configures_bot_identity_before_merging_main(self) -> None:
         continuation = self.step("Continue the durable automation branch")
         self.assertIn('git config user.name "github-actions[bot]"', continuation)

@@ -28,7 +28,7 @@ async function setup(configured, restore = false, query = "?archive-view=papers"
     client.user = { id: "user-a", email: "a@example.test" };
   }
   if (prepare) prepare(w, client);
-  for (const name of ["i18n.js", "archive-ui.js", "tex-math.js", "personal-library.js", "personal-oauth.js", "personal-ui.js", "app.js"]) {
+  for (const name of ["i18n.js", "archive-ui.js", "tex-math.js", "personal-library.js", "personal-oauth.js", "personal-ui.js", "review-renderer.js", "app.js"]) {
     w.eval(fs.readFileSync(path.join(site, name), "utf8"));
   }
   await tick(); await tick();
@@ -286,6 +286,28 @@ test("paper titles, review buttons and other appearances link to the paper and p
         assert.equal(url.searchParams.get("archive-rating"), "6");
       }
     }
+  } finally { page.dom.window.close(); }
+});
+
+test("deployed search opens standalone papers and preserves the chosen edition for other appearances", async () => {
+  const page = await setup(false, false, "?lang=en&archive-view=papers", null, null,
+    w => w.document.documentElement.setAttribute("data-paper-pages", ""));
+  try {
+    const paths = new Set();
+    for (const card of page.id("archive-paper-list").children) {
+      const id = card.querySelector("[data-bookmark-id]").dataset.bookmarkId;
+      const link = new URL(card.querySelector(".archive-paper-title a").href);
+      assert.equal(link.pathname, "/public-page/papers/" + id.replace("/", "-") + "/en/");
+      assert.equal(link.hash, "");
+      paths.add(link.pathname);
+      assert.equal(card.querySelector(".paper-actions a.paper-link").href, link.href);
+      for (const appearance of card.querySelectorAll(".archive-paper-reviews a")) {
+        assert.equal(new URL(appearance.href).pathname, link.pathname);
+        assert.match(new URL(appearance.href).hash, /^#\d{4}-\d{2}-\d{2}-/);
+      }
+    }
+    assert.ok(paths.size > 1);
+    assert.ok(page.w.document.querySelector("[data-paper-directory]").href.endsWith("/papers/en/"));
   } finally { page.dom.window.close(); }
 });
 

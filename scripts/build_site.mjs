@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import { build } from "esbuild";
 import { addProvisionalReviews } from "./provisional_reviews.mjs";
+import { generatePaperPages } from "./paper_pages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -25,16 +26,21 @@ try {
   cpSync(path.join(root, "site"), stage, { recursive: true });
   const researchConfig = JSON.parse(readFileSync(path.join(root, "config/research.json"), "utf8"));
   addProvisionalReviews(stage, new Set(researchConfig.noAnnouncementDates));
+  const pagesBase = process.env.PAGES_BASE_URL ? new URL(process.env.PAGES_BASE_URL.replace(/\/+$/, "") + "/") : null;
+  generatePaperPages(stage, pagesBase);
   writeFileSync(path.join(stage, "personal-config.js"),
     "window.RatesPersonalConfig = " + JSON.stringify(config) + ";\n");
   const htmlPath = path.join(stage, "index.html");
   let html = readFileSync(htmlPath, "utf8");
-  const rendererTag = '<script src="./app.js" defer></script>';
-  if (html.split(rendererTag).length !== 2) throw new Error("Expected exactly one review renderer script.");
-  // New renderer content gets a new URL; cached pre-fix code cannot survive a
-  // normal page reload. Hash public bytes only, never configuration or secrets.
-  const rendererVersion = createHash("sha256").update(readFileSync(path.join(stage, "app.js"))).digest("hex").slice(0, 16);
-  html = html.replace(rendererTag, '<script src="./app.js?v=' + rendererVersion + '" defer></script>');
+  html = html.replace('<html lang="ja">', '<html lang="ja" data-paper-pages>')
+    .replace('href="./?archive-view=papers#archive" data-paper-directory', 'href="./papers/" data-paper-directory');
+  // Keep the renderer and its public dependencies in sync across normal reloads.
+  for (const script of ["app.js", "archive-ui.js", "i18n.js", "review-renderer.js"]) {
+    const tag = '<script src="./' + script + '" defer></script>';
+    if (html.split(tag).length !== 2) throw new Error("Expected exactly one script tag for " + script);
+    const version = createHash("sha256").update(readFileSync(path.join(stage, script))).digest("hex").slice(0, 16);
+    html = html.replace(tag, tag.replace(script, script + "?v=" + version));
+  }
   if (config) {
     if (!html.includes("connect-src 'self';")) throw new Error("Unexpected CSP; refusing to widen it.");
     html = html.replace("connect-src 'self';", "connect-src 'self' " + config.url + ";");
