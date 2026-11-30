@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "batchDate": "2026-11-24",
-  "fingerprint": "c61eecccf7978f06cf5402f610c9d0e6b5130fe33e64c8fd9de3353a28427ab3",
+  "fingerprint": "e088296e6fedb0df76222ca5e180db1cf7a94f86f93be055fca6785ccc12f903",
   "candidateFingerprints": {
     "2611.27987": "407235dda1a759b68f8b85b005283bfa9864e922dab7030a86bd6f0e5116c5ec",
     "2611.27988": "dff242a75f901e7be59aa6191e572a129f9312fecc44352cf51d9f008f1aa533",
@@ -184,6 +184,16 @@
           ]
         }
       }
+    },
+    "2611.27989": {
+      "status": "awaiting_screen",
+      "jevScores": {
+        "rates": 0.04,
+        "execution": 0.88,
+        "practical": 0.24
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
     }
   },
   "usage": [
@@ -359,6 +369,46 @@
       "cacheWriteTokens": 0,
       "totalTokens": 1578,
       "estimatedCostUsd": 0.000452,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.27989v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 698,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 752,
+      "estimatedCostUsd": 2.9316e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2611.27989v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 843,
+      "outputTokens": 1003,
+      "reasoningTokens": 171,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1846,
+      "estimatedCostUsd": 0.000586,
       "pricingDate": "2026-10-03",
       "sourceScope": "abstract",
       "pdfPages": null,
