@@ -65,6 +65,17 @@ class ShadowTests(unittest.TestCase):
         self.assertEqual(self.state["rows"]["2611.00040"]["batch"], "2026-11-13")
         self.assertEqual(self.state, self.saved[-1])
 
+    def test_discovery_requires_luna_baseline_after_production_cutover(self):
+        self.batch("2026-11-13", [1, 2, 3])
+        path = self.root / "research/checkpoints/2026-11-13.json"
+        checkpoint = json.loads(path.read_text())
+        for key, status in [("2611.00001", "jev_excluded"), ("2611.00002", "awaiting_screen")]:
+            checkpoint["results"][key] = {"status": status, "screenAnalysis": None, "finalAnalysis": None}
+        checkpoint["usage"] = checkpoint["usage"][-1:]
+        path.write_text(json.dumps(checkpoint))
+        s.discover(self.state, self.root)
+        self.assertEqual(list(self.state["rows"]), ["2611.00003"])
+
     def test_precommit_before_call_no_leakage_and_no_replay(self):
         self.batch("2026-11-13", [1,2])
         before = {p:p.read_bytes() for p in self.root.rglob("*.json")}

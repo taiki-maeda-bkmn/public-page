@@ -5,7 +5,7 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 
 const site = path.join(__dirname, '..', 'site');
-const origin = 'https://beautysamurai.github.io';
+const origin = 'https://taiki-maeda-bkmn.github.io';
 const icon = '/public-page/assets/rates-butterfly-icon-v2.png';
 const wordmark = '/public-page/assets/rates-butterfly-wordmark-v2.png';
 const pages = ['index.html', 'classics/index.html', 'theory/index.html',

@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import { build } from "esbuild";
 import { addProvisionalReviews } from "./provisional_reviews.mjs";
+import { generatePaperPages } from "./paper_pages.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
@@ -25,10 +26,14 @@ try {
   cpSync(path.join(root, "site"), stage, { recursive: true });
   const researchConfig = JSON.parse(readFileSync(path.join(root, "config/research.json"), "utf8"));
   addProvisionalReviews(stage, new Set(researchConfig.noAnnouncementDates));
+  const pagesBase = process.env.PAGES_BASE_URL ? new URL(process.env.PAGES_BASE_URL.replace(/\/+$/, "") + "/") : null;
+  generatePaperPages(stage, pagesBase);
   writeFileSync(path.join(stage, "personal-config.js"),
     "window.RatesPersonalConfig = " + JSON.stringify(config) + ";\n");
   const htmlPath = path.join(stage, "index.html");
   let html = readFileSync(htmlPath, "utf8");
+  html = html.replace('<html lang="ja">', '<html lang="ja" data-paper-pages>')
+    .replace('href="./?archive-view=papers#archive" data-paper-directory', 'href="./papers/" data-paper-directory');
   const rendererTag = '<script src="./app.js" defer></script>';
   if (html.split(rendererTag).length !== 2) throw new Error("Expected exactly one review renderer script.");
   // New renderer content gets a new URL; cached pre-fix code cannot survive a

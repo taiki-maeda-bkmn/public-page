@@ -793,9 +793,10 @@ def _usage_table(calls: object, *, english: bool, aggregate: bool = False) -> st
             known = [v[field] for v in values if v[field] is not None]
             if not known:
                 return "Not recorded" if english else "未記録"
-            result = f"{sum(known):.4f}" if cost else f"{sum(known):,}"
+            precision = 6 if c["stage"] == "triage" else 4
+            result = f"{sum(known):.{precision}f}" if cost else f"{sum(known):,}"
             return result + (" + ?" if len(known) < len(values) else "")
-        stage = c["stage"] if english else {"screen": "一次判定", "paper": "論文解析", "weekly": "週次統合", "monthly": "月次統合"}[c["stage"]]
+        stage = c["stage"] if english else {"triage": "抄録振り分け", "screen": "一次判定", "paper": "論文解析", "weekly": "週次統合", "monthly": "月次統合"}[c["stage"]]
         model = c["model"] or c["requestedModel"] + (" (requested)" if english else "（指定値・実績未記録）")
         scopes = []
         for v in values:
@@ -915,6 +916,12 @@ def adapt_research_report(value: object) -> AdaptedPublication:
     public_status = _public_status(kind, report["status"])
     ja_message = JA_STATUS_MESSAGES[public_status]
     en_message = EN_STATUS_MESSAGES[public_status]
+    source_label = SOURCE_LABEL
+    completed_stages = {call["stage"] for call in report.get("usage", []) if call["outcome"] == "completed"}
+    if kind == "daily" and "triage" in completed_stages:
+        source_label = "TypeSafe Jev"
+        if completed_stages.intersection({"screen", "paper"}):
+            source_label += " + OpenAI Responses API"
 
     source_papers: list[dict[str, Any]] = []
     english_papers: list[dict[str, Any]] = []
@@ -971,7 +978,7 @@ def adapt_research_report(value: object) -> AdaptedPublication:
         "editionDate": report_date,
         "editionKind": kind,
         "sourceKind": SOURCE_KIND,
-        "sourceLabel": SOURCE_LABEL,
+        "sourceLabel": source_label,
         "importedAt": report["generatedAt"],
         "status": public_status,
         "message": ja_message,

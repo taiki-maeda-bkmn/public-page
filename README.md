@@ -5,9 +5,9 @@ archive for arXiv papers on electronic trading, market microstructure, fixed
 income, interest-rate models, rates, and yield curves. The public site is
 [taiki-maeda-bkmn.github.io/public-page](https://taiki-maeda-bkmn.github.io/public-page/).
 
-The pipeline checks official arXiv new-list pages, screens every candidate from
-its abstract with the OpenAI Responses API, and sends only papers at or above
-the configured importance threshold to a second full-PDF analysis. It stores
+The pipeline checks official arXiv new-list pages and screens each new abstract
+with Jev. GPT-6 Luna reviews the remaining candidates. Selected papers at or
+above the configured importance threshold receive a second-stage analysis. It stores
 strict bilingual JSON and Markdown reports, keeps incomplete batches pending,
 and reuses completed daily reports for weekly and monthly reviews.
 
@@ -20,7 +20,8 @@ data-only PR into `main` and starts the existing GitHub Pages deployment.
 
 ~~~text
 official arXiv new-list pages + validated export metadata
-  -> abstract screening with GPT-6 Luna / low and strict Responses API JSON Schema
+  -> Jev relevance scores from title, abstract and categories
+  -> GPT-6 Luna / low structured abstract review for remaining candidates
   -> GPT-6.2 Astra / high full-PDF analysis only when importance >= threshold
   -> durable state + daily JSON/Markdown
   -> GitHub Actions weekly/monthly Astra / high synthesis from stored daily JSON
@@ -59,6 +60,13 @@ arXiv paper are grouped into one card. Its rating and tags come from the newest
 matching edition, with links to the individual reviews. Missing ratings are not
 treated as zero. Scores on older scales are converted to 10 only for comparison;
 the original rating is shown and the stored reviews are never re-scored.
+
+On the published site, each paper has a permanent page under
+`papers/<arxiv-id>/` (English: `papers/<arxiv-id>/en/`). The page collects its
+dated daily, weekly and monthly reviews. A search result opens the review from
+the matching edition. The [paper index](https://taiki-maeda-bkmn.github.io/public-page/papers/)
+links to the entire collection and works with JavaScript disabled. These pages
+are generated during `npm run build` from the saved archive.
 
 The offline importer regenerates the compact `site/data/papers.json` catalogue
 alongside the existing archive index. Browsing fetches this single static file
@@ -319,10 +327,11 @@ python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 ~~~
 
-Add the key to `.env` and never commit that file:
+Add the two provider keys to your local `.env`:
 
 ~~~dotenv
-OPENAI_API_KEY=your-key-here
+OPENAI_API_KEY=your-openai-key
+TYPESAFE_API_KEY=your-typesafe-key
 ~~~
 
 Public model and category defaults live in **config/research.json**. The default
@@ -344,17 +353,18 @@ Runtime safety limits also have optional local overrides:
 - `OPENAI_SYNTHESIS_CHUNK_MAX_ITEMS` and
   `OPENAI_SYNTHESIS_CHUNK_MAX_BYTES` bound each weekly/monthly request.
 
-The defaults (updated 2026-11-21) use deeper reasoning for paper analysis and
+The defaults (updated 2026-11-30) use deeper reasoning for paper analysis and
 period reviews while keeping abstract screening inexpensive:
 
 | Stage | Model | Reasoning effort |
 | --- | --- | --- |
-| Abstract screening | `gpt-6-luna` | `low` |
+| Relevance screening | `jev-1.14.0` | — |
+| Structured abstract review | `gpt-6-luna` | `low` |
 | Full-paper analysis | `gpt-6.2-astra` | `high` |
 | Weekly synthesis | `gpt-6.2-astra` | `high` |
 | Monthly synthesis | `gpt-6.2-astra` | `high` |
 
-Each stage has a matching `OPENAI_*_REASONING_EFFORT` override shown in
+Each OpenAI stage has a matching `OPENAI_*_REASONING_EFFORT` override shown in
 `.env.example`. Responses use `text.verbosity: low`; change `textVerbosity` in
 the public config or `OPENAI_TEXT_VERBOSITY=medium` (or `high`) locally if more
 detail is needed. Verbosity controls answer length, not reasoning effort. All
@@ -362,10 +372,14 @@ required analysis fields, Japanese/English output, TeX, strict validation,
 output-token ceilings, PDF selection and the 50-page safeguard are unchanged.
 Pro mode is not enabled. Existing `.env` model/effort settings take precedence;
 remove obsolete overrides or update them to use these defaults. GitHub Actions
-reads the checked-in config; no new secret or schedule is required.
-Jev remains a separate 100-paper shadow comparison; it does not decide which
-papers enter the public reviews. New calls use the upgraded model. Previously
-completed analysis and its original model, effort and usage records are retained.
+reads the checked-in config and uses the existing `TYPESAFE_API_KEY` secret for daily screening.
+
+With `screeningProvider` set to `jev`, a candidate skips Luna only when Jev's
+rates, execution and practical relevance scores are **all strictly below 0.10**.
+All other candidates proceed to Luna for bilingual analysis and importance scoring.
+Missing credentials, unavailable Jev responses or invalid scores also route to Luna.
+Set `SCREENING_PROVIDER=luna` locally or `screeningProvider` to `luna` in the public
+config to use the OpenAI-only path. Previously completed analysis retains its original provenance.
 
 Weekly/monthly requests send the primary Japanese analysis once, omitting only
 its duplicate English translation from the **input**. Every primary field,
@@ -469,14 +483,20 @@ The API boundary follows OpenAI's [Structured Outputs](https://developers.openai
 and [file inputs](https://developers.openai.com/api/docs/guides/file-inputs)
 contracts.
 
-### Jev × Luna: prospective 100-paper shadow trial (not a publication gate)
+### Jev × Luna screening trial
 
-The independent [shadow workflow](.github/workflows/jev-shadow.yml) reads Luna's
+The completed trial enrolled 100 papers. Of the 91 matching inputs, 42 met the
+production cutoff and all 42 were also out of scope for Luna. Nine input mismatches
+remain unclassified by Jev in the trial. This comparison informed the cutoff;
+future recall depends on the papers received. The ledger remains available and
+the [shadow workflow](.github/workflows/jev-shadow.yml) is now manual-only.
+
+The trial reads Luna's
 saved **screenAnalysis**, including screened-out candidates, from main after
 the normal research workflow ends. It never calls OpenAI, influences selection,
 downloads PDFs, or writes to main, Pages, daily research or checkpoints.
-See the [live comparison and human-review queue](https://github.com/beautysamurai/public-page/blob/experiment/jev-shadow-100/review.md)
-and [machine-readable ledger](https://github.com/beautysamurai/public-page/blob/experiment/jev-shadow-100/state.json).
+See the [live comparison and human-review queue](https://github.com/taiki-maeda-bkmn/public-page/blob/experiment/jev-shadow-100/review.md)
+and [machine-readable ledger](https://github.com/taiki-maeda-bkmn/public-page/blob/experiment/jev-shadow-100/state.json).
 This branch and the Actions summaries are **public**, separate from the website.
 
 - **Activation:** add the repository Actions secret `TYPESAFE_API_KEY`.
@@ -512,14 +532,14 @@ This branch and the Actions summaries are **public**, separate from the website.
 
 ### Model, effort, tokens, and cost provenance
 
-New daily/weekly/monthly JSON and Markdown records include allowlisted `usage`
-metadata captured from Responses, not generated by the model: actual model
-(or explicitly labelled requested model when unavailable), requested effort,
-input/output/total tokens, reasoning tokens (already included in output), cached
-input/cache-write tokens, source scope, page count, and a standard-rate USD
-estimate when usage is complete and the model price is known. Rates are dated
-2026-09-06; estimates are not invoices and exclude tax. No API keys, prompts,
-response IDs, or raw error messages enter public usage metadata.
+Daily reports record Jev triage separately from the OpenAI abstract and paper
+reviews. Jev rows show the model, measured input and output tokens, and estimated
+USD cost at the [published input-token rate](https://help.typesafe.ai/articles/5187202169-how-much-does-jev-cost).
+OpenAI rows also report requested reasoning effort, reasoning tokens included in
+output, and cached or cache-write tokens when available. Weekly and monthly
+reports record synthesis usage. Each estimate carries its pricing date. An
+interrupted request with no confirmed usage is marked as such. Published usage
+contains only allowlisted metadata from the API response and request settings.
 
 Each paper section shows its model/effort/tokens, including a conspicuous
 three-part layout: **Overview / Assessment / Takeaways** (概要 / 判定結果 / まとめ).
@@ -558,7 +578,7 @@ their diagnostics and accumulate usage, and are replaced when that batch complet
 
 Validated abstract and PDF stages are atomically checkpointed under
 **.local/research/checkpoints/**. If the 30-minute default soft deadline or a
-remote failure interrupts a busy batch, the report remains incomplete and the
+remote failure interrupts a busy batch, the report remains incomplete and
 another run of that same latest batch resumes at the unfinished stage instead
 of repeating completed API calls. Scheduled runs prioritize the newest batch,
 then drain the unfinished queue one older batch at a time. Each Responses attempt has a separate 120-second default timeout and SDK
@@ -769,7 +789,7 @@ scheduled workflow slightly after its nominal time. Overlapping daily, weekly,
 and monthly runs share one queue so none is replaced by a later scheduled run.
 
 1. Open repository **Settings → Secrets and variables → Actions**.
-2. Add the repository secret `OPENAI_API_KEY`.
+2. Add the repository secrets `OPENAI_API_KEY` and `TYPESAFE_API_KEY`.
 3. Under **Settings → Actions → General**, allow Actions and enable
    **Allow GitHub Actions to create and approve pull requests**.
 4. Run the workflow once manually on `main` and confirm the **merge-and-publish**
@@ -873,8 +893,9 @@ rating, and old Git commit is public. Never commit `.env`, API keys, raw API
 responses, private prompts, task/thread IDs, internal citation tokens, emails,
 workstation paths, private annotations, or unpublished research.
 
-The research workflow sends public arXiv titles, abstracts, validated metadata,
-and high-importance PDF URLs to OpenAI. It does not send repository credentials
+Daily research sends public arXiv titles, abstracts and categories to TypeSafe AI.
+OpenAI receives public metadata, abstracts and selected PDF inputs (abstract and
+Introduction only for papers longer than 50 pages). It does not send repository credentials
 or local private state. The deployed site remains static and contains no
 analytics, tracking, accounts, or runtime secret.
 
