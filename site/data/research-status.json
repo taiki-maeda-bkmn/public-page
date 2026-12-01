@@ -64,6 +64,16 @@
         "2026-11-24"
       ],
       "ready": false
+    },
+    {
+      "reportKind": "monthly",
+      "periodEnd": "2026-11-30",
+      "missingBatchDates": [
+        "2026-11-10",
+        "2026-11-17",
+        "2026-11-24"
+      ],
+      "ready": false
     }
   ],
   "pendingDailyBatches": [
