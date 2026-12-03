@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "batchDate": "2026-12-02",
+  "capturedAt": "2026-12-03T08:05:16Z",
+  "pages": [
+    {
+      "category": "q-fin.CP",
+      "items": []
+    },
+    {
+      "category": "q-fin.EC",
+      "items": [
+        {
+          "arxivId": "2612.00224",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.00330",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.00544",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.00902",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.01013",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.01820",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.01840",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.01859",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.02010",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.02069",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.02245",
+          "listingType": "cross"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.MF",
+      "items": [
+        {
+          "arxivId": "2612.00558",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.01310",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.01403",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.01555",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.01659",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.02277",
+          "listingType": "cross"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.PR",
+      "items": [
+        {
+          "arxivId": "2612.01659",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.RM",
+      "items": [
+        {
+          "arxivId": "2612.01061",
+          "listingType": "cross"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.TR",
+      "items": [
+        {
+          "arxivId": "2612.01108",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.01403",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.01811",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.02302",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.02319",
+          "listingType": "new"
+        }
+      ]
+    }
+  ]
+}

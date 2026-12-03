@@ -1,0 +1,905 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-03",
+  "fingerprint": "9be2bee231b097ce7f7499bdf2be18ffdd5c738569761cb32d4adec0faeed4be",
+  "candidateFingerprints": {
+    "2612.02489": "c0df5d6fac346aca35198e353fa2b49622446670e5eed51d6feb5f5e9683f1ed",
+    "2612.02510": "8b4671975919c4751e8480ae5d0d943b722e47df8edee3a1c3c644eaec9a8ea3",
+    "2612.02530": "36c1b0a4d6a605be0b0ba4277d44a9d44497b339d688e0c1a5564e4228aec30d",
+    "2612.02801": "03936f634cc01eaf1abc700d2bc147a57e07e868e83e6c7f8855caf07a965320",
+    "2612.02887": "0572b990173e1cfbda0565234735b7178bd6dfaa0041e1ec7135e5e50ed4dca0",
+    "2612.02999": "b710ab297f9f58721340c086cd48034906fe8b1d58e5d452c4c0d7c0013969c2",
+    "2612.03133": "44160987fc28db77e3938b77930b4fd1cd6a8fc057954d2970edbf08035d73a1",
+    "2612.03200": "f2b62892fc37536391f73a454da67c753f36a4f4b0009d003b00e42db69950f4",
+    "2612.03609": "7e451bb56351f23eb393cac08ed21515241e8ad09daf1a087c99a9bde1723d9d",
+    "2612.03801": "8f9e2fc110b13a14b87169ab6c135bf94120f8d92a7f7f5ac07863d33901875d",
+    "2612.03869": "89f4bb876b164d8bd08a0ae8c5b045395be4d42ff4a7d80cf3d52e83bccbfa89",
+    "2612.03885": "231c25f3138724ec712123f9f0105f67a1b9905889c77ff0c632d5a8ca041615",
+    "2612.03947": "0a27a05ccaa16a759e1982c92e05b33ac0222efd7743e5986e4d23d2ef860430",
+    "2612.03978": "d3eacec0a6840d392d2e8b9828b6799e21a0193a1c1d7c608430ee32a3d6c8fe",
+    "2612.04009": "3b39ca0db0d7718b88e40e7d42ed7e2184c10101cca47e1eb50bc9ecb2041bf9",
+    "2612.04137": "ed5371567b3bf3683380ffbfaf524dd36f3c2a16af7722628839e4a7c0aa4050",
+    "2612.04239": "19007fd3404ca2926553cad4dac3aa3cb818d9d713d8fc587af9d4b86924562e"
+  },
+  "results": {
+    "2612.02489": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.07,
+        "execution": 0.04,
+        "practical": 0.1
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本研究は、一般化Cox–Ross–Rubinstein二項木における欧州コールおよびデジタルオプション価格の離散化誤差を扱う。幾何学的な中心条件により、偶数・奇数ステップの価格誤差を位相別に分析する。",
+        "mainResult": "要旨によると、欧州コールでは偶奇それぞれの誤差展開と位相差を明示し、デジタルオプションでは半ノード規約により両位相の誤差を $O(n^{-1})$ にできる。数値実験は位相別誤差と予測された位相差を確認したと報告されている。",
+        "practicalApplication": "二項木の収束診断や外挿の改善、実装結果の係数レベルの検証に役立つ可能性がある。ただし、要旨からは実運用での有効性や他の価格モデルへの適用は確認できない。",
+        "methodology": "一般化CRR木に幾何学的中心条件を課し、オプション価格のテール表示と位相別漸近展開を導出する。さらにデジタルオプションの中心原子と半ノード規約を分析し、数値例で検証する。",
+        "limitations": "根拠は要旨に限られ、導出の仮定、数値実験の規模、ベースラインとの詳細な比較は不明である。対象は二項木による欧州オプション価格の収束誤差であり、電子取引、マーケットマイクロストラクチャ、金利モデルやイールドカーブには実質的に関係しない。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "オプション価格計算に関する数値金融の研究だが、サイトの主要対象分野には直接該当しないため、対象外と判定する。",
+        "tags": [
+          "二項木",
+          "オプション価格",
+          "数値誤差",
+          "収束解析"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study examines discretization errors in European call and digital option prices under a generalized Cox–Ross–Rubinstein tree. A geometric-centering condition is used to analyze errors separately for even and odd step counts.",
+          "mainResult": "According to the abstract, the study makes the phase-specific error expansions and phase gap explicit for European calls. For digital options, a half-node convention reduces the error in both phases to $O(n^{-1})$. Numerical experiments are reported to confirm the phase-specific errors and predicted phase gap.",
+          "practicalApplication": "The approach may improve convergence diagnostics and extrapolation for binomial trees, and support coefficient-level checks of implementations. The abstract does not establish its effectiveness in production or applicability to other pricing models.",
+          "methodology": "The authors impose a geometric-centering condition on a generalized CRR tree and derive a tail representation and phase-specific asymptotic expansions for option prices. They also analyze the central atom and half-node convention for digital options, with numerical examples for validation.",
+          "limitations": "Assessment is based only on the abstract; assumptions, the scale of the numerical experiments, and detailed comparisons with benchmarks are unknown. The work concerns convergence errors in binomial-tree European option pricing and is not materially related to electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "reason": "This is a numerical-finance study of option pricing, but it does not directly address the site's main subject areas and is therefore out of scope.",
+          "tags": [
+            "binomial tree",
+            "option pricing",
+            "numerical error",
+            "convergence analysis"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.02510": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.02530": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.04,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.02801": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.07,
+        "execution": 0.03,
+        "practical": 0.11
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本論文は、保険会社のデフォルトを考慮した保険料と自己資本を、協力ゲームの枠組みで同時に決定する方法を提案します。",
+        "mainResult": "要約によれば、特定の凸性・連続性条件の下で、一般に非凸となる保険ゲームにも空でないコアが存在することを証明し、均衡保険料ルールを構成します。",
+        "practicalApplication": "保険契約ごとのデフォルト可能な給付の価格付けと、保険会社の自己資本の内生的な決定に応用できる可能性があります。",
+        "methodology": "効用関数に依存しない協力ゲームを構成し、ファジーな Arrow–Debreu 型連合ゲームと、負債総額の劣勾配に属する価格測度を用いて均衡を分析します。",
+        "limitations": "結果は要約に示された評価汎関数の仮定に依存します。実証的検証や、電子取引・市場マイクロストラクチャー・金利モデル・イールドカーブへの直接的な適用は要約から確認できません。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "保険の価格付けと資本配分が主題であり、本サイトの電子執行、マーケットマイクロストラクチャー、金利モデル、イールドカーブの対象とは実質的な関連がありません。",
+        "tags": [
+          "保険",
+          "協力ゲーム",
+          "デフォルトリスク",
+          "保険料"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper proposes a cooperative-game framework for jointly determining insurance premiums and equity capital while accounting for insurer default.",
+          "mainResult": "According to the abstract, under specified convexity and continuity conditions, the authors prove that the generally non-convex insurance game has a non-empty core and construct equilibrium premium rules.",
+          "practicalApplication": "The framework may be applied to pricing defaultable benefits contract by contract and determining an insurer's equity capital endogenously.",
+          "methodology": "The authors formulate a utility-free cooperative game and analyze equilibrium using fuzzy Arrow–Debreu coalitional games and pricing measures in the subgradient of aggregate liabilities.",
+          "limitations": "The results depend on the valuation-functional assumptions stated in the abstract. The abstract provides no empirical validation and does not establish a direct application to electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "reason": "The paper focuses on insurance pricing and capital allocation, with no material connection to the site's coverage of electronic execution, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "insurance",
+            "cooperative games",
+            "default risk",
+            "premiums"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.02887": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.08,
+        "execution": 0.04,
+        "practical": 0.23
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本論文は、複数資産・複数時点のロバスト価格付けに、静的に取引可能な観測価格の制約を加える枠組みを提案する。",
+        "mainResult": "理論的な双対性と最適解の存在を示し、疎な線形計画によるヘッジ証明書を構成した。SPX/NDXのオートコーラブル例では、観測価格の追加によりロバスト価格区間が報告上48～66%縮小した。",
+        "practicalApplication": "取引可能な観測商品の価格を利用し、マルチアセット・エキゾチック商品のロバスト価格範囲や超・劣ヘッジを評価する用途が考えられる。",
+        "methodology": "マルチ期間のマルチアセット martingale optimal transport に線形価格制約を追加し、双対性を証明したうえで疎な線形計画を構築。三時点のSPX/NDX worst-of autocallableを大規模グリッドで検証した。",
+        "limitations": "実証例は単一の商品設定と合成データまたは独立した価格ライブラリに基づく。一般的な市場での有効性や計算時間などは、要旨からは確認できない。理論結果にも記載された成長条件や相対内部条件などが必要。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "ロバストなデリバティブ価格付けに関する研究であり、当サイトの電子執行、マーケットマイクロストラクチャ、金利モデル、イールドカーブ、金利の対象とは直接関係しない。",
+        "tags": [
+          "ロバスト価格付け",
+          "Martingale Optimal Transport",
+          "エキゾチックデリバティブ",
+          "ヘッジ"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper proposes a framework for robust pricing across multiple assets and dates by adding constraints from prices of statically traded observables.",
+          "mainResult": "It establishes theoretical duality and existence of optimal solutions, and constructs sparse linear programs yielding hedging certificates. In an SPX/NDX autocallable example, adding observable prices reportedly narrows the robust price interval by 48–66%.",
+          "practicalApplication": "The approach could use prices of tradable observables to assess robust price bounds and super- and sub-hedges for multi-asset exotic products.",
+          "methodology": "The authors add linear pricing constraints to multi-period, multi-asset martingale optimal transport, prove duality, and construct sparse linear programs. They test a three-date SPX/NDX worst-of autocallable on a large grid.",
+          "limitations": "The empirical illustration covers one product setup and uses either synthetic data or an independent pricing library. The abstract does not establish effectiveness in broader markets or report computational runtime. The theoretical results also require stated conditions, including growth and relative-interior assumptions.",
+          "reason": "This research concerns robust derivative pricing and is not directly related to the site's focus on electronic execution, market microstructure, interest-rate models, yield curves, or rates.",
+          "tags": [
+            "Robust pricing",
+            "Martingale Optimal Transport",
+            "Exotic derivatives",
+            "Hedging"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.02999": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.04,
+        "execution": 0.04,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.03133": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.01,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.03200": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.2,
+        "practical": 0.05
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本研究はAmazonのBuy Boxを題材に、販売プラットフォームが露出配分を通じて出品者の価格設定をどう誘導できるかを分析する。",
+        "mainResult": "需要が既知で出品者の費用が等しい理論モデルでは、同価格時の露出弾力性に条件を課すと、手数料収入を最大化する価格が唯一の純粋戦略ナッシュ均衡になると報告する。また、再構成したAmazonの出品履歴では、競合より高値の出品者は特集されにくく、マッチした商品・30分枠の42%で特集出品者が観測最安値より高かった。",
+        "practicalApplication": "プラットフォームの露出ルールや価格推奨の設計に示唆を与える可能性があるが、電子取引の執行、金融市場の市場構造、金利・イールドカーブ研究への直接的な応用は示されていない。",
+        "methodology": "同一で既知の費用と既知需要を仮定した理論モデルで均衡条件を導き、Amazonの6か月分の再構成出品履歴を記述的に分析する。",
+        "limitations": "提示された抄録だけでは、露出弾力性の推定値、データ構築・マッチングの詳細、因果効果の識別、理論結果の経験的検証は確認できない。モデルは等費用・既知需要など強い仮定に依存する。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "プラットフォーム経済学と小売価格設定に関する研究であり、対象サイトの電子取引・市場マイクロ構造・金利分野とは実質的な関連がない。",
+        "tags": [
+          "プラットフォーム経済学",
+          "価格設定",
+          "露出配分",
+          "Amazon Buy Box"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "Using Amazon's Buy Box as motivation, the paper studies how a platform can influence sellers' pricing through exposure allocation.",
+          "mainResult": "In a theoretical model with known demand and equal seller costs, the paper reports that a condition on exposure elasticity at a tie makes the commission-maximizing price the unique pure-strategy Nash equilibrium. In six months of reconstructed Amazon offer histories, sellers pricing above rivals were less likely to be featured, and in 42% of matched product half-hours the featured seller charged more than the cheapest observed offer.",
+          "practicalApplication": "The findings may inform platform exposure rules and price-recommendation design, but the abstract shows no direct application to electronic-trading execution, financial-market microstructure, or interest-rate and yield-curve research.",
+          "methodology": "The authors derive equilibrium conditions in a theoretical model assuming equal, known costs and known demand, and conduct a descriptive analysis of six months of reconstructed Amazon offer histories.",
+          "limitations": "The abstract does not provide the exposure-elasticity estimate, details of data construction or matching, causal identification, or empirical validation of the theoretical result. The model relies on strong assumptions, including equal costs and known demand.",
+          "reason": "This is research on platform economics and retail pricing, with no material connection to the site's focus on electronic trading, market microstructure, or rates.",
+          "tags": [
+            "platform economics",
+            "pricing",
+            "exposure allocation",
+            "Amazon Buy Box"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.03609": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.84,
+        "practical": 0.12
+      },
+      "screenAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "本研究は、凍結されたBitcoin価格予測を、棄権や閾値調整を含む時系列順の意思決定層を通じて評価する。",
+        "mainResult": "報告によれば、全予測ファミリーでH1の平均絶対誤差は起点価格の持続予測を上回った。年間選択した全手法は、1 exposure-unit change当たり10ベーシスポイントのコスト下で純損失となり、buy-and-holdを大幅に下回った。対照戦略との同時区間はいずれもゼロを含む。",
+        "practicalApplication": "予測精度だけでなく、棄権、取引コスト、設定選択を含めた時系列順の評価が、実運用可能性の検証に有用であることを示す。",
+        "methodology": "7ファミリーの45個の凍結予測系列を対象に、2017年の較正履歴と2018～2025年の共通リターン区間を用いて評価。1分遅延の始値で執行し、実際のエクスポージャー変化にコストを課した。ブロック再標本化で閾値選択と切替コストも検討した。",
+        "limitations": "対象は時間足Bitcoin予測に限られる。要旨だけでは予測モデル、意思決定ルール、コスト設定の詳細や、他市場・別の執行条件への一般化可能性を判断できない。また、報告された同時区間は対照戦略との差がゼロでないことを確立していない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "予測誤差から実際の取引成果への評価を扱い、取引コストと時系列での設定選択を明示しているため、電子取引・戦略評価の読者に関連する。ただし、対象範囲は限定的で、優位性を示す統計的証拠も要旨からは確認できない。",
+        "tags": [
+          "電子取引",
+          "Bitcoin",
+          "予測評価",
+          "取引コスト",
+          "時系列評価"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "This study evaluates frozen Bitcoin price forecasts through a chronological decision layer that includes abstention and threshold adaptation.",
+          "mainResult": "The authors report that H1 mean absolute error exceeded origin-price persistence for every forecast family. All annually selected procedures lost net capital with costs of 10 basis points per exposure-unit change and substantially underperformed buy-and-hold. Simultaneous intervals against comparison strategies all included zero.",
+          "practicalApplication": "The study illustrates the value of evaluating forecasts chronologically with abstention, trading costs, and configuration selection included, rather than relying on forecast accuracy alone.",
+          "methodology": "The evaluation covers 45 frozen forecast streams from seven families, using 2017 calibration histories and common return intervals from 2018 to 2025. Execution is at opens delayed by one minute, with costs charged on actual exposure changes. Block resampling examines threshold selection and switching costs.",
+          "limitations": "The scope is limited to hourly Bitcoin forecasts. The abstract does not provide enough detail to assess the forecasting models, decision rules, cost assumptions, or generalizability to other markets and execution conditions. The reported simultaneous intervals do not establish nonzero differences from the comparison strategies.",
+          "reason": "The paper addresses the evaluation of realized trading outcomes rather than forecast errors alone, explicitly accounting for trading costs and chronological configuration selection. It is relevant to electronic-trading and strategy-evaluation readers, but its scope is narrow and the abstract does not establish statistical evidence of outperformance.",
+          "tags": [
+            "electronic trading",
+            "Bitcoin",
+            "forecast evaluation",
+            "trading costs",
+            "chronological evaluation"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "BitstampのBTC/USDを対象に、重みを固定した時系列基盤モデル7系列・計45本の予測を、買い・売り・見送りの判断に変換して検証した研究。2017年を初期較正に使い、2018年1月から2025年7月までの共通65,646区間で運用成績を比較した。年ごとに予測設定を選ぶ戦略が実際にポジションを持ったのは、各戦略で全区間の$0.003\\%$から$0.416\\%$にすぎず、長い価格履歴が多数の売買機会を意味するわけではなかった。",
+        "mainResult": "1時間先の平均絶対誤差は、7系列すべてで直近終値をそのまま使う予測より大きかった。ポジションを1単位変更するごとに10 bpを課すと、累積純収益率は年次選択戦略で$-47.03\\%$から$-6.84\\%$、1時間先予測に統一した戦略で$-48.09\\%$から$-2.29\\%$となり、すべて現金を下回った。同じ閾値選択を使う単純な逆張りは$-4.06\\%$で、年次選択の全7系列より損失が小さかった。BTCの買い持ちは$918.57\\%$を得たが、常時投資で最大ドローダウンも$77.22\\%$だった。買い持ちおよび能動的な対照戦略との年率対数収益率差について、基準仕様の同時95%区間はすべてゼロを含み、観測された順位の再現性までは示していない。",
+        "practicalApplication": "売買シグナルの費用感応度を調べる際は、同じポジション履歴のまま手数料だけを変える検証と、手数料を変えて売買判断から選び直す検証を分けたい。前者では手数料をゼロにしても年次選択戦略の7系列中6系列が損失だった。また、売買時点を固定して方向だけを買いに置き換えると、TOTOの年次戦略は$-25.45\\%$から$26.52\\%$に変わったが、差のすべては1回の2時間の取引による。戦略を採用する前に、累積損益と併せて、それを支える取引回数と個別取引への集中度を確認するのに役立つ。",
+        "methodology": "直近512時間のデータに基づく予測価格と終値の乖離をシグナルとした。毎時、判断時点までに結果が確定した最大8,760区間を使い、21通りの閾値を年率複利収益率と年率ボラティリティの比で評価し、正のスコアがなければ現金を選んだ。年次選択では、各系列について直前の最長24か月の成績から予測期間・集約方法または現金を選んだ。時間足確定の1分後の分足始値を約定価格の代理とし、反転は2単位、最終清算も含めて実際のポジション変更に課金した。年別のブロック・ブートストラップでは、1時間先戦略は各標本で閾値選択と費用を再計算したが、年次戦略は実現した選択を固定して収益率差を再標本化した。",
+        "limitations": "判断は時系列順でも、検証手順は履歴を見た後に定めており、未使用期間による検証ではない。単一取引所の単一銘柄に限られ、閾値評価の履歴を1年から2年に延ばすだけでTiRexの累積収益率は$-7.42\\%$から$65.75\\%$に変わった。分足始値は約定を保証せず、実際のスプレッド、推論遅延、借入・資金調達費用、市場インパクトは検証していない。モデル間で入力も異なり、事前学習データとの重複は不明で、一部の重みの版や乱数シードも特定できない。再標本化は保存済み予測と観測期間に条件付けたもので、将来の市場環境や予測の再生成に伴う不確実性は含まない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "電子取引のシグナルを検証する読者に推奨する。特に、費用が既存の取引の損益を削る効果と、過去の成績を変えて次の取引の選択を変える効果を、同じ予測データで切り分けた点に価値がある。利益の出るモデルや執行方法を提示する論文ではなく、バックテストの設計と解釈の参考文献として有用である。",
+        "tags": [
+          "電子取引",
+          "ビットコイン",
+          "時系列基盤モデル",
+          "ウォークフォワード検証",
+          "取引コスト",
+          "適応的閾値",
+          "取引の集中度",
+          "ブロック・ブートストラップ"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The study tests how 45 forecast streams from seven frozen time-series foundation model families translate into long, short, or flat positions in Bitstamp BTC/USD. It uses 2017 for initial calibration and compares performance over 65,646 common return intervals from January 2018 to July 2025. The strategies that selected a forecast configuration each year held positions in only $0.003\\%$ to $0.416\\%$ of intervals each: a long price history did not provide a large number of trading opportunities.",
+          "mainResult": "All seven families had higher one-hour-ahead mean absolute error than simply predicting the latest close. At 10 bp per unit of position change, cumulative net returns ranged from $-47.03\\%$ to $-6.84\\%$ for the annual-selection strategies and from $-48.09\\%$ to $-2.29\\%$ when all families used one-hour forecasts. All underperformed cash. A simple reversal signal using the same threshold selector lost $-4.06\\%$ in return terms, less than any annual-selection strategy. BTC buy-and-hold returned $918.57\\%$, but it was continuously invested and experienced a $77.22\\%$ maximum drawdown. All reference simultaneous 95% intervals for annualized log-return differences against buy-and-hold and the active controls included zero, so the observed rankings are not established as reproducible.",
+          "practicalApplication": "When testing a trading signal's cost sensitivity, distinguish changing fees on a fixed position history from changing fees and rerunning the trading decisions. In the fixed-position test, six of the seven annual-selection strategies still lost money at zero fees. Holding active times fixed and replacing direction with long exposure changed TOTO's annual-strategy return from $-25.45\\%$ to $26.52\\%$, but one two-hour trade accounted for the entire difference. Before adopting a strategy, check how many trades support its cumulative return and how much comes from individual trades.",
+          "methodology": "The signal was the deviation of the forecast price from the latest close, based on the preceding 512 hours of data. Each hour, the selector scored 21 thresholds by annualized compounded return divided by annualized volatility, using up to 8,760 intervals whose outcomes were already known. It chose cash if no score was positive. For each family, annual selection used up to 24 preceding months to choose a forecast horizon and aggregation method, or cash. The minute-bar open one minute after the hourly bar closed served as the fill proxy. Charges applied to actual position changes, counting a reversal as two units and including final liquidation. In the year-stratified block bootstrap, the authors recomputed threshold choices and costs for the one-hour strategies in each sample. For the annual strategies, they held realized choices fixed and resampled return differences.",
+          "limitations": "Although decisions were chronologically ordered, the protocol was specified after inspecting the history; there was no untouched evaluation period. The study covers one asset on one venue. Extending the threshold-scoring history from one year to two changed TiRex's cumulative return from $-7.42\\%$ to $65.75\\%$. Minute opens do not guarantee fills, and the study does not test actual spreads, inference latency, borrowing or funding costs, or market impact. Inputs differ across models, pretraining overlap is unknown, and some weight revisions and random seeds cannot be identified. Resampling is conditional on the archived forecasts and observed period; it does not capture uncertainty from future market regimes or forecast regeneration.",
+          "reason": "Recommended for readers evaluating electronic trading signals. Its particular value is using the same forecasts to separate the cost of executing a given set of trades from the effect fees have on subsequent trade selection through past performance. It is a useful reference for backtest design and interpretation, not a source of a profitable model or execution method.",
+          "tags": [
+            "electronic trading",
+            "Bitcoin",
+            "time-series foundation models",
+            "walk-forward evaluation",
+            "transaction costs",
+            "adaptive thresholds",
+            "trade concentration",
+            "block bootstrap"
+          ]
+        }
+      }
+    },
+    "2612.03801": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.02,
+        "practical": 0.07
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.03869": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.04,
+        "execution": 0.05,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.03885": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.07,
+        "execution": 0.04,
+        "practical": 0.18
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "Black–Scholes枠組みで、境界形状に適合した固有関数展開を用いて二資産の連続監視ノックアウト・オプションを価格評価する手法を検討しています。",
+        "mainResult": "報告によれば、曲線状バリアでの価格は有限差分法と0.002%以内で一致しました。精度をそろえた比較では一方が一律に高速とはならず、スペクトル法の利点は時間への厳密な依存、同じバリア上でのペイオフ再評価の容易さ、独立した検算手段にあるとしています。",
+        "practicalApplication": "固定バリア上で異なるペイオフを繰り返し評価する場合や、有限差分法の独立検証に利用できる可能性があります。提示された対象は二資産ノックアウト・オプションであり、電子執行、マーケット・マイクロストラクチャー、金利モデル、イールドカーブへの直接的な応用は示されていません。",
+        "methodology": "座標変換後の有界領域に対し、長方形、円、楕円の形状に応じてフーリエ正弦、ベッセル、マシュー固有関数を選び、ペイオフを展開して価格を有限和で近似します。白色化座標の二次精度有限差分法およびモンテカルロ法と比較しています。",
+        "limitations": "要約からは、精度比較の対象条件や計算時間の詳細、モデル仮定の頑健性は確認できません。結果はBlack–Scholes枠組みの特定の二資産バリア商品に関するもので、他の市場やモデルへの一般化は示されていません。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "数理金融のオプション価格評価に関する研究ですが、対象サイトの中心領域である電子執行、マーケット・マイクロストラクチャー、金利モデル、イールドカーブとは実質的な関連が薄いためです。",
+        "tags": [
+          "オプション価格評価",
+          "ノックアウト・オプション",
+          "スペクトル法",
+          "Black–Scholes"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper studies pricing two-asset continuously monitored knockout options in the Black–Scholes framework using eigenfunction expansions adapted to the boundary geometry.",
+          "mainResult": "The abstract reports that prices for curved barriers agree with a finite-difference scheme within 0.002%. At matched accuracy, neither method is uniformly faster; the stated advantages of the spectral method are its exact dependence on time, inexpensive repricing for new payoffs on a fixed barrier, and use as an independent check.",
+          "practicalApplication": "The method may be useful for repeated valuation of different payoffs on a fixed barrier and as an independent check of finite-difference results. The stated application is two-asset knockout options, with no direct application to electronic execution, market microstructure, interest-rate models, or yield curves indicated.",
+          "methodology": "For the bounded domain after a coordinate transformation, the method selects Fourier sine, Bessel, or Mathieu eigenfunctions according to whether the geometry is rectangular, circular, or elliptical. It expands the payoff and approximates prices by a finite sum, comparing results with a second-order finite-difference scheme in whitened coordinates and with Monte Carlo.",
+          "limitations": "The abstract does not specify the conditions of the accuracy comparison, detailed runtimes, or robustness of the model assumptions. The results concern particular two-asset barrier products in the Black–Scholes framework, and generalization to other markets or models is not established.",
+          "reason": "This is research on option pricing in mathematical finance, but it has little material connection to the site's core areas of electronic execution, market microstructure, interest-rate models, and yield curves.",
+          "tags": [
+            "Option pricing",
+            "Knockout options",
+            "Spectral methods",
+            "Black–Scholes"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.03947": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.05,
+        "practical": 0.07
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.03978": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.01,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.04009": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.04,
+        "execution": 0.05,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.04137": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.05,
+        "practical": 0.05
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.04239": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.04,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 696,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 750,
+      "estimatedCostUsd": 2.9232e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02489v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 853,
+      "outputTokens": 821,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1674,
+      "estimatedCostUsd": 0.000496,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02489v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 608,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 662,
+      "estimatedCostUsd": 2.5536e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02510v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 864,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 918,
+      "estimatedCostUsd": 3.6288e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02530v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 691,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 745,
+      "estimatedCostUsd": 2.9022e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02801v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 846,
+      "outputTokens": 682,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1528,
+      "estimatedCostUsd": 0.000426,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02801v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 800,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 854,
+      "estimatedCostUsd": 3.36e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02887v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 949,
+      "outputTokens": 926,
+      "reasoningTokens": 125,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1875,
+      "estimatedCostUsd": 0.000558,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02887v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 649,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 703,
+      "estimatedCostUsd": 2.7258e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02999v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 679,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 733,
+      "estimatedCostUsd": 2.8518e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03133v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 583,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 637,
+      "estimatedCostUsd": 2.4486e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03200v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 753,
+      "outputTokens": 757,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1510,
+      "estimatedCostUsd": 0.000454,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03200v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 682,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 736,
+      "estimatedCostUsd": 2.8644e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03609v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 828,
+      "outputTokens": 953,
+      "reasoningTokens": 108,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1781,
+      "estimatedCostUsd": 0.000559,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03609v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 30276,
+      "outputTokens": 2670,
+      "reasoningTokens": 428,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 30064,
+      "totalTokens": 32946,
+      "estimatedCostUsd": 0.409136,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 43,
+      "paperIds": [
+        "2612.03609v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 566,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 620,
+      "estimatedCostUsd": 2.3772e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03801v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 632,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 686,
+      "estimatedCostUsd": 2.6544e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03869v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 776,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 830,
+      "estimatedCostUsd": 3.2592e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03885v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 918,
+      "outputTokens": 1058,
+      "reasoningTokens": 93,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1976,
+      "estimatedCostUsd": 0.000621,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03885v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 627,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 681,
+      "estimatedCostUsd": 2.6334e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03947v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 581,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 635,
+      "estimatedCostUsd": 2.4402e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03978v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 533,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 587,
+      "estimatedCostUsd": 2.2386e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04009v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 743,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 797,
+      "estimatedCostUsd": 3.1206e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04137v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 717,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 771,
+      "estimatedCostUsd": 3.0114e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04239v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}

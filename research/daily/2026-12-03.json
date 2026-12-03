@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 2,
+  "reportKind": "daily",
+  "reportDate": "2026-12-03",
+  "generatedAt": "2026-12-03T08:05:16Z",
+  "status": "UPDATE_CONFIRMED",
+  "message": "arXiv batch 2026-12-03 was confirmed with 1 relevant paper(s).",
+  "expectedBatchDate": "2026-12-03",
+  "observedBatchDate": "2026-12-03",
+  "periodStart": null,
+  "periodEnd": null,
+  "papers": [
+    {
+      "metadata": {
+        "arxivId": "2612.03609v1",
+        "title": "From Forecast Error to Trading Outcomes: A Chronological Decision-Layer Evaluation of Frozen Models in Hourly Bitcoin",
+        "authors": [
+          "Jan Wołyniak",
+          "Robert Ślepaczuk"
+        ],
+        "submittedDate": "2026-12-02",
+        "updatedDate": "2026-12-02",
+        "categories": [
+          "q-fin.CP",
+          "q-fin.ST"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "BitstampのBTC/USDを対象に、重みを固定した時系列基盤モデル7系列・計45本の予測を、買い・売り・見送りの判断に変換して検証した研究。2017年を初期較正に使い、2018年1月から2025年7月までの共通65,646区間で運用成績を比較した。年ごとに予測設定を選ぶ戦略が実際にポジションを持ったのは、各戦略で全区間の$0.003\\%$から$0.416\\%$にすぎず、長い価格履歴が多数の売買機会を意味するわけではなかった。",
+        "mainResult": "1時間先の平均絶対誤差は、7系列すべてで直近終値をそのまま使う予測より大きかった。ポジションを1単位変更するごとに10 bpを課すと、累積純収益率は年次選択戦略で$-47.03\\%$から$-6.84\\%$、1時間先予測に統一した戦略で$-48.09\\%$から$-2.29\\%$となり、すべて現金を下回った。同じ閾値選択を使う単純な逆張りは$-4.06\\%$で、年次選択の全7系列より損失が小さかった。BTCの買い持ちは$918.57\\%$を得たが、常時投資で最大ドローダウンも$77.22\\%$だった。買い持ちおよび能動的な対照戦略との年率対数収益率差について、基準仕様の同時95%区間はすべてゼロを含み、観測された順位の再現性までは示していない。",
+        "practicalApplication": "売買シグナルの費用感応度を調べる際は、同じポジション履歴のまま手数料だけを変える検証と、手数料を変えて売買判断から選び直す検証を分けたい。前者では手数料をゼロにしても年次選択戦略の7系列中6系列が損失だった。また、売買時点を固定して方向だけを買いに置き換えると、TOTOの年次戦略は$-25.45\\%$から$26.52\\%$に変わったが、差のすべては1回の2時間の取引による。戦略を採用する前に、累積損益と併せて、それを支える取引回数と個別取引への集中度を確認するのに役立つ。",
+        "methodology": "直近512時間のデータに基づく予測価格と終値の乖離をシグナルとした。毎時、判断時点までに結果が確定した最大8,760区間を使い、21通りの閾値を年率複利収益率と年率ボラティリティの比で評価し、正のスコアがなければ現金を選んだ。年次選択では、各系列について直前の最長24か月の成績から予測期間・集約方法または現金を選んだ。時間足確定の1分後の分足始値を約定価格の代理とし、反転は2単位、最終清算も含めて実際のポジション変更に課金した。年別のブロック・ブートストラップでは、1時間先戦略は各標本で閾値選択と費用を再計算したが、年次戦略は実現した選択を固定して収益率差を再標本化した。",
+        "limitations": "判断は時系列順でも、検証手順は履歴を見た後に定めており、未使用期間による検証ではない。単一取引所の単一銘柄に限られ、閾値評価の履歴を1年から2年に延ばすだけでTiRexの累積収益率は$-7.42\\%$から$65.75\\%$に変わった。分足始値は約定を保証せず、実際のスプレッド、推論遅延、借入・資金調達費用、市場インパクトは検証していない。モデル間で入力も異なり、事前学習データとの重複は不明で、一部の重みの版や乱数シードも特定できない。再標本化は保存済み予測と観測期間に条件付けたもので、将来の市場環境や予測の再生成に伴う不確実性は含まない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "電子取引のシグナルを検証する読者に推奨する。特に、費用が既存の取引の損益を削る効果と、過去の成績を変えて次の取引の選択を変える効果を、同じ予測データで切り分けた点に価値がある。利益の出るモデルや執行方法を提示する論文ではなく、バックテストの設計と解釈の参考文献として有用である。",
+        "tags": [
+          "電子取引",
+          "ビットコイン",
+          "時系列基盤モデル",
+          "ウォークフォワード検証",
+          "取引コスト",
+          "適応的閾値",
+          "取引の集中度",
+          "ブロック・ブートストラップ"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The study tests how 45 forecast streams from seven frozen time-series foundation model families translate into long, short, or flat positions in Bitstamp BTC/USD. It uses 2017 for initial calibration and compares performance over 65,646 common return intervals from January 2018 to July 2025. The strategies that selected a forecast configuration each year held positions in only $0.003\\%$ to $0.416\\%$ of intervals each: a long price history did not provide a large number of trading opportunities.",
+          "mainResult": "All seven families had higher one-hour-ahead mean absolute error than simply predicting the latest close. At 10 bp per unit of position change, cumulative net returns ranged from $-47.03\\%$ to $-6.84\\%$ for the annual-selection strategies and from $-48.09\\%$ to $-2.29\\%$ when all families used one-hour forecasts. All underperformed cash. A simple reversal signal using the same threshold selector lost $-4.06\\%$ in return terms, less than any annual-selection strategy. BTC buy-and-hold returned $918.57\\%$, but it was continuously invested and experienced a $77.22\\%$ maximum drawdown. All reference simultaneous 95% intervals for annualized log-return differences against buy-and-hold and the active controls included zero, so the observed rankings are not established as reproducible.",
+          "practicalApplication": "When testing a trading signal's cost sensitivity, distinguish changing fees on a fixed position history from changing fees and rerunning the trading decisions. In the fixed-position test, six of the seven annual-selection strategies still lost money at zero fees. Holding active times fixed and replacing direction with long exposure changed TOTO's annual-strategy return from $-25.45\\%$ to $26.52\\%$, but one two-hour trade accounted for the entire difference. Before adopting a strategy, check how many trades support its cumulative return and how much comes from individual trades.",
+          "methodology": "The signal was the deviation of the forecast price from the latest close, based on the preceding 512 hours of data. Each hour, the selector scored 21 thresholds by annualized compounded return divided by annualized volatility, using up to 8,760 intervals whose outcomes were already known. It chose cash if no score was positive. For each family, annual selection used up to 24 preceding months to choose a forecast horizon and aggregation method, or cash. The minute-bar open one minute after the hourly bar closed served as the fill proxy. Charges applied to actual position changes, counting a reversal as two units and including final liquidation. In the year-stratified block bootstrap, the authors recomputed threshold choices and costs for the one-hour strategies in each sample. For the annual strategies, they held realized choices fixed and resampled return differences.",
+          "limitations": "Although decisions were chronologically ordered, the protocol was specified after inspecting the history; there was no untouched evaluation period. The study covers one asset on one venue. Extending the threshold-scoring history from one year to two changed TiRex's cumulative return from $-7.42\\%$ to $65.75\\%$. Minute opens do not guarantee fills, and the study does not test actual spreads, inference latency, borrowing or funding costs, or market impact. Inputs differ across models, pretraining overlap is unknown, and some weight revisions and random seeds cannot be identified. Resampling is conditional on the archived forecasts and observed period; it does not capture uncertainty from future market regimes or forecast regeneration.",
+          "reason": "Recommended for readers evaluating electronic trading signals. Its particular value is using the same forecasts to separate the cost of executing a given set of trades from the effect fees have on subsequent trade selection through past performance. It is a useful reference for backtest design and interpretation, not a source of a profitable model or execution method.",
+          "tags": [
+            "electronic trading",
+            "Bitcoin",
+            "time-series foundation models",
+            "walk-forward evaluation",
+            "transaction costs",
+            "adaptive thresholds",
+            "trade concentration",
+            "block bootstrap"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 682,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 736,
+          "estimatedCostUsd": 2.8644e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.03609v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 828,
+          "outputTokens": 953,
+          "reasoningTokens": 108,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1781,
+          "estimatedCostUsd": 0.000559,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.03609v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 30276,
+          "outputTokens": 2670,
+          "reasoningTokens": 428,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 30064,
+          "totalTokens": 32946,
+          "estimatedCostUsd": 0.409136,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 43,
+          "paperIds": [
+            "2612.03609v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 696,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 750,
+      "estimatedCostUsd": 2.9232e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02489v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 853,
+      "outputTokens": 821,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1674,
+      "estimatedCostUsd": 0.000496,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02489v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 608,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 662,
+      "estimatedCostUsd": 2.5536e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02510v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 864,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 918,
+      "estimatedCostUsd": 3.6288e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02530v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 691,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 745,
+      "estimatedCostUsd": 2.9022e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02801v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 846,
+      "outputTokens": 682,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1528,
+      "estimatedCostUsd": 0.000426,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02801v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 800,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 854,
+      "estimatedCostUsd": 3.36e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02887v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 949,
+      "outputTokens": 926,
+      "reasoningTokens": 125,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1875,
+      "estimatedCostUsd": 0.000558,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02887v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 649,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 703,
+      "estimatedCostUsd": 2.7258e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.02999v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 679,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 733,
+      "estimatedCostUsd": 2.8518e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03133v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 583,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 637,
+      "estimatedCostUsd": 2.4486e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03200v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 753,
+      "outputTokens": 757,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1510,
+      "estimatedCostUsd": 0.000454,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03200v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 682,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 736,
+      "estimatedCostUsd": 2.8644e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03609v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 828,
+      "outputTokens": 953,
+      "reasoningTokens": 108,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1781,
+      "estimatedCostUsd": 0.000559,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03609v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 30276,
+      "outputTokens": 2670,
+      "reasoningTokens": 428,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 30064,
+      "totalTokens": 32946,
+      "estimatedCostUsd": 0.409136,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 43,
+      "paperIds": [
+        "2612.03609v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 566,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 620,
+      "estimatedCostUsd": 2.3772e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03801v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 632,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 686,
+      "estimatedCostUsd": 2.6544e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03869v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 776,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 830,
+      "estimatedCostUsd": 3.2592e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03885v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 918,
+      "outputTokens": 1058,
+      "reasoningTokens": 93,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1976,
+      "estimatedCostUsd": 0.000621,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03885v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 627,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 681,
+      "estimatedCostUsd": 2.6334e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03947v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 581,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 635,
+      "estimatedCostUsd": 2.4402e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.03978v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 533,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 587,
+      "estimatedCostUsd": 2.2386e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04009v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 743,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 797,
+      "estimatedCostUsd": 3.1206e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04137v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 717,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 771,
+      "estimatedCostUsd": 3.0114e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04239v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}

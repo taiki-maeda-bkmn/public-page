@@ -2,6 +2,27 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-03-daily-openai-01",
+      "date": "2026-12-03",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.03609v1",
+          "title": "From Forecast Error to Trading Outcomes: A Chronological Decision-Layer Evaluation of Frozen Models in Hourly Bitcoin",
+          "authors": [
+            "Jan Wołyniak",
+            "Robert Ślepaczuk"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-11-30-daily-openai-01",
       "date": "2026-11-30",
       "kind": "daily",
