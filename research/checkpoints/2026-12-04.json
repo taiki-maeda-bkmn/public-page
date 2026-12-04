@@ -1,0 +1,566 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-04",
+  "fingerprint": "5e8349d4c2171bdd276c05852387220cb35dfb7a655062742a36e700a43bb0d1",
+  "candidateFingerprints": {
+    "2612.04380": "432df9cec6039ff543ff29a53692ea7877bc676f15e18db6269ef99cb3e21fb7",
+    "2612.04867": "256a93cbc73c23a5f99b28f248d448498bef53cf17c77bf3aef410c529884311",
+    "2612.04902": "38ecbce4f0a44b2d797e7df179808fd1e5b07af439cdba7f85f8620a4931c57e",
+    "2612.05014": "f6289febe50609b399463cc24790a93b7ab1557f2970c463a625f6e499cc7f44",
+    "2612.05081": "73f45ea4824e16456b1fd5bf2641e20d5955f3082295fe03bea39b4351ed9b09",
+    "2612.05357": "c803260d00d57b14f6d97066e56781caa07463b3da71eb0f5f464869c561d7fc",
+    "2612.05688": "7ea75cce11638ce932a7233aabdb488d5c092f17f9a42ddd27efbd0051c64b27",
+    "2612.05850": "cd229aecdd55fbfdbb7393bdd26102934ad496a0c07882de9974bb3fb062c3a9",
+    "2612.05866": "717cd278bedb3fcebc2abff81663e177442e76141cab88d504973f54ae1e3a84",
+    "2612.05905": "a1a9f1828cad8d4b314b77afc43237de7bde39812287e1a32126dc073f539095",
+    "2612.06239": "f927732f02ec3b39f78a02048db9ea303c95fa7fc023d0005f6b1562efd2e6fe"
+  },
+  "results": {
+    "2612.04380": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.04867": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.04902": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.07,
+        "execution": 0.03,
+        "practical": 0.2
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "再保険者が価格クラス数・分類規則・保険料を選ぶ、競争保険会社間の再保険・投資ゲームを分析する。",
+        "mainResult": "適切な仮定の下で均衡の存在と一意性を示し、価格最適化の計算法および人口が増える場合の平均場近似の収束を証明した。6社の例では、3クラスで一律料率から個別料率への移行による利得の約91%を得た。",
+        "practicalApplication": "再保険者が分類クラス数と料率を設計する際の数理的な最適化手法を示す。ただし、電子取引・市場構造・金利やイールドカーブを扱う研究ではない。",
+        "methodology": "有限人数と平均場のStackelbergゲームを定式化し、共通保険エクスポージャーを固定点で特徴づける。保険料領域を多面体領域に分割し、各領域の二次目的関数を再帰的に最適化する。",
+        "limitations": "結論は要約に記された仮定やコンパクト性・一様性条件に依存する。数値例は6社に限られ、実データでの検証や実務上の頑健性は要約から確認できない。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "保険数理・再保険の最適化が主題であり、本サイトの対象分野との実質的な関連性は低い。",
+        "tags": [
+          "再保険",
+          "保険料差別化",
+          "平均場ゲーム",
+          "Stackelbergゲーム"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper analyzes reinsurance-investment games among competing insurers, in which a reinsurer chooses the number of pricing classes, a classification rule, and premiums.",
+          "mainResult": "Under suitable assumptions, the authors establish equilibrium existence and uniqueness, provide a premium-optimization method, and prove convergence of a mean-field approximation as the population grows. In a six-insurer example, three classes capture about 91% of the gain from moving from a common rate to insurer-specific rates.",
+          "practicalApplication": "The paper provides a mathematical optimization approach for reinsurers designing pricing classes and premiums. It does not study electronic trading, market structure, interest rates, or yield curves.",
+          "methodology": "The authors formulate finite-player and mean-field Stackelberg games and characterize common-insurance exposure by a fixed point. They partition the premium domain into polyhedral regions and recursively optimize the quadratic objective on each region.",
+          "limitations": "The conclusions depend on the assumptions and compactness and uniformity conditions stated in the abstract. The numerical example is limited to six insurers, and the abstract does not establish validation on real data or practical robustness.",
+          "reason": "The paper focuses on actuarial science and reinsurance optimization, with little material relevance to the site's target areas.",
+          "tags": [
+            "reinsurance",
+            "premium differentiation",
+            "mean-field games",
+            "Stackelberg games"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.05014": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.05,
+        "practical": 0.09
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.05081": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.02,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.05357": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.07,
+        "execution": 0.06,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.05688": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.01,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.05850": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.05866": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.04,
+        "execution": 0.98,
+        "practical": 0.52
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "本研究は、LLMを用いた取引の同期がデジタル資産市場の流動性と急落リスクに与える影響を分析する。",
+        "mainResult": "著者らは、GPT-4公開後のニュース局面で、スプレッド縮小と価格発見の加速に加え、日中の急落テールリスクが48.30%増加したと報告する。アルゴリズムの混雑がリスク増幅の47.22%を媒介し、複数資産の同時急落の広がりも54.57%増したという。",
+        "practicalApplication": "リアルタイムの混雑指標に応じてマーケットメイクのエクスポージャーを調整することが、急落時の損失抑制に役立つ可能性を示す。ただし、これは要旨記載のバックテスト結果であり、実運用での有効性は未確認である。",
+        "methodology": "20の主要デジタル資産を対象に、ニュース量の多寡と情報到来局面を比較する三重差分分析を実施。XGBoost、SHAP、ブートストラップ媒介分析、レジーム切替・ネットワーク分析、および摩擦調整済みアウト・オブ・サンプル検証を用いる。",
+        "limitations": "評価は要旨に基づき、データ期間、変数定義、推定の詳細や効果の不確実性は確認できない。GPT-4公開を外生ショックとする識別の妥当性や、暗号資産市場以外への一般化、バックテストの実運用可能性も要旨だけでは判断できない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "アルゴリズム取引の同期と市場の急落リスクを結び付け、混雑を考慮したリスク管理を検討する点で、マーケットマイクロストラクチャ分野に関連性が高い。定量的な主張の検証には本文の確認が必要。",
+        "tags": [
+          "LLM取引",
+          "アルゴリズム混雑",
+          "フラッシュクラッシュ",
+          "デジタル資産",
+          "市場マイクロストラクチャ",
+          "システミックリスク"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This study analyzes how synchronized LLM-driven trading affects liquidity and crash risk in digital asset markets.",
+          "mainResult": "The authors report that, after GPT-4's launch, news-event periods saw narrower spreads and faster price discovery, alongside a 48.30% increase in intraday flash-crash tail risk. They report that algorithmic crowding mediated 47.22% of the risk amplification and that the breadth of multi-asset co-crashes rose by 54.57%.",
+          "practicalApplication": "The findings suggest that adjusting market-making exposure in response to real-time crowding signals may help limit losses during flash crashes. However, this is a backtest result reported in the abstract, and its effectiveness in live trading is unverified.",
+          "methodology": "The study uses 20 major digital assets in a triple-difference analysis comparing assets with more versus less news and periods around information arrivals. It also applies XGBoost, SHAP, bootstrap mediation analysis, regime-switching and network analyses, and a friction-adjusted out-of-sample evaluation.",
+          "limitations": "This assessment is based on the abstract; the sample period, variable definitions, estimation details, and uncertainty around the estimates are not available. The abstract alone does not establish the validity of treating GPT-4's launch as an exogenous shock, generalizability beyond crypto markets, or the live-trading feasibility of the backtest.",
+          "reason": "The paper is highly relevant to market microstructure because it links synchronized algorithmic trading to crash risk and considers crowding-aware risk controls. The quantitative claims require verification in the full paper.",
+          "tags": [
+            "LLM trading",
+            "algorithmic crowding",
+            "flash crashes",
+            "digital assets",
+            "market microstructure",
+            "systemic risk"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "全文は提供されておらず、本レビューは要旨と序論の抜粋に限る。著者は、主要デジタル資産20銘柄を対象に、GPT-4公開前後でニュース到来時の市場反応を比較した。著者によれば、共通のLLMを使う取引は、実効スプレッドを縮小し価格発見を速める一方、複数銘柄の注文フローを同調させ、急落リスクを高める。",
+        "mainResult": "全文は未提供のため、以下は要旨と序論の抜粋に基づく著者の報告値である。著者は、日中のフラッシュクラッシュに関するテールリスクが$48.30\\%$増加し、その増幅の$47.22\\%$を銘柄間の取引集中が媒介したと報告する。一方、注文の細分化は流動性供給に寄与したと解釈している。また、同時急落に巻き込まれる銘柄の広がりは$54.57\\%$増加したと報告する。",
+        "practicalApplication": "マーケットメーカーにとっては、ニュース直後に実効スプレッドが縮小しても、それだけで急落リスクが低いとは判断しない、という示唆がある。著者は、リアルタイムの取引集中指標に応じてエクスポージャーを調整すると、取引摩擦を考慮した標本外バックテストで急落時のドローダウンが軽減したと報告する。実運用前には、判断時点で利用可能なデータと自社の執行コストで効果を再検証したい。",
+        "methodology": "著者はGPT-4の一般公開を外生ショックとみなし、公開前後、銘柄ごとのニュース頻度の高低、ニュース集中時か否かの3軸で比較する三重差分法を用いたと述べる。取引集中の非線形な関係にはXGBoostとSHAPを、媒介割合の推定にはノンパラメトリック・ブートストラップを用いる。市場全体への波及は、レジーム切替分析と銘柄間のネットワーク分析で調べている。",
+        "limitations": "全文は提供されておらず、要旨と途中までの序論だけでは、急落・取引集中の定義、推定値の不確実性、頑健性検証やバックテストの詳細を評価できない。GPT-4の公開日は各社の実導入日ではないため、公開前の群間トレンドや同時期の別要因をどう扱ったかが因果解釈の鍵となる。報告された媒介割合も、共通モデルの利用が取引集中を引き起こしたことを単独で証明するものではない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "平常の流動性指標では見落としやすい銘柄横断の急落リスクを、マーケットメイクのエクスポージャー管理に結び付けた点で、全文を精読する価値がある。特に確認したいのは、取引集中指標がニュースへの共通反応とLLM利用に由来する同調を区別できるかである。",
+        "tags": [
+          "市場マイクロストラクチャー",
+          "デジタル資産",
+          "LLM駆動型取引",
+          "銘柄横断の取引集中",
+          "フラッシュクラッシュ",
+          "三重差分法",
+          "マーケットメイク"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "The full paper was not provided; this review is limited to the abstract and an Introduction excerpt. The author compares how 20 major digital assets responded to news before and after the public launch of GPT-4. The author argues that trading with shared LLMs narrows effective spreads and speeds price discovery, but also synchronizes order flow across assets and raises crash risk.",
+          "mainResult": "The full paper was not provided, so the figures below are the author's reported estimates, drawn from the abstract and Introduction excerpt. The author reports a $48.30\\%$ increase in intraday flash-crash tail risk and attributes $47.22\\%$ of that amplification to mediation by cross-asset trading crowding. By contrast, the author interprets granular order splitting as a source of liquidity. The author also reports a $54.57\\%$ increase in the breadth of simultaneous crashes across assets.",
+          "practicalApplication": "For market makers, the implication is that narrower effective spreads just after news arrives should not, on their own, be read as a sign of low crash risk. The author reports that adjusting exposure in response to a real-time crowding indicator reduced crash drawdowns in a friction-adjusted out-of-sample backtest. Before deployment, desks should retest the effect using only data available at decision time and their own execution costs.",
+          "methodology": "The author treats GPT-4's public launch as an exogenous shock and describes a triple-difference design comparing pre- and post-launch periods, news-intensive and news-sparse assets, and periods with and without acute news arrivals. The author uses XGBoost and SHAP to study nonlinear relationships involving crowding and a nonparametric bootstrap to estimate the mediated share. Regime-switching and cross-asset network analyses examine market-wide spillovers.",
+          "limitations": "The full paper was not provided. The abstract and partial Introduction are insufficient to assess the definitions of crashes and crowding, uncertainty around the estimates, or the details of the robustness checks and backtest. GPT-4's release date is not each firm's adoption date, so the causal interpretation depends on how the study handles pre-launch trends across groups and concurrent shocks. The reported mediated share does not, by itself, establish that shared model use caused crowding.",
+          "reason": "The paper merits a full read because it connects cross-asset crash risk that standard liquidity measures can miss with exposure management in market making. A key question is whether the crowding indicator distinguishes a common response to news from synchronization attributable to LLM use.",
+          "tags": [
+            "market microstructure",
+            "digital assets",
+            "LLM-driven trading",
+            "cross-asset trading crowding",
+            "flash crashes",
+            "triple differences",
+            "market making"
+          ]
+        }
+      }
+    },
+    "2612.05905": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.11,
+        "execution": 0.08,
+        "practical": 0.09
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "実数上のマルチンゲール拡散について、凸関数の期待値が初期値に関して凸性を保つ性質を扱う。",
+        "mainResult": "Erlangの段階法に基づく初等的な確率論的手法で凸性伝播を導き、正則性のある関数では期待値の初期値に関する二階微分を計算して、強凸性の伝播に関する結果を示す。著者らは後者を新規と位置づけている。",
+        "practicalApplication": "凸性伝播はオプション価格や戦略の比較に役立つと論文は述べるが、金利モデル、イールドカーブ、電子取引や市場マイクロストラクチャへの具体的応用は要旨に示されていない。",
+        "methodology": "Erlangの段階法を用いた確率論的議論により、凸性の伝播を導出し、正則関数の場合には初期値に関する二階微分を評価する。",
+        "limitations": "評価は要旨の記述に限られる。適用する拡散過程や正則性の仮定、証明の詳細、強凸性結果の範囲は要旨だけでは確認できない。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "凸性伝播とオプション比較には数学的金融上の関連があるものの、本サイトの主要対象である電子取引、市場マイクロストラクチャ、金利モデル、イールドカーブには直接焦点を当てていない。",
+        "tags": [
+          "マルチンゲール拡散",
+          "凸性伝播",
+          "強凸性",
+          "数学的金融"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper studies how convexity of a function is preserved, as a function of the starting point, by expectations of real-valued martingale diffusions.",
+          "mainResult": "Using an elementary probabilistic approach based on Erlang's method of stages, the authors derive convexity propagation and, for regular functions, compute the second derivative of the expectation with respect to the starting point to obtain results on propagation of strong convexity. The authors describe the latter results as novel.",
+          "practicalApplication": "The paper notes that convexity propagation can aid comparisons of option prices and strategies, but the abstract gives no specific application to interest-rate models, yield curves, electronic trading, or market microstructure.",
+          "methodology": "The authors use Erlang's method of stages in a probabilistic argument to derive convexity propagation and evaluate the second derivative with respect to the starting point for regular functions.",
+          "limitations": "This assessment is limited to the abstract. The applicable diffusion processes and regularity assumptions, proof details, and scope of the strong-convexity results cannot be established from the abstract alone.",
+          "reason": "The topic has a mathematical-finance connection through convexity propagation and option comparisons, but it does not directly focus on the site's main areas: electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "martingale diffusions",
+            "convexity propagation",
+            "strong convexity",
+            "mathematical finance"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.06239": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 671,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 725,
+      "estimatedCostUsd": 2.8182e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04380v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 761,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 815,
+      "estimatedCostUsd": 3.1962e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04867v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 768,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 822,
+      "estimatedCostUsd": 3.2256e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04902v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 915,
+      "outputTokens": 776,
+      "reasoningTokens": 91,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1691,
+      "estimatedCostUsd": 0.00048,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.04902v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 587,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 641,
+      "estimatedCostUsd": 2.4654e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05014v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 699,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 753,
+      "estimatedCostUsd": 2.9358e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05081v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 738,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 792,
+      "estimatedCostUsd": 3.0996e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05357v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 612,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 666,
+      "estimatedCostUsd": 2.5704e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05688v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 647,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 701,
+      "estimatedCostUsd": 2.7174e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05850v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 840,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 894,
+      "estimatedCostUsd": 3.528e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05866v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 959,
+      "outputTokens": 1061,
+      "reasoningTokens": 153,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 2020,
+      "estimatedCostUsd": 0.000626,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05866v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 1638,
+      "outputTokens": 1685,
+      "reasoningTokens": 162,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 1426,
+      "totalTokens": 3323,
+      "estimatedCostUsd": 0.083356,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "abstract_introduction",
+      "pdfPages": 51,
+      "paperIds": [
+        "2612.05866v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 563,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 617,
+      "estimatedCostUsd": 2.3646e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05905v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 725,
+      "outputTokens": 802,
+      "reasoningTokens": 92,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1527,
+      "estimatedCostUsd": 0.000474,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.05905v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 753,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 807,
+      "estimatedCostUsd": 3.1626e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06239v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}

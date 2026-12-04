@@ -2,6 +2,26 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-04-daily-openai-01",
+      "date": "2026-12-04",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.05866v1",
+          "title": "The Consensus Trap: LLM-Driven Algorithmic Trading, Crowding, and Fragility in Digital Asset Markets",
+          "authors": [
+            "Yiyao Yang"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-03-daily-openai-01",
       "date": "2026-12-03",
       "kind": "daily",
