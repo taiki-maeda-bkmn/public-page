@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-06-daily-openai-01",
+      "date": "2026-12-06",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": []
+    },
+    {
       "editionId": "2026-12-05-daily-openai-01",
       "date": "2026-12-05",
       "kind": "daily",
@@ -45,6 +52,67 @@
             "Electronic trading"
           ],
           "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
+      "editionId": "2026-12-02-daily-openai-01",
+      "date": "2026-12-02",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.01310v1",
+          "title": "Pathwise Non-Uniqueness of the Rough CIR and the Rough Heston Model",
+          "authors": [
+            "Florian Huber"
+          ],
+          "topics": [
+            "Interest-rate models"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.01403v1",
+          "title": "The critical transaction cost in market impact games: a proof for convex decay kernels, and counterexamples",
+          "authors": [
+            "Akash Deep",
+            "Svetlozar T. Rachev"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.01811v1",
+          "title": "Augmenting LSTM performance on financial time series forecasting via architecture search",
+          "authors": [
+            "Gianluca Peri",
+            "Francesco D'Angelo",
+            "Andrea Nocentini",
+            "Pier Paolo Panti",
+            "Duccio Fanelli"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.02319v1",
+          "title": "Options Flow in Spot Crypto ETFs Does Not Predict the Weekend: A Pre-Specified Null, a Contrarian Lead, and a Frozen Forward Test",
+          "authors": [
+            "Henry Zhang"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 4,
           "schedulerRatingScale": 10
         }
       ]
