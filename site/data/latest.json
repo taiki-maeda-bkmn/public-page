@@ -1,17 +1,17 @@
 {
   "schemaVersion": 2,
-  "editionId": "2026-12-05-daily-openai-01",
-  "editionDate": "2026-12-05",
+  "editionId": "2026-12-06-daily-openai-01",
+  "editionDate": "2026-12-06",
   "editionKind": "daily",
   "sourceKind": "openai-responses-api",
   "sourceLabel": "OpenAI Responses API · automated research pipeline",
-  "importedAt": "2026-12-05T15:53:15Z",
+  "importedAt": "2026-12-06T15:55:01Z",
   "status": "NO_NEW_BATCH_EXPECTED",
   "message": "通常の公開スケジュール上、新しいarXivバッチは予定されていません。",
   "expectedBatchDate": "2026-12-04",
   "observedBatchDate": "2026-12-04",
   "periodStart": null,
   "periodEnd": null,
-  "sourceText": "## 2026年12月5日 — 日次レビュー\n\n通常の公開スケジュール上、新しいarXivバッチは予定されていません。\n\n### この号の利用状況\n\nモデル・effort・トークン数：未記録。\n\n\n**推薦論文: なし**",
+  "sourceText": "## 2026年12月6日 — 日次レビュー\n\n通常の公開スケジュール上、新しいarXivバッチは予定されていません。\n\n### この号の利用状況\n\nモデル・effort・トークン数：未記録。\n\n\n**推薦論文: なし**",
   "papers": []
 }
