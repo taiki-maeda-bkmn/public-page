@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 2,
+  "reportKind": "daily",
+  "reportDate": "2026-12-07",
+  "generatedAt": "2026-12-07T20:05:49Z",
+  "status": "UPDATE_CONFIRMED",
+  "message": "arXiv batch 2026-12-07 was confirmed with 1 relevant paper(s).",
+  "expectedBatchDate": "2026-12-07",
+  "observedBatchDate": "2026-12-07",
+  "periodStart": null,
+  "periodEnd": null,
+  "papers": [
+    {
+      "metadata": {
+        "arxivId": "2612.07868v1",
+        "title": "BATTLE: Belief-Augmented Two-Timescale Learning Algorithm for General-Sum Stochastic Games and its Application in Algorithmic Collusion",
+        "authors": [
+          "Nan Chen",
+          "Yumin Xu",
+          "Ruixun Zhang",
+          "Mingyue Zhong"
+        ],
+        "submittedDate": "2026-12-04",
+        "updatedDate": "2026-12-04",
+        "categories": [
+          "q-fin.MF"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "本レビューは提供された要旨と序論のみを対象とし、論文全文は提供されていない。著者らは、競合の行動からその方策を推定する分散型学習法BATTLEを提案し、ベルトラン型の価格競争とマーケットメイクに適用したと述べる。著者らの中心的な主張は、暗黙の共謀は学習の必然的な帰結ではなく、マーケットメイクでは注文フローに占める情報トレーダーの比率によっても成立しやすさが変わる、というものである。",
+        "mainResult": "全文は提供されておらず、以下は要旨と序論における著者らの主張である。理論面では、初期状態がリアプノフ安定な静止点の吸引域にあれば、BATTLEは高い確率で$\\varepsilon$-ナッシュ均衡に収束するという。これは局所的な保証であり、共謀均衡への収束を保証するものではない。価格競争のシミュレーションでは、初期方策と将来利益を重視する度合いが均衡選択に影響したと報告している。双方が競合の方策を明示的に推定した場合、値下げへの報復に支えられた高価格は探索を一時的に増やしても維持された一方、双方がそうした推定を行わない場合、探索不足による高価格は同じ条件で崩れたという。マーケットメイクでは、情報に基づく取引が増えて逆選択が強まると、学習された気配値が競争的なベンチマークに近づいたと報告している。",
+        "practicalApplication": "マーケットメイク・アルゴリズムの監査では、気配値が競争的な水準から離れていることだけを共謀の証拠とせず、シミュレーションで競合が値下げした後の反応や、探索を一時的に増やした後の価格の持続性を調べるための枠組みとして使える。共通のベンダー初期設定と各社固有の初期設定を比較し、情報に基づく注文の比率を変えることも、共謀リスクがどの条件に依存するかを調べるテストになる。",
+        "methodology": "BATTLEでは、各社が観測した競合の行動から仮想プレイで競合の方策を推定し、その推定と自社の$Q$値に対する摂動付き最適応答で自社の方策を更新する。$Q$値を方策や信念より速く更新するため、行動の価値を評価する間は競合の方策をほぼ固定とみなせる。競合の$Q$値の観測や、更新のたびのナッシュ均衡計算は不要である。著者らは、速い時間尺度には確率近似、遅い時間尺度には準フェイェール解析を用いると説明している。",
+        "limitations": "全文は提供されておらず、確認できたのは要旨と序論のみである。証明、付録、数値実験の詳細は検証していない。著者らが述べる収束保証は初期状態が所定の吸引域にあることを条件とし、吸引域の完全な特定は今後の課題とされている。提供資料からは、初期設定ごとの共謀の発生頻度や、情報に基づく取引が気配値をどれほど動かすかは判断できない。報告された関係が実市場でも成り立つかも評価できない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "同じ高価格でも、値下げへの報復と探索不足では競争政策上の解釈が異なる。その区別を検討する方法と、注文フローの情報性をマーケットメーカー間の競争に結び付ける仮説を提示しており、全文を精読する価値がある。",
+        "tags": [
+          "アルゴリズム・マーケットメイク",
+          "暗黙の共謀",
+          "逆選択",
+          "情報に基づく注文フロー",
+          "マルチエージェント強化学習",
+          "二時間尺度学習",
+          "均衡選択"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This review covers only the supplied abstract and Introduction; the full paper was not provided. The authors propose BATTLE, a decentralized learning method that estimates rivals’ policies from their actions, and describe applications to Bertrand price competition and market making. Their central claim is that tacit collusion is not an inevitable outcome of learning and that, in market making, its likelihood also depends on the share of order flow from informed traders.",
+          "mainResult": "The full paper was not provided; the following are the authors’ claims in the abstract and Introduction. On theory, they claim that BATTLE converges with high probability to an $\\varepsilon$-Nash equilibrium when initialized in the basin of a Lyapunov-stable rest point. This is a local guarantee, not a guarantee of convergence to a collusive equilibrium. In the pricing simulations, they report that initial policies and the weight agents place on future profits affected equilibrium selection. When both agents explicitly estimated their rival’s policy, high prices sustained by punishment for undercutting reportedly survived a burst of exploration. When neither agent did so, high prices due to incomplete exploration reportedly collapsed under the same test. In market making, the authors report that learned quotes moved toward the competitive benchmark as informed trading increased and adverse selection intensified.",
+          "practicalApplication": "For audits of market-making algorithms, the framework suggests testing in simulation how rivals respond after one cuts its price and whether prices persist after a burst of exploration, rather than treating quotes away from competitive levels as sufficient evidence of collusion. Comparing shared vendor defaults with firm-specific initializations and varying the share of informed orders could also test which conditions affect collusion risk.",
+          "methodology": "In BATTLE, each firm uses fictitious play to estimate rivals’ policies from observed actions and updates its own policy through a perturbed best response based on those estimates and its own $Q$-values. Updating $Q$-values faster than policies and beliefs lets each firm treat rivals’ policies as nearly fixed while assessing its actions. It need not observe rivals’ $Q$-values or compute a Nash equilibrium at every update. The authors describe using stochastic approximation on the fast timescale and quasi-Fejér analysis on the slow timescale.",
+          "limitations": "The full paper was not provided; only the abstract and Introduction were available. The proofs, appendices, and details of the numerical experiments were not verified. The authors’ stated convergence guarantee requires initialization in the relevant basin of attraction, and they leave a full characterization of the basins to future work. The supplied material does not establish how often collusion occurs under each initialization or how far informed trading moves quotes. It also does not allow an assessment of whether the reported relationships hold in actual markets.",
+          "reason": "The same high prices have different implications for competition policy depending on whether they reflect punishment for undercutting or incomplete exploration. The paper merits a full reading because it proposes a way to investigate that distinction and a hypothesis linking the information content of order flow to competition among market makers.",
+          "tags": [
+            "Algorithmic market making",
+            "Tacit collusion",
+            "Adverse selection",
+            "Informed order flow",
+            "Multi-agent reinforcement learning",
+            "Two-timescale learning",
+            "Equilibrium selection"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 711,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 765,
+          "estimatedCostUsd": 2.9862e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.07868v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 868,
+          "outputTokens": 1010,
+          "reasoningTokens": 124,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1878,
+          "estimatedCostUsd": 0.000592,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.07868v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 6059,
+          "outputTokens": 1918,
+          "reasoningTokens": 108,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 5847,
+          "totalTokens": 7977,
+          "estimatedCostUsd": 0.136886,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "abstract_introduction",
+          "pdfPages": 79,
+          "paperIds": [
+            "2612.07868v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 588,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 642,
+      "estimatedCostUsd": 2.4696e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06350v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 712,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 766,
+      "estimatedCostUsd": 2.9904e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06476v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 570,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 624,
+      "estimatedCostUsd": 2.394e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06837v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 729,
+      "outputTokens": 791,
+      "reasoningTokens": 173,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1520,
+      "estimatedCostUsd": 0.000468,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06837v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 821,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 875,
+      "estimatedCostUsd": 3.4482e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07035v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 960,
+      "outputTokens": 858,
+      "reasoningTokens": 105,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1818,
+      "estimatedCostUsd": 0.000525,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07035v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 540,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 594,
+      "estimatedCostUsd": 2.268e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07188v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 696,
+      "outputTokens": 638,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1334,
+      "estimatedCostUsd": 0.000389,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07188v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 747,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 801,
+      "estimatedCostUsd": 3.1374e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07739v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 898,
+      "outputTokens": 832,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1730,
+      "estimatedCostUsd": 0.000506,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07739v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 621,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 675,
+      "estimatedCostUsd": 2.6082e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07824v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 711,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 765,
+      "estimatedCostUsd": 2.9862e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07868v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 868,
+      "outputTokens": 1010,
+      "reasoningTokens": 124,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1878,
+      "estimatedCostUsd": 0.000592,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07868v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 6059,
+      "outputTokens": 1918,
+      "reasoningTokens": 108,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 5847,
+      "totalTokens": 7977,
+      "estimatedCostUsd": 0.136886,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "abstract_introduction",
+      "pdfPages": 79,
+      "paperIds": [
+        "2612.07868v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}

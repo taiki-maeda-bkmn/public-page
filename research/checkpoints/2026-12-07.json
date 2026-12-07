@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-07",
+  "fingerprint": "2874bd29ef68f18b2dcd78ba2dbaffb534d33f7794b4dd9ff98c75c038904555",
+  "candidateFingerprints": {
+    "2612.06350": "5e187402d0afefe0d424157d52c9233abb5ae969f69603b1534ab2ccd6d649f0",
+    "2612.06476": "c97e08c26677d5a3b906f89ca28e6a0dd01a56ba6b9b80a9e8819e918651bc59",
+    "2612.06837": "49b3adb1b1d75b0a505396d52782913b72b3bbd32a814cfe24d86d81464c713d",
+    "2612.07035": "fd5074f1b20ccf2e60cd44e2ca2fc21ed6b199d0c77dac8563ddee8526dc1777",
+    "2612.07188": "8fad24b3e11370a3209ee873a52710c1dd049e9334098bb820f2c208381e00fc",
+    "2612.07739": "78e0f5eac08392717adbe01f2abea53117ae76696e01116557e0e5ef6b76c47d",
+    "2612.07824": "ec16de653e6c8822bb87d0bc2b278a56e9470ef9574b26f2eaa6bffee1cd2883",
+    "2612.07868": "96511afbb6aa28eb28a8b14216d7c19f7873854aa039c93fb0f9a10d0b8d7eff"
+  },
+  "results": {
+    "2612.06350": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.01,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.06476": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.04,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.06837": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.13,
+        "execution": 0.04,
+        "practical": 0.23
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "価格・時間について区分一定の local volatility の下で、非線形 range accruals を評価するスペクトル法を提案する研究です。",
+        "mainResult": "著者らのテストでは、同等の精度で、比較対象とした2種類の有限差分ソルバーより高速だったと報告されています。",
+        "practicalApplication": "バリア到達後に未 accrual 分を失う契約と保持する契約の価格評価に利用できる可能性があります。ただし、対象市場や金利商品への適用は要旨から確認できません。",
+        "methodology": "拡散作用素の固有関数を用いて accrued time の Fourier transform を計算し、行列指数で時間区間内を伝播させます。区間間は基底変換で接続し、Fourier inversion で価格を求めます。",
+        "limitations": "比較対象、テスト条件、精度水準、計算時間の具体値は要旨に示されていません。モデル仮定は区分一定の local volatility に限られ、実市場での有効性も要旨だけでは評価できません。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "range accruals の評価手法としては関連性がありますが、要旨は金利モデルや金利市場への適用を明示しておらず、当サイトの主要対象との結びつきは限定的です。",
+        "tags": [
+          "range accruals",
+          "local volatility",
+          "スペクトル法",
+          "デリバティブ評価"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This paper proposes a spectral method for pricing nonlinear range accruals under local volatility that is piecewise constant in price and time.",
+          "mainResult": "The authors report that, at matched accuracy, their method is faster than the two finite-difference solvers used in their tests.",
+          "practicalApplication": "The method may be used to price contracts that forfeit or retain unaccrued amounts after a barrier hit. The abstract does not establish its application to a particular market or to interest-rate products.",
+          "methodology": "Eigenfunctions of the diffusion operator are used to compute the Fourier transform of accrued time, with matrix exponentials propagating the solution within time intervals. Basis changes connect intervals, and Fourier inversion yields prices.",
+          "limitations": "The abstract does not specify the comparators, test conditions, accuracy levels, or concrete runtimes. The model assumes piecewise-constant local volatility, and the abstract alone does not establish effectiveness in live markets.",
+          "reason": "The pricing method is relevant to range accruals, but the abstract does not explicitly connect it to interest-rate models or markets, limiting its fit with the site's core scope.",
+          "tags": [
+            "range accruals",
+            "local volatility",
+            "spectral method",
+            "derivative pricing"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.07035": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.04,
+        "execution": 0.1,
+        "practical": 0.11
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "ポートフォリオの入力更新に伴う二次錐計画の再求解向けに、GPU内点法ソルバーcuSpQCPと微分可能レイヤーDiff-cuSpQCPを提案する。",
+        "mainResult": "報告された実験では、許容誤差に達した1,000資産以上の二次計画・二次錐計画のテスト行でcuSpQCPが最速であり、両問題でDiff-cuSpQCPも最速のレイヤーだった。",
+        "practicalApplication": "逐次的なポートフォリオ最適化と、予測値に対する意思決定損失の勾配計算に使える可能性がある。抄録はライブ運用への利用可能性を示すが、堅牢なアルファの証拠ではないと明記している。",
+        "methodology": "強単調な中心経路定式化、予測子・修正子法、線形化ステップ間の行列分解再利用を用いる。微分可能レイヤーは別個の随伴分解で勾配を返す。",
+        "limitations": "評価はNVIDIA RTX A6000上の記載された二次計画・二次錐計画に限られ、許容誤差に達したテスト行についての結果である。抄録からは他のハードウェアや実運用での性能、広範な比較条件は確認できない。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "ポートフォリオ最適化の計算手法としては関連するが、電子執行、マーケット・マイクロストラクチャー、金利モデルやイールドカーブを主題とする対象範囲には該当しない。",
+        "tags": [
+          "ポートフォリオ最適化",
+          "GPU",
+          "二次錐計画",
+          "微分可能最適化"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper proposes cuSpQCP, a GPU interior-point solver, and the differentiable layer Diff-cuSpQCP for repeatedly solving cone programs as portfolio inputs change.",
+          "mainResult": "In the reported tests, cuSpQCP was the fastest on the quadratic-program and second-order-cone-program rows with at least 1,000 assets that reached tolerance; Diff-cuSpQCP was the fastest layer on both problem types.",
+          "practicalApplication": "The methods may support sequential portfolio optimization and gradient computation of decision loss with respect to forecasts. The abstract suggests possible use in a live portfolio process, but explicitly says this is not evidence of robust alpha.",
+          "methodology": "The solver uses a strongly monotone central-path formulation, a predictor-corrector method, and factorization reuse across linearized steps. The differentiable layer returns gradients using a separate adjoint factorization.",
+          "limitations": "The evaluation is limited to the stated quadratic and second-order cone programs on an NVIDIA RTX A6000, and reports results for test rows that reached tolerance. The abstract does not establish performance on other hardware or in live deployment, or provide broad comparative conditions.",
+          "reason": "The paper concerns computational methods for portfolio optimization, but not the site's core topics of electronic execution, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "portfolio optimization",
+            "GPU",
+            "second-order cone programming",
+            "differentiable optimization"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.07188": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.13,
+        "execution": 0.03,
+        "practical": 0.04
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "ECBの導入声明の会合間の新規性を測定し、その変動要因を分析した研究です。",
+        "mainResult": "2002～2025年の235声明を分析し、総裁の交代では新規性が変わらず、金融ストレスは高め、政策不確実性は低めると報告しています。地政学リスクは新規性の現れる箇所を変えるとしています。",
+        "practicalApplication": "声明文の変化を政策コミュニケーションや制度的継続性の分析に使う可能性はありますが、取引執行、金利モデル、イールドカーブへの直接的な応用は示されていません。",
+        "methodology": "各声明の各セクションを、同じセクションの過去の版と比較して新規性を測り、総裁、金融ストレス、政策不確実性、地政学リスクとの関係を検討しています。",
+        "limitations": "提供された要旨だけでは、新規性の具体的な測定方法、推定設計、効果の大きさや頑健性は確認できません。観察された関係から因果効果を判断することもできません。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "中央銀行の声明分析としては関連性がありますが、対象サイトの電子取引、マーケット・マイクロストラクチャー、金利モデル、イールドカーブ分野との直接的な関連が要旨から確認できません。",
+        "tags": [
+          "ECB",
+          "金融政策コミュニケーション",
+          "声明文",
+          "テキスト分析"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study measures how much the ECB’s introductory statements change from meeting to meeting and analyzes factors associated with that novelty.",
+          "mainResult": "Analyzing 235 statements from 2002 to 2025, the paper reports that novelty does not change with a change in the president, rises with financial stress, and falls with policy uncertainty. Geopolitical risk shifts where novelty appears.",
+          "practicalApplication": "Changes in statement text could potentially inform analysis of policy communication and institutional continuity, but the abstract does not show a direct application to execution, interest-rate models, or yield curves.",
+          "methodology": "The study measures novelty by comparing each statement section with earlier versions of the same section, then examines its relationship with the president, financial stress, policy uncertainty, and geopolitical risk.",
+          "limitations": "The abstract does not specify the precise novelty measure, empirical design, effect sizes, or robustness. The reported associations do not establish causal effects.",
+          "reason": "The paper is relevant to central-bank statement analysis, but the abstract does not establish a direct connection to the site’s focus on electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "ECB",
+            "monetary policy communication",
+            "statements",
+            "text analysis"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.07739": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.16,
+        "execution": 0.05,
+        "practical": 0.14
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "Bitcoin準備資産を裏付けとする永久優先株について、配当支払いと準備資産のカバレッジ障壁への初回到達を結び付けた構造モデルを提示する。",
+        "mainResult": "Black–Cox型の閉形式を応用し、障壁到達までの配当現在価値による価格式と、割引率・回収仮定に依存しないDistance-to-Coverage-Breach指標を導くと報告する。複数トランシェにも拡張し、優先順位を生存順序で表現する。",
+        "practicalApplication": "市場価格の構造的な参照値やカバレッジ監視指標としての利用を提案する。ただし、実際の価格付けや監視性能が検証されたとは述べられていない。",
+        "methodology": "準備資産価値と市場データから推定可能なボラティリティを入力とし、準備資産が外生的なカバレッジ障壁に初めて達した時点で配当支払いが停止すると仮定する。障壁は慣例として1年分の将来カバレッジに設定する。",
+        "limitations": "提示情報は抄録に限られ、実証検証、推定誤差、モデル仮定への頑健性は確認できない。障壁は外生的に設定され、モデルは困窮の開始水準を推定しない。Bitcoin準備資産に特化した内容で、電子取引、マーケットマイクロストラクチャー、金利モデル、イールドカーブへの実質的な関連は示されていない。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "構造的信用モデルとしての内容はあるが、対象がBitcoin準備資産を裏付けとする永久優先株であり、本サイトの対象分野との実質的な接点が抄録から確認できない。",
+        "tags": [
+          "構造的信用モデル",
+          "永久優先株",
+          "Bitcoin準備資産",
+          "カバレッジ障壁"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper presents a structural model for perpetual preferred equity backed by a Bitcoin reserve, linking dividend payments to the reserve’s first passage to a coverage barrier.",
+          "mainResult": "It reports adapting a Black–Cox-style closed form to derive a price equation based on the present value of dividends until barrier breach, and a Distance-to-Coverage-Breach measure independent of the discount rate and recovery assumption. It also extends the model to multiple tranches, representing seniority through ordered survival.",
+          "practicalApplication": "The authors propose using the outputs as structural reference values for market pricing and as coverage-monitoring measures. The abstract does not report validation of actual pricing or monitoring performance.",
+          "methodology": "The model takes the reserve value and volatility estimable from market data as inputs, and assumes dividend payments stop when the reserve first reaches an exogenous coverage barrier. The barrier is conventionally set at one year of forward coverage.",
+          "limitations": "Only the abstract is available, so empirical validation, estimation error, and robustness to model assumptions cannot be assessed. The barrier is exogenous, and the model does not estimate where distress begins. The paper focuses on preferred equity backed by a Bitcoin reserve and shows no material connection to electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "reason": "The paper concerns a structural credit model, but its focus is perpetual preferred equity backed by a Bitcoin reserve, with no material connection to the site’s target areas evident from the abstract.",
+          "tags": [
+            "structural credit model",
+            "perpetual preferred equity",
+            "Bitcoin reserve",
+            "coverage barrier"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.07824": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.05,
+        "practical": 0.07
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.07868": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.04,
+        "execution": 0.94,
+        "practical": 0.18
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "本研究は、一般和ゲーム向けの信念拡張型二時間尺度学習法BATTLEを提案し、ベルトラン寡占とアルゴリズム取引の数値例で共謀の成立条件を調べる。",
+        "mainResult": "著者らは、安定なリャプノフ rest point の吸引域内から始める場合、高確率で近似ナッシュ均衡へ収束すると報告する。数値例では共謀は普遍的でなく、初期方策や忍耐度、信念モデルが結果を左右し、マーケットメイキングでは情報取引の増加に伴い気配値が競争的水準へ近づくとしている。",
+        "practicalApplication": "アルゴリズム・マーケットメイカー間の戦略的相互作用や、情報取引が暗黙の共謀を抑える可能性を分析する枠組みとして使える可能性がある。実市場での効果や運用性能は、この要旨からは確認できない。",
+        "methodology": "相手の行動のみを観測する fictitious-play 型信念推定、摂動付き最適応答、および価値関数を方策・信念より速く更新する二時間尺度方式を組み合わせ、収束性を理論的に示し、寡占とマーケットメイキングの数値例に適用する。",
+        "limitations": "収束保証は安定な rest point の吸引域からの初期化を条件とし、要旨は数値例の設定や頑健性、実データによる検証を示していない。結果を実市場一般へ外挿できるかは不明である。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "マーケットメイキングにおける学習、共謀、逆選択の相互作用を扱い、マイクロストラクチャーに直接関係する。ただし根拠は要旨記載の理論と数値例に限られる。",
+        "tags": [
+          "市場マイクロストラクチャー",
+          "アルゴリズム・マーケットメイキング",
+          "マルチエージェント強化学習",
+          "アルゴリズム共謀",
+          "逆選択"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This study proposes BATTLE, a belief-augmented two-timescale learning algorithm for general-sum games, and examines the conditions for collusion in numerical examples of Bertrand oligopoly and algorithmic trading.",
+          "mainResult": "The authors report high-probability convergence to an approximate Nash equilibrium when initialized within the basin of a Lyapunov-stable rest point. In the numerical examples, collusion is not universal: initial policies, patience, and belief modeling affect outcomes, while in market making, quotes move toward the competitive benchmark as informed trading increases.",
+          "practicalApplication": "The approach may help analyze strategic interactions among algorithmic market makers and the possibility that informed trading suppresses tacit collusion. The abstract does not establish effects or performance in live markets.",
+          "methodology": "The method combines fictitious-play-style belief estimation using only rivals' actions, perturbed best responses, and a two-timescale schedule in which value functions update faster than policies and beliefs. The authors provide a convergence result and apply the method to numerical examples of oligopoly and market making.",
+          "limitations": "The convergence guarantee assumes initialization in the basin of a stable rest point, and the abstract gives no details on the numerical setups, robustness, or validation with real data. The extent to which the findings generalize to real markets is unclear.",
+          "reason": "The paper directly concerns learning, collusion, and adverse selection in market making, making it relevant to market microstructure. However, the evidence described in the abstract is limited to theory and numerical examples.",
+          "tags": [
+            "market microstructure",
+            "algorithmic market making",
+            "multi-agent reinforcement learning",
+            "algorithmic collusion",
+            "adverse selection"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "本レビューは提供された要旨と序論のみを対象とし、論文全文は提供されていない。著者らは、競合の行動からその方策を推定する分散型学習法BATTLEを提案し、ベルトラン型の価格競争とマーケットメイクに適用したと述べる。著者らの中心的な主張は、暗黙の共謀は学習の必然的な帰結ではなく、マーケットメイクでは注文フローに占める情報トレーダーの比率によっても成立しやすさが変わる、というものである。",
+        "mainResult": "全文は提供されておらず、以下は要旨と序論における著者らの主張である。理論面では、初期状態がリアプノフ安定な静止点の吸引域にあれば、BATTLEは高い確率で$\\varepsilon$-ナッシュ均衡に収束するという。これは局所的な保証であり、共謀均衡への収束を保証するものではない。価格競争のシミュレーションでは、初期方策と将来利益を重視する度合いが均衡選択に影響したと報告している。双方が競合の方策を明示的に推定した場合、値下げへの報復に支えられた高価格は探索を一時的に増やしても維持された一方、双方がそうした推定を行わない場合、探索不足による高価格は同じ条件で崩れたという。マーケットメイクでは、情報に基づく取引が増えて逆選択が強まると、学習された気配値が競争的なベンチマークに近づいたと報告している。",
+        "practicalApplication": "マーケットメイク・アルゴリズムの監査では、気配値が競争的な水準から離れていることだけを共謀の証拠とせず、シミュレーションで競合が値下げした後の反応や、探索を一時的に増やした後の価格の持続性を調べるための枠組みとして使える。共通のベンダー初期設定と各社固有の初期設定を比較し、情報に基づく注文の比率を変えることも、共謀リスクがどの条件に依存するかを調べるテストになる。",
+        "methodology": "BATTLEでは、各社が観測した競合の行動から仮想プレイで競合の方策を推定し、その推定と自社の$Q$値に対する摂動付き最適応答で自社の方策を更新する。$Q$値を方策や信念より速く更新するため、行動の価値を評価する間は競合の方策をほぼ固定とみなせる。競合の$Q$値の観測や、更新のたびのナッシュ均衡計算は不要である。著者らは、速い時間尺度には確率近似、遅い時間尺度には準フェイェール解析を用いると説明している。",
+        "limitations": "全文は提供されておらず、確認できたのは要旨と序論のみである。証明、付録、数値実験の詳細は検証していない。著者らが述べる収束保証は初期状態が所定の吸引域にあることを条件とし、吸引域の完全な特定は今後の課題とされている。提供資料からは、初期設定ごとの共謀の発生頻度や、情報に基づく取引が気配値をどれほど動かすかは判断できない。報告された関係が実市場でも成り立つかも評価できない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "同じ高価格でも、値下げへの報復と探索不足では競争政策上の解釈が異なる。その区別を検討する方法と、注文フローの情報性をマーケットメーカー間の競争に結び付ける仮説を提示しており、全文を精読する価値がある。",
+        "tags": [
+          "アルゴリズム・マーケットメイク",
+          "暗黙の共謀",
+          "逆選択",
+          "情報に基づく注文フロー",
+          "マルチエージェント強化学習",
+          "二時間尺度学習",
+          "均衡選択"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This review covers only the supplied abstract and Introduction; the full paper was not provided. The authors propose BATTLE, a decentralized learning method that estimates rivals’ policies from their actions, and describe applications to Bertrand price competition and market making. Their central claim is that tacit collusion is not an inevitable outcome of learning and that, in market making, its likelihood also depends on the share of order flow from informed traders.",
+          "mainResult": "The full paper was not provided; the following are the authors’ claims in the abstract and Introduction. On theory, they claim that BATTLE converges with high probability to an $\\varepsilon$-Nash equilibrium when initialized in the basin of a Lyapunov-stable rest point. This is a local guarantee, not a guarantee of convergence to a collusive equilibrium. In the pricing simulations, they report that initial policies and the weight agents place on future profits affected equilibrium selection. When both agents explicitly estimated their rival’s policy, high prices sustained by punishment for undercutting reportedly survived a burst of exploration. When neither agent did so, high prices due to incomplete exploration reportedly collapsed under the same test. In market making, the authors report that learned quotes moved toward the competitive benchmark as informed trading increased and adverse selection intensified.",
+          "practicalApplication": "For audits of market-making algorithms, the framework suggests testing in simulation how rivals respond after one cuts its price and whether prices persist after a burst of exploration, rather than treating quotes away from competitive levels as sufficient evidence of collusion. Comparing shared vendor defaults with firm-specific initializations and varying the share of informed orders could also test which conditions affect collusion risk.",
+          "methodology": "In BATTLE, each firm uses fictitious play to estimate rivals’ policies from observed actions and updates its own policy through a perturbed best response based on those estimates and its own $Q$-values. Updating $Q$-values faster than policies and beliefs lets each firm treat rivals’ policies as nearly fixed while assessing its actions. It need not observe rivals’ $Q$-values or compute a Nash equilibrium at every update. The authors describe using stochastic approximation on the fast timescale and quasi-Fejér analysis on the slow timescale.",
+          "limitations": "The full paper was not provided; only the abstract and Introduction were available. The proofs, appendices, and details of the numerical experiments were not verified. The authors’ stated convergence guarantee requires initialization in the relevant basin of attraction, and they leave a full characterization of the basins to future work. The supplied material does not establish how often collusion occurs under each initialization or how far informed trading moves quotes. It also does not allow an assessment of whether the reported relationships hold in actual markets.",
+          "reason": "The same high prices have different implications for competition policy depending on whether they reflect punishment for undercutting or incomplete exploration. The paper merits a full reading because it proposes a way to investigate that distinction and a hypothesis linking the information content of order flow to competition among market makers.",
+          "tags": [
+            "Algorithmic market making",
+            "Tacit collusion",
+            "Adverse selection",
+            "Informed order flow",
+            "Multi-agent reinforcement learning",
+            "Two-timescale learning",
+            "Equilibrium selection"
+          ]
+        }
+      }
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 588,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 642,
+      "estimatedCostUsd": 2.4696e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06350v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 712,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 766,
+      "estimatedCostUsd": 2.9904e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06476v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 570,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 624,
+      "estimatedCostUsd": 2.394e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06837v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 729,
+      "outputTokens": 791,
+      "reasoningTokens": 173,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1520,
+      "estimatedCostUsd": 0.000468,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.06837v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 821,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 875,
+      "estimatedCostUsd": 3.4482e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07035v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 960,
+      "outputTokens": 858,
+      "reasoningTokens": 105,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1818,
+      "estimatedCostUsd": 0.000525,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07035v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 540,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 594,
+      "estimatedCostUsd": 2.268e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07188v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 696,
+      "outputTokens": 638,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1334,
+      "estimatedCostUsd": 0.000389,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07188v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 747,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 801,
+      "estimatedCostUsd": 3.1374e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07739v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 898,
+      "outputTokens": 832,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1730,
+      "estimatedCostUsd": 0.000506,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07739v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 621,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 675,
+      "estimatedCostUsd": 2.6082e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07824v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 711,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 765,
+      "estimatedCostUsd": 2.9862e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07868v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 868,
+      "outputTokens": 1010,
+      "reasoningTokens": 124,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1878,
+      "estimatedCostUsd": 0.000592,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.07868v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 6059,
+      "outputTokens": 1918,
+      "reasoningTokens": 108,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 5847,
+      "totalTokens": 7977,
+      "estimatedCostUsd": 0.136886,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "abstract_introduction",
+      "pdfPages": 79,
+      "paperIds": [
+        "2612.07868v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}

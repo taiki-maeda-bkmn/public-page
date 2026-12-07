@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "batchDate": "2026-12-07",
+  "capturedAt": "2026-12-07T20:05:49Z",
+  "pages": [
+    {
+      "category": "q-fin.CP",
+      "items": [
+        {
+          "arxivId": "2612.06476",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.06837",
+          "listingType": "cross"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.EC",
+      "items": [
+        {
+          "arxivId": "2607.24372",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.06350",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.07035",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.07188",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.MF",
+      "items": [
+        {
+          "arxivId": "2505.01284",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2506.21775",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2611.18677",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.06837",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.07824",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.07868",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.PR",
+      "items": [
+        {
+          "arxivId": "2612.06837",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.07739",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.RM",
+      "items": [
+        {
+          "arxivId": "2611.18677",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.02999",
+          "listingType": "replacement"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.TR",
+      "items": [
+        {
+          "arxivId": "2506.21775",
+          "listingType": "replacement"
+        }
+      ]
+    }
+  ]
+}
