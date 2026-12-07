@@ -2,6 +2,29 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-07-daily-openai-01",
+      "date": "2026-12-07",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.07868v1",
+          "title": "BATTLE: Belief-Augmented Two-Timescale Learning Algorithm for General-Sum Stochastic Games and its Application in Algorithmic Collusion",
+          "authors": [
+            "Nan Chen",
+            "Yumin Xu",
+            "Ruixun Zhang",
+            "Mingyue Zhong"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-06-daily-openai-01",
       "date": "2026-12-06",
       "kind": "daily",
