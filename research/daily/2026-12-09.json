@@ -1,0 +1,693 @@
+{
+  "schemaVersion": 2,
+  "reportKind": "daily",
+  "reportDate": "2026-12-09",
+  "generatedAt": "2026-12-09T21:33:35Z",
+  "status": "UPDATE_CONFIRMED",
+  "message": "arXiv batch 2026-12-09 was confirmed with 3 relevant paper(s).",
+  "expectedBatchDate": "2026-12-09",
+  "observedBatchDate": "2026-12-09",
+  "periodStart": null,
+  "periodEnd": null,
+  "papers": [
+    {
+      "metadata": {
+        "arxivId": "2612.12087v1",
+        "title": "Adverse Selection and Fill Timing in Limit Orders: A Dynamic Competing-Risks Framework",
+        "authors": [
+          "Chun Hin Cheung",
+          "Guanqiao Feng",
+          "Shravanth Srinivas",
+          "Bhiksha Ramakrishnan"
+        ],
+        "submittedDate": "2026-12-07",
+        "updatedDate": "2026-12-07",
+        "categories": [
+          "cs.LG",
+          "q-fin.CP",
+          "q-fin.TR",
+          "stat.ML"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "最良気配に置いた指値注文について、「いつ約定するか」と「約定後の逆行で半スプレッド分の利得を失うか」を、板の更新に応じて同時に予測する研究。12銘柄の板再生実験では、約定順序を最もよく予測したモデルと、発注・取消判断で逆選択コストを最も下げたモデルは異なった。",
+        "mainResult": "訓練期間の事前分布を使うベースラインに比べ、4モデルの銘柄平均のクラス加重時間依存C指数は0.500から0.786–0.808に上がり、GRU–Transformerが首位だった。一方、有害約定のPR-AUCは0.330に対して0.388–0.395で、モデル間の差は明確でない。とくにISRGでは、MambaのC指数が0.970でもPR-AUCは0.165とベースラインの0.181を下回った。長いマークアウト期間と有害約定の少なさが重なるGILD、ISRG、COSTでは、どのモデルもPR-AUCのベースラインを超えなかった。",
+        "practicalApplication": "有害約定の累積確率で発注を選別し、発注後も50スナップショットごとに見直して取り消す。銘柄・モデル別に60%の最低約定率を課して調整したところ、最終評価でMambaは常に発注して取り消さない方策に比べ、12銘柄中10銘柄で改善し、約定分の逆選択コストを銘柄平均で0.210 bp削減した（片側検定、Holm補正後 $p=0.0459$）。調整済みMambaの単件推論はV100上で約1.8 msと最速だったが、モデル規模を揃えるとTransformerと約2.5 msで並んだ。",
+        "methodology": "2025年10–12月のNASDAQ ITCH注文別データを再生し、最良売買気配に単位注文を挿入して各銘柄62,000件をシミュレートした。62営業日を時系列順に訓練43日・検証10日・テスト9日に分割。約定後の評価期間は訓練データから銘柄別に選び、注文方向に対する仲値の逆行が約定時の半スプレッド以上なら有害とした。15メッセージごとの板を500スナップショット読み、GRU、Transformer、両者の直列型、Mambaを同じ競合リスクモデルで比較した。発注・取消方策の確率閾値と予測期間は、各銘柄のテスト期間の先頭4,000件で選び、次の5,000件では固定した。",
+        "limitations": "確率予測の平均統合Brierスコアは全モデルで0.231–0.240と、ベースラインの0.186より悪い。順位付けが良くても、絶対確率や共通の取消閾値は信頼できない。また、記載どおりの共同softmaxでは最終時間区間までに全確率が約定へ配分され、評価期間末に未約定のまま打ち切られる確率を表せない。シミュレーションは市場インパクトを無視し、先行数量がゼロになった時点を約定とするが、先行注文の取消だけでは自注文は約定しない。コスト削減は約定分に限られ、見送った取引の機会費用を含む純損益ではない。単純なキュー・注文フロー指標を使った方策との優劣や、他期間・他市場での再現性も未検証である。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "受動執行を研究する読者に推奨する。約定順位、有害約定の検出、取消後の執行コストを分けて評価し、モデル選択が目的によって変わることを具体的に示した点が有用。実運用の前には、重要度の高かった板更新間隔と先行数量だけの簡易方策を対照に、実際の約定条件と遅延を反映して比較したい。",
+        "tags": [
+          "電子執行",
+          "指値注文",
+          "逆選択",
+          "約定時間",
+          "競合リスク",
+          "注文キュー",
+          "マークアウト",
+          "取消方策",
+          "Mamba"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The study updates two predictions as the book changes: when a limit order at the best quote will fill, and whether the subsequent adverse move will erase the half-spread earned. In book replays for 12 stocks, the model that best ranked fill times was not the one that reduced adverse-selection cost most through placement and cancellation decisions.",
+          "mainResult": "Against a training-prior baseline, the four models raised the cross-stock mean class-weighted time-dependent C-index from 0.500 to 0.786–0.808, with GRU–Transformer ranking first. Toxic-fill PR-AUC reached 0.388–0.395 versus 0.330, with no clear separation between encoders. On ISRG, for example, Mamba had a C-index of 0.970 but a PR-AUC of 0.165, below the 0.181 baseline. No model beat baseline PR-AUC on GILD, ISRG, or COST, where long markout horizons coincided with relatively rare toxic fills.",
+          "practicalApplication": "The policy screens new orders by cumulative toxic-fill probability and reassesses live orders for cancellation every 50 snapshots. After tuning each stock–model pair subject to a 60% minimum fill rate, Mamba improved on always placing and never canceling in 10 of 12 stocks in the final evaluation. Its adverse-selection cost on fills fell by an average of 0.210 bp across stocks (one-sided test, Holm-adjusted $p=0.0459$). Tuned Mamba was fastest for single-order inference on a V100 at about 1.8 ms, but tied the Transformer at about 2.5 ms when model sizes were matched.",
+          "methodology": "The authors replayed Nasdaq ITCH market-by-order data from October–December 2025, inserting unit orders at the best bid and ask to simulate 62,000 orders per stock. They split 62 trading days chronologically into 43 training, 10 validation, and 9 test days. The post-fill markout horizon was selected per stock using training data; a fill was toxic if the midprice moved against the order by at least the half-spread at execution. Four encoders—GRU, Transformer, a sequential GRU–Transformer, and Mamba—used the same competing-risks framework and a 500-snapshot book history sampled every 15 messages. The placement and cancellation policy’s probability threshold and forecast horizon were selected on the first 4,000 test-period orders per stock and frozen for the next 5,000.",
+          "limitations": "Mean integrated Brier scores were worse for all models (0.231–0.240) than for the baseline (0.186). Good ranking does not justify relying on absolute probabilities or a common cancellation threshold. Also, as written, the joint softmax assigns all probability to fills by the final time bin, leaving no mass for orders still unfilled at horizon censoring. The simulation assumes zero market impact and declares a fill when volume ahead reaches zero, although cancellations ahead alone do not execute the simulated order. Cost savings are conditional on fills, not net P&L including the opportunity cost of forgone trades. Performance against simple queue- and order-flow-based policies and robustness across periods and markets remain untested.",
+          "reason": "Recommended for passive-execution research. The study evaluates fill-time ranking, toxic-fill detection, and execution cost after cancellation decisions separately, showing why the choice of model depends on the objective. Before deployment, a useful benchmark would be a simple policy using only the two leading features—time between snapshots and volume ahead—under realistic fill rules and latency.",
+          "tags": [
+            "Electronic execution",
+            "Limit orders",
+            "Adverse selection",
+            "Time to fill",
+            "Competing risks",
+            "Order queues",
+            "Markouts",
+            "Cancellation policy",
+            "Mamba"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 662,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 716,
+          "estimatedCostUsd": 2.7804e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.12087v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 842,
+          "outputTokens": 864,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1706,
+          "estimatedCostUsd": 0.000516,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.12087v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 19486,
+          "outputTokens": 2385,
+          "reasoningTokens": 408,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 19274,
+          "totalTokens": 21871,
+          "estimatedCostUsd": 0.289836,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 9,
+          "paperIds": [
+            "2612.12087v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.11721v1",
+        "title": "Testing the Thermodynamics of Order-Book Economies",
+        "authors": [
+          "Ashrita Padigala",
+          "Robert S. MacKay"
+        ],
+        "submittedDate": "2026-06-25",
+        "updatedDate": "2026-06-25",
+        "categories": [
+          "econ.GN",
+          "physics.soc-ph"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "模擬の指値注文板で、価格が均衡することと、参加者の資金・財の分布が均衡することを切り分けた研究である。単一の板では仲値やスプレッドが安定した後も、保有分布には初期条件の影響が残った。集計量から熱力学的なエントロピーを近似できても、それだけでは二つの板を接続した際の資金・財の流れは決まらない。",
+        "mainResult": "測定した資金と財の限界価値からエントロピーを再構成すると、格子上の増分に対する残差平方和比は $4.58\\times 10^{-5}$ で、曲面はコブ＝ダグラス型に近かった。測定値から導いた価格と仲値の回帰でも $R^2=0.9897$ だった。一方、片方の板に資金と財をともに他方の10倍与えると、初期の仲値は近く、通常の相互取引を認めても純移転は小さかった。同じ条件で、財の受け渡しを取引先の板にいる代理人に任せ、資金だけが板をまたぐようにすると、両者の資金総額は近づき、逆に仲値は乖離した。資金の動きは、この決済方式では経済温度が等しくなるという予測と整合する。",
+        "practicalApplication": "複数市場の注文板シミュレータでは、仲値の収束だけを均衡の判定基準にしないための検証に使える。例えば、資金と財の比率を保ったまま一方の初期保有量を増やし、板間の価格差と、各市場に所属する参加者の純資金移転・在庫変化を別々に追えば、価格調整と保有量の再配分を区別できる。実市場での発注先選択や執行コストの改善を示した研究ではない。",
+        "methodology": "異なるコブ＝ダグラス型効用を持つ参加者が、離散価格上で1単位の成行・指値注文を選ぶ。注文の重みは約定時の効用変化と最良反対気配からの距離で決める。初期保有分布を変え、区間平均とワッサースタイン距離で定常性を調べた。さらに、測定対象の保有量を変えずに小規模な測定用経済を接触させ、読み取った限界価値に対して $dS=\\beta\\,dM+\\nu\\,dG$ を格子上で最小二乗適合した。二つの板の接続実験では、参加者数と選好をそろえ、初期保有量と決済方式を変えた。",
+        "limitations": "実市場データによる検証はない。注文量は固定で、部分約定や大口注文が複数の価格帯を消化する際の価格インパクトは表現できず、約定しやすさと注文寿命には指数型を仮定している。エントロピーの小さな残差は、同じ参加者集団を用いた3回の測定と限られた格子での近似精度を示すもので、初期状態に依存しない一意の定常分布の証明ではない。資金のみの接触では決済先だけでなく、発注時の評価も本人と代理人の効用を合わせたものに変わるため、同じ資金移転が他の決済方式でも起きるとはいえない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "注文板モデルを設計・検証する読者に推奨する。特に有用なのは、初期の価格差をほぼなくした比較実験で、同じ保有格差でも取引・決済の仕組みによって純移転が変わることを示した点である。実際の執行への示唆より、シミュレーションで何を均衡とみなすかを考えるための論文である。",
+        "tags": [
+          "指値注文板",
+          "エージェントベース・シミュレーション",
+          "市場間裁定",
+          "価格形成",
+          "決済方式",
+          "熱力学的マクロ経済学",
+          "エントロピー測定"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "The paper uses simulated limit order books to distinguish price equilibration from equilibration of participants’ cash and goods holdings. In a single book, holdings distributions retained a dependence on initial conditions after the midprice and spread had stabilized. Although aggregate measurements supported an approximate thermodynamic entropy, that entropy alone did not determine how cash and goods flowed when two books were connected.",
+          "mainResult": "Reconstructing entropy from the measured marginal values of cash and goods gave a residual sum-of-squares ratio of $4.58\\times 10^{-5}$ for increments on the grid. The surface was close to the Cobb–Douglas form, and the regression relating the meter-implied price to the midprice gave $R^2=0.9897$. When one book started with ten times as much of both cash and goods as the other, initial midprices were similar and ordinary cross-book trading produced little net transfer. With the same endowments, letting a local affiliate settle the goods so that only cash crossed between books caused cash totals to converge while midprices diverged. Under this settlement rule, the cash flows were consistent with the prediction of economic temperature equalization.",
+          "practicalApplication": "The experiment offers a validation test for multi-venue order-book simulators that does not treat midprice convergence as sufficient evidence of equilibrium. For example, a modeler can scale up one venue’s initial holdings at a fixed cash-to-goods ratio, then track the cross-venue price gap separately from net cash transfers and inventory changes for each venue’s home population. This distinguishes price adjustment from redistribution. The paper does not demonstrate better routing decisions or lower execution costs in live markets.",
+          "methodology": "Participants with heterogeneous Cobb–Douglas utilities choose unit-sized market or limit orders on a discrete price grid. Action weights depend on the utility change if filled and the distance from the best opposite quote. The authors vary initial holdings distributions and assess stationarity using batch means and Wasserstein distances. They also couple a small meter economy to the book without changing the measured book’s holdings and fit $dS=\\beta\\,dM+\\nu\\,dG$ to the measured marginal values by least squares on a grid. The two-book experiments match population sizes and preferences while varying initial endowments and settlement rules.",
+          "limitations": "There is no validation against live-market data. Fixed order size rules out partial fills and the price impact of large orders sweeping multiple levels; the model assumes exponential forms for fill propensity and order lifetime. The small entropy residual measures fit over a limited grid using three runs with the same agent population. It does not prove that a unique stationary distribution exists independently of the initial state. Money-only contact changes not just settlement but also order evaluation, which incorporates both principal and affiliate utility. The results therefore do not establish that other settlement rules would produce the same cash flows.",
+          "reason": "Recommended for readers who design or validate order-book models. The most useful experiment largely removes the initial price gap and shows that the same endowment disparity can produce different net transfers under different trading and settlement rules. Its value lies in deciding what counts as equilibrium in a simulation rather than in guiding live execution.",
+          "tags": [
+            "limit order books",
+            "agent-based simulation",
+            "cross-venue arbitrage",
+            "price formation",
+            "settlement rules",
+            "thermal macroeconomics",
+            "entropy measurement"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 703,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 757,
+          "estimatedCostUsd": 2.9526e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.11721v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 848,
+          "outputTokens": 846,
+          "reasoningTokens": 135,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1694,
+          "estimatedCostUsd": 0.000508,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.11721v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 35170,
+          "outputTokens": 2313,
+          "reasoningTokens": 460,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 34958,
+          "totalTokens": 37483,
+          "estimatedCostUsd": 0.443796,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 38,
+          "paperIds": [
+            "2612.11721v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.11941v1",
+        "title": "Optimal Minting and Redemption of the Ethena Yield-Bearing Stablecoin",
+        "authors": [
+          "Matthew Lorig"
+        ],
+        "submittedDate": "2026-12-07",
+        "updatedDate": "2026-12-07",
+        "categories": [
+          "math.PR",
+          "q-fin.MF"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "最適化するのはUSDeの発行・償還量ではなく、投資家の資金流出入に合わせて、EthenaがstETHの現物買いとETH無期限先物の売りをどの速さで増減するかである。モデルでは、高いベーシスが資金流入を促す一方、ヘッジ残高が増えるとベーシスが縮小する。執行を急げば価格インパクト費用が増え、遅らせれば実際の残高が担保から決まる目標を外れる。",
+        "mainResult": "最適売買速度は $\\gamma^*=\\gamma_0+\\gamma_D D+\\gamma_N N+\\gamma_Z Z$ で、ベーシス $D$、実残高 $N$、目標残高 $Z$ に応じて決まる。数値例では残高と目標の係数がほぼ逆符号・同程度で、両者の差を速く修正する。規模については二つの基準が異なる。残高を固定したとき、均衡ベーシスでの資金調達料収入は $N=m/(2\\beta)$ で最大となり、$N=m/\\beta$ でゼロになる。一方、基礎流入 $\\nu>0$ があれば、平均残高の均衡は $N^*=(m+\\nu/\\delta)/\\beta$、ベーシスは $D^*=-\\nu/\\delta$ となる。資金調達料がゼロになる規模は、残高の上限でも総損益の損益分岐点でもない。",
+        "practicalApplication": "オンチェーンのUSDe供給量をstETH価格で割って目標残高を求め、現在のヘッジ残高との差とベーシスから発注速度を決める際の比較基準になる。実務で検証すべきなのは、目標に即時追随する場合に比べ、どれだけの追随誤差を許せば執行費用をどれだけ節約できるかである。その判断には、売買速度による価格インパクトと、保有残高による持続的なベーシス圧縮を分けて推定する必要がある。",
+        "methodology": "ベーシスは $m-\\beta N$ に平均回帰し、目標残高のドリフトは $\\nu+\\delta D$ とする。無限期間の期待割引損益から二次の追随ペナルティを差し引き、HJB方程式に10係数の二次価値関数を代入してフィードバック則を導く。資金フローがベーシスに反応する $\\delta>0$ の場合、係数方程式は非線形に連立し、数値例ではNewton型の手法で解いている。短期経路はEuler–Maruyama法で生成し、定常共分散は閉ループ系のLyapunov方程式から別に算出する。",
+        "limitations": "実際の供給量・約定・資金調達率データによる較正や検証はない。100本のシミュレーションで期末の正規化損益がすべて正だったのは、例示用パラメータでの結果である。報告された定常追随誤差の標準偏差は約 $1.01$ 単位だが、これは平均誤差がゼロであることを示さない。最も遅い調整の時定数も約 $40{,}000$ で、長さ $1$ のシミュレーションは定常状態への収束を検証していない。また、完全投資はハード制約ではなく対称な罰則で近似され、連続ガウス型のモデルは突然の大量償還や資金調達率のレジーム転換を扱わない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "変動する目標を追う執行問題に、自らの残高が将来のキャリーを削る効果を組み込んだ点で読む価値がある。とくに資金調達料が正でなくなる規模と、資金流入が止まる規模の区別は有用である。ただし、実運用の発注係数やEthenaの容量を推定した論文ではない。",
+        "tags": [
+          "最適執行",
+          "価格インパクト",
+          "在庫追随",
+          "クラウディング",
+          "無期限先物ベーシス",
+          "資金調達料",
+          "線形二次制御",
+          "Ethena USDe"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The paper optimizes not how much USDe is minted or redeemed, but how quickly Ethena adjusts its paired long stETH and short ETH perpetual positions in response to investor flows. In the model, a high basis attracts inflows, while a larger hedge position compresses the basis. Trading faster raises impact costs; delaying execution leaves the position further from its collateral-implied target.",
+          "mainResult": "The optimal trading rate is $\\gamma^*=\\gamma_0+\\gamma_D D+\\gamma_N N+\\gamma_Z Z$, a function of the basis $D$, actual position $N$, and target $Z$. In the numerical example, the position and target coefficients are nearly equal and opposite, so the policy quickly corrects the gap. There are two distinct benchmarks for scale. With the position held fixed and the basis at equilibrium, funding income peaks at $N=m/(2\\beta)$ and vanishes at $N=m/\\beta$. With positive organic inflow $\\nu>0$, however, the mean-position equilibrium is $N^*=(m+\\nu/\\delta)/\\beta$, with basis $D^*=-\\nu/\\delta$. The zero-funding scale is neither a position cap nor a break-even point for total P&L.",
+          "practicalApplication": "On-chain USDe supply divided by the stETH price gives a target position. The policy provides a benchmark for choosing an execution rate from the gap to that target and the current basis. The practical test is how much execution cost can be saved, relative to immediate adjustment, for a given tracking error. That requires separate estimates of price impact from trading speed and persistent basis compression from the outstanding position.",
+          "methodology": "The basis mean-reverts toward $m-\\beta N$, and the target position has drift $\\nu+\\delta D$. The paper maximizes expected discounted P&L net of a quadratic tracking penalty over an infinite horizon, substituting a ten-coefficient quadratic value function into the HJB equation to derive the feedback rule. When flows respond to the basis, $\\delta>0$, the coefficient equations form a coupled nonlinear system; the example solves it with a Newton-type method. Short-run paths are generated by Euler–Maruyama simulation, while stationary covariance is computed separately from the closed-loop Lyapunov equation.",
+          "limitations": "There is no calibration or validation against observed supply, execution, or funding-rate data. Positive terminal normalized P&L in all 100 simulations is a result for illustrative parameters. The reported stationary tracking-error standard deviation of about $1.01$ units does not establish zero mean error. The slowest adjustment time scale is about $40{,}000$ time units, so the simulation horizon of $1$ does not test convergence to stationarity. Full investment is approximated by a symmetric penalty rather than imposed as a hard constraint, and the continuous Gaussian model does not capture sudden mass redemptions or funding regime changes.",
+          "reason": "The paper is worth reading because it incorporates the effect of a trader’s own outstanding position on future carry into an execution problem with a moving target. Its distinction between the scale at which funding ceases to be positive and the scale at which net inflows stop is particularly useful. It does not estimate live trading coefficients or Ethena’s actual capacity.",
+          "tags": [
+            "Optimal execution",
+            "Price impact",
+            "Inventory tracking",
+            "Crowding",
+            "Perpetual futures basis",
+            "Funding payments",
+            "Linear-quadratic control",
+            "Ethena USDe"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 835,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 889,
+          "estimatedCostUsd": 3.507e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.11941v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 978,
+          "outputTokens": 739,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1717,
+          "estimatedCostUsd": 0.000467,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.11941v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 14739,
+          "outputTokens": 2376,
+          "reasoningTokens": 423,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 14527,
+          "totalTokens": 17115,
+          "estimatedCostUsd": 0.242006,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 14,
+          "paperIds": [
+            "2612.11941v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 703,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 757,
+      "estimatedCostUsd": 2.9526e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.11721v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 848,
+      "outputTokens": 846,
+      "reasoningTokens": 135,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1694,
+      "estimatedCostUsd": 0.000508,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.11721v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 35170,
+      "outputTokens": 2313,
+      "reasoningTokens": 460,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 34958,
+      "totalTokens": 37483,
+      "estimatedCostUsd": 0.443796,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 38,
+      "paperIds": [
+        "2612.11721v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 761,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 815,
+      "estimatedCostUsd": 3.1962e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.11774v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 598,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 652,
+      "estimatedCostUsd": 2.5116e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.11824v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 534,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 588,
+      "estimatedCostUsd": 2.2428e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.11937v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 700,
+      "outputTokens": 643,
+      "reasoningTokens": 45,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1343,
+      "estimatedCostUsd": 0.000391,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.11937v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 835,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 889,
+      "estimatedCostUsd": 3.507e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.11941v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 978,
+      "outputTokens": 739,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1717,
+      "estimatedCostUsd": 0.000467,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.11941v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 14739,
+      "outputTokens": 2376,
+      "reasoningTokens": 423,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 14527,
+      "totalTokens": 17115,
+      "estimatedCostUsd": 0.242006,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 14,
+      "paperIds": [
+        "2612.11941v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 662,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 716,
+      "estimatedCostUsd": 2.7804e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.12087v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 842,
+      "outputTokens": 864,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1706,
+      "estimatedCostUsd": 0.000516,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.12087v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 19486,
+      "outputTokens": 2385,
+      "reasoningTokens": 408,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 19274,
+      "totalTokens": 21871,
+      "estimatedCostUsd": 0.289836,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 9,
+      "paperIds": [
+        "2612.12087v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 790,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 844,
+      "estimatedCostUsd": 3.318e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13479v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 928,
+      "outputTokens": 814,
+      "reasoningTokens": 145,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1742,
+      "estimatedCostUsd": 0.0005,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13479v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 641,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 695,
+      "estimatedCostUsd": 2.6922e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13560v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
