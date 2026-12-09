@@ -2,6 +2,54 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-09-daily-openai-01",
+      "date": "2026-12-09",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.12087v1",
+          "title": "Adverse Selection and Fill Timing in Limit Orders: A Dynamic Competing-Risks Framework",
+          "authors": [
+            "Chun Hin Cheung",
+            "Guanqiao Feng",
+            "Shravanth Srinivas",
+            "Bhiksha Ramakrishnan"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.11721v1",
+          "title": "Testing the Thermodynamics of Order-Book Economies",
+          "authors": [
+            "Ashrita Padigala",
+            "Robert S. MacKay"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.11941v1",
+          "title": "Optimal Minting and Redemption of the Ethena Yield-Bearing Stablecoin",
+          "authors": [
+            "Matthew Lorig"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-07-daily-openai-01",
       "date": "2026-12-07",
       "kind": "daily",
