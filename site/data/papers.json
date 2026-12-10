@@ -2,6 +2,28 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-10-daily-openai-01",
+      "date": "2026-12-10",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.13723v1",
+          "title": "Actionable Signals in Prediction Markets: Evaluating Public and Private Information through Systematic Trading",
+          "authors": [
+            "Oriol Saguillo",
+            "Fabio Giacomelli",
+            "Lucianna Kiffer"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-09-daily-openai-01",
       "date": "2026-12-09",
       "kind": "daily",
