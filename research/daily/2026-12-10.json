@@ -1,0 +1,475 @@
+{
+  "schemaVersion": 2,
+  "reportKind": "daily",
+  "reportDate": "2026-12-10",
+  "generatedAt": "2026-12-10T23:22:27Z",
+  "status": "UPDATE_CONFIRMED",
+  "message": "arXiv batch 2026-12-10 was confirmed with 1 relevant paper(s).",
+  "expectedBatchDate": "2026-12-10",
+  "observedBatchDate": "2026-12-10",
+  "periodStart": null,
+  "periodEnd": null,
+  "papers": [
+    {
+      "metadata": {
+        "arxivId": "2612.13723v1",
+        "title": "Actionable Signals in Prediction Markets: Evaluating Public and Private Information through Systematic Trading",
+        "authors": [
+          "Oriol Saguillo",
+          "Fabio Giacomelli",
+          "Lucianna Kiffer"
+        ],
+        "submittedDate": "2026-08-07",
+        "updatedDate": "2026-08-07",
+        "categories": [
+          "q-fin.GN",
+          "q-fin.TR"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "Polymarketの26,964の二値市場を対象に、決済前の高値が結果の確定を示すのか、結果がまだ不確かな段階での大口買いが情報優位を示すのかを検証した。実際の取引を再構成し、同じ価格帯での反転や、大口投資家が負けた側に積み上げたポジションも調べている。どちらのシグナルも、単独で再現性のある利益を得られるという証拠は弱い。",
+        "mainResult": "0.94ドルを基準とする高値買いでは、勝った側の利益1,532万ドルに対し、負けた側の損失は3,871万ドルで、論文が報告する差引損失は2,340万ドルだった。口座の85.5%は黒字だったが、利益の中央値はわずか0.07ドルで、少数の大きな損失が小幅な利益を上回った。大口蓄積では、勝った側の1,522ポジションの利益1億3,930万ドルに対し、負けた側の2,018ポジションの損失は1億3,150万ドルで、差引利益は780万ドルにとどまった。2024年米大統領選関連を除くと約130万ドルの赤字である。大口蓄積での利益上位10口座は利益の43.0%を得たが、蓄積数量に占める割合も43.6%で、利益額の大きさだけでは予測力を示さない。",
+        "practicalApplication": "決済直前の高値買いを評価する際は、勝率よりも、見かけの確実性が崩れたときの損失が何回分の利益を消すかを測るべきである。大口口座への追随を検証するなら、大口化を観測した後に実際に約定可能な価格を使い、手数料とスリッページを反映し、同じ選挙に属する市場をまとめて検証用に留保するのがよい。",
+        "methodology": "2024年1月から2026年1月までのPolymarketのメタデータとPolygon上の約定・トークン移動記録を結合し、決着の明確さ、売買高、参加口座数などで市場を絞った。高値買いでは、最終的に勝つ側が最後に0.94ドルを下回った時点から決済までを収束区間とし、市場存続期間の30%を超える区間は除いた。区間内で買い、決済まで保有した取引の利益と、負けた側を0.94ドル以上で買った取引の実現損失を集計した。大口蓄積は政治・文化・その他の市場に限定し、残高が $Q_3 + 1.5\\,\\mathrm{IQR}$ を超え、買付VWAPが0.70ドル未満、取得原価が1万ドル以上、保有期間が48時間以上のポジションを両側から抽出した。",
+        "limitations": "収束区間の開始を知るには、最終的な勝者と、その後に価格が再び閾値を割らないことを知る必要がある。さらに、負けた側の高値買いには同じ時間・保有条件を課していない。したがって、報告損益は過去の取引を分類した集計であり、リアルタイムで執行できる単一戦略のバックテストではない。大口保有者が私的情報を持っていたかは観測できず、複数口座の同一所有や市場間ヘッジも考慮していない。閾値は経験的で、結果を他の取引所や選挙に一般化できるかは未検証である。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "予測市場の価格形成と大口取引の情報価値を研究する読者に推奨する。特に有用なのは、高い勝率と集計損失が両立する理由を実際の約定から定量化した点である。執行戦略の提案としてではなく、シグナル検証で見落としやすい損失を把握するための研究として読む価値がある。",
+        "tags": [
+          "予測市場",
+          "Polymarket",
+          "市場マイクロストラクチャー",
+          "価格収束",
+          "情報の非対称性",
+          "大口ポジション",
+          "テールリスク",
+          "シグナル検証"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "Using 26,964 binary Polymarket markets, the paper asks whether high prices before settlement indicate that an outcome is effectively decided and whether large purchases under uncertainty indicate an informational advantage. It reconstructs actual trades, including reversals from similarly high prices and large positions accumulated on the losing side. Neither signal on its own provides strong evidence of repeatable profits.",
+          "mainResult": "At the 0.94-dollar threshold, winning-side purchases earned USD 15.32 million against USD 38.71 million in losing-side losses, for a reported net loss of USD 23.40 million. Although 85.5% of accounts were profitable, the median account earned just seven cents, and a minority of large losses outweighed the small gains. For large accumulations, 1,522 winning-side positions earned USD 139.3 million against USD 131.5 million in losses on 2,018 losing-side positions, leaving USD 7.8 million net. Excluding markets related to the 2024 US presidential election leaves a loss of about USD 1.3 million. The ten most profitable large accumulators captured 43.0% of profits but also held 43.6% of accumulated shares, so profit size alone does not establish forecasting skill.",
+          "practicalApplication": "When evaluating high-priced purchases near settlement, measure how many gains a reversal can erase rather than relying on the win rate. A test of a strategy that follows large accounts should use prices executable after the accumulation becomes observable, account for fees and slippage, and hold out markets tied to the same election as a group.",
+          "methodology": "The authors combine Polymarket metadata with Polygon execution and token-movement records from January 2024 to January 2026, filtering for definitive resolution, trading volume, participant count, and other activity criteria. For high-priced purchases, the convergence window starts when the eventual winner last trades below 0.94 dollars and ends at settlement; windows exceeding 30% of market lifetime are excluded. The authors tally gains on purchases made in that window and held to settlement, and realized losses on purchases of the losing side at or above 0.94 dollars. For large accumulations, they restrict the analysis to Politics, Culture, and Other markets. On both sides, they select positions with balances above $Q_3 + 1.5\\,\\mathrm{IQR}$, purchase VWAP below 0.70 dollars, cost basis of at least USD 10,000, and a holding period of at least 48 hours.",
+          "limitations": "Identifying the start of convergence requires knowing the eventual winner and that its price will not fall below the threshold again. Losing-side high-price purchases are not subject to the same timing and holding rules. The reported P&L therefore describes retrospectively classified trades, not a backtest of a single strategy executable in real time. Private information is unobservable, and the analysis does not account for common ownership of multiple wallets or cross-market hedging. The thresholds are heuristic, and generalization to other venues or elections remains untested.",
+          "reason": "Recommended for readers studying price formation and the information content of large trades in prediction markets. Its strongest contribution is to quantify, from actual executions, how a high win rate can coexist with an aggregate loss. It is more useful for identifying losses that signal evaluations can miss than as a proposed execution strategy.",
+          "tags": [
+            "prediction markets",
+            "Polymarket",
+            "market microstructure",
+            "price convergence",
+            "information asymmetry",
+            "large positions",
+            "tail risk",
+            "signal evaluation"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 712,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 766,
+          "estimatedCostUsd": 2.9904e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.13723v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 864,
+          "outputTokens": 812,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1676,
+          "estimatedCostUsd": 0.000492,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.13723v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 17474,
+          "outputTokens": 2615,
+          "reasoningTokens": 676,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 17262,
+          "totalTokens": 20089,
+          "estimatedCostUsd": 0.278916,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 9,
+          "paperIds": [
+            "2612.13723v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 592,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 646,
+      "estimatedCostUsd": 2.4864e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2506.08945v2"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 734,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 788,
+      "estimatedCostUsd": 3.0828e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13711v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 712,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 766,
+      "estimatedCostUsd": 2.9904e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13723v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 864,
+      "outputTokens": 812,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1676,
+      "estimatedCostUsd": 0.000492,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13723v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 17474,
+      "outputTokens": 2615,
+      "reasoningTokens": 676,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 17262,
+      "totalTokens": 20089,
+      "estimatedCostUsd": 0.278916,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 9,
+      "paperIds": [
+        "2612.13723v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 810,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 864,
+      "estimatedCostUsd": 3.402e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13736v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 561,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 615,
+      "estimatedCostUsd": 2.3562e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13783v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 687,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 741,
+      "estimatedCostUsd": 2.8854e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14106v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 676,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 730,
+      "estimatedCostUsd": 2.8392e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14298v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 845,
+      "outputTokens": 1048,
+      "reasoningTokens": 143,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1893,
+      "estimatedCostUsd": 0.000608,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14298v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 16351,
+      "outputTokens": 2932,
+      "reasoningTokens": 1053,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 16139,
+      "totalTokens": 19283,
+      "estimatedCostUsd": 0.280366,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 9,
+      "paperIds": [
+        "2612.14298v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 583,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 637,
+      "estimatedCostUsd": 2.4486e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14586v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 808,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 862,
+      "estimatedCostUsd": 3.3936e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14872v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 942,
+      "outputTokens": 781,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1723,
+      "estimatedCostUsd": 0.000485,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14872v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 734,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 788,
+      "estimatedCostUsd": 3.0828e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.15240v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 838,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 892,
+      "estimatedCostUsd": 3.5196e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.15329v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 988,
+      "outputTokens": 842,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1830,
+      "estimatedCostUsd": 0.00052,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.15329v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
