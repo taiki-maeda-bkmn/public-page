@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-10",
+  "fingerprint": "875353770a7bed0f89805a48fcb90ac6b7c35e3438d6aedcd29bfc4fce2532d4",
+  "candidateFingerprints": {
+    "2506.08945": "f8c884c3af6d2ab37279eac7b348075def3451ac65078881a1f154d3c307f997",
+    "2612.13711": "cb6b003aa92ed05cebf875070649cfa60f61f18915ad4c670c91079288c5bbba",
+    "2612.13723": "d42238e3951497942fa7825f4715a3379bc9bd33db21c8a3c077c4ec8f8794e5",
+    "2612.13736": "7a8290cf3ce8a472dd2f9382864bc4ffbbce431093d1249a1c7d69084f26994e",
+    "2612.13783": "296c6a351cb81494a6f8d0127f368f2cff08c2aa53c6a00745d8618148bd045e",
+    "2612.14106": "4fb717d6f69d557a70bedb050b052c5d9c896b4498e039a1a699374c7a2a1674",
+    "2612.14298": "07b6a08fe9ebabc71f01cdb61a58e8391aa89a8f5c5623cc1ebf3be8e0d89df9",
+    "2612.14586": "a38d7e09435a63e2b304c5341126f93f0ac645a31130f5dd70de3c0445793c51",
+    "2612.14872": "327429e4c60f811a52c3167938d968f875ab6c0d36b6c837ce98f8b3a2aaa65c",
+    "2612.15240": "33153641c6a59ed60761419360aeee1f293a70d3a16218678851afa50c700975",
+    "2612.15329": "83ee37593b048bd23072f5ab98774cc4b0555fa5fdc2512c4a2ad516a3b43001"
+  },
+  "results": {
+    "2506.08945": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.01,
+        "execution": 0.02,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.13711": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.13723": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.83,
+        "practical": 0.17
+      },
+      "screenAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "本研究は、Polymarketの約2年間の約定履歴を用い、公開情報や大口ポジションから取引シグナルを構成し、その収益性を評価する。",
+        "mainResult": "Risk Arbitrageは総額1,530万ドルの粗利益を上げた一方、誤検知による損失が大きく、純損失は2,340万ドルだった。Information Asymmetryは粗利益1億3,930万ドル、純利益780万ドルで、取引は主に2024年米大統領選に集中した。両シグナルの利益は少数の口座に偏り、ポジション規模は予測能力より資金投入を強く反映したと報告されている。",
+        "practicalApplication": "予測市場の自動売買では、シグナル別に誤検知や純収益を評価し、少数口座への利益集中やイベント依存を考慮する際の参考となる。",
+        "methodology": "Polymarketの2024年1月から2026年1月まで、26,964市場における約定履歴を分析し、Risk ArbitrageとInformation Asymmetryの2種類のシグナルを評価した。",
+        "limitations": "要旨だけでは、手数料・スリッページの扱い、シグナルの定義やバックテスト設計、収益計算の詳細を確認できない。観察対象は単一の予測市場であり、結果の一般化には限界がある。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "体系的な予測市場取引の実績分析として電子取引に関連し、シグナルの収益性と誤検知の差を示す。ただし、伝統的な金融市場への直接的な適用や方法の詳細は要旨から判断できない。",
+        "tags": [
+          "予測市場",
+          "自動売買",
+          "取引シグナル",
+          "情報の非対称性",
+          "収益性"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "This study uses approximately two years of Polymarket trade history to construct signals from public information and large positions, and evaluates their profitability.",
+          "mainResult": "Risk Arbitrage generated $15.3 million in gross profit but incurred substantial losses from false positives, resulting in a net loss of $23.4 million. Information Asymmetry generated $139.3 million in gross profit and $7.8 million net, with activity concentrated mainly around the 2024 U.S. presidential election. The authors report that profits from both signals were concentrated among a small number of accounts, and that position size reflected capital commitment more strongly than predictive ability.",
+          "practicalApplication": "The results may inform automated prediction-market trading by illustrating the need to assess false positives and net returns by signal, while accounting for concentration among a few accounts and dependence on particular events.",
+          "methodology": "The study analyzes matched trades across 26,964 Polymarket markets from January 2024 through January 2026, evaluating two signal classes: Risk Arbitrage and Information Asymmetry.",
+          "limitations": "The abstract does not specify how fees and slippage are handled, how signals are defined, the backtesting design, or the details of the return calculations. The analysis covers a single prediction market, limiting generalizability.",
+          "reason": "This systematic analysis of prediction-market trading performance is relevant to electronic trading and highlights differences in signal profitability and false positives. However, the abstract does not establish direct applicability to traditional financial markets or provide methodological detail.",
+          "tags": [
+            "prediction markets",
+            "automated trading",
+            "trading signals",
+            "information asymmetry",
+            "profitability"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "Polymarketの26,964の二値市場を対象に、決済前の高値が結果の確定を示すのか、結果がまだ不確かな段階での大口買いが情報優位を示すのかを検証した。実際の取引を再構成し、同じ価格帯での反転や、大口投資家が負けた側に積み上げたポジションも調べている。どちらのシグナルも、単独で再現性のある利益を得られるという証拠は弱い。",
+        "mainResult": "0.94ドルを基準とする高値買いでは、勝った側の利益1,532万ドルに対し、負けた側の損失は3,871万ドルで、論文が報告する差引損失は2,340万ドルだった。口座の85.5%は黒字だったが、利益の中央値はわずか0.07ドルで、少数の大きな損失が小幅な利益を上回った。大口蓄積では、勝った側の1,522ポジションの利益1億3,930万ドルに対し、負けた側の2,018ポジションの損失は1億3,150万ドルで、差引利益は780万ドルにとどまった。2024年米大統領選関連を除くと約130万ドルの赤字である。大口蓄積での利益上位10口座は利益の43.0%を得たが、蓄積数量に占める割合も43.6%で、利益額の大きさだけでは予測力を示さない。",
+        "practicalApplication": "決済直前の高値買いを評価する際は、勝率よりも、見かけの確実性が崩れたときの損失が何回分の利益を消すかを測るべきである。大口口座への追随を検証するなら、大口化を観測した後に実際に約定可能な価格を使い、手数料とスリッページを反映し、同じ選挙に属する市場をまとめて検証用に留保するのがよい。",
+        "methodology": "2024年1月から2026年1月までのPolymarketのメタデータとPolygon上の約定・トークン移動記録を結合し、決着の明確さ、売買高、参加口座数などで市場を絞った。高値買いでは、最終的に勝つ側が最後に0.94ドルを下回った時点から決済までを収束区間とし、市場存続期間の30%を超える区間は除いた。区間内で買い、決済まで保有した取引の利益と、負けた側を0.94ドル以上で買った取引の実現損失を集計した。大口蓄積は政治・文化・その他の市場に限定し、残高が $Q_3 + 1.5\\,\\mathrm{IQR}$ を超え、買付VWAPが0.70ドル未満、取得原価が1万ドル以上、保有期間が48時間以上のポジションを両側から抽出した。",
+        "limitations": "収束区間の開始を知るには、最終的な勝者と、その後に価格が再び閾値を割らないことを知る必要がある。さらに、負けた側の高値買いには同じ時間・保有条件を課していない。したがって、報告損益は過去の取引を分類した集計であり、リアルタイムで執行できる単一戦略のバックテストではない。大口保有者が私的情報を持っていたかは観測できず、複数口座の同一所有や市場間ヘッジも考慮していない。閾値は経験的で、結果を他の取引所や選挙に一般化できるかは未検証である。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "予測市場の価格形成と大口取引の情報価値を研究する読者に推奨する。特に有用なのは、高い勝率と集計損失が両立する理由を実際の約定から定量化した点である。執行戦略の提案としてではなく、シグナル検証で見落としやすい損失を把握するための研究として読む価値がある。",
+        "tags": [
+          "予測市場",
+          "Polymarket",
+          "市場マイクロストラクチャー",
+          "価格収束",
+          "情報の非対称性",
+          "大口ポジション",
+          "テールリスク",
+          "シグナル検証"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "Using 26,964 binary Polymarket markets, the paper asks whether high prices before settlement indicate that an outcome is effectively decided and whether large purchases under uncertainty indicate an informational advantage. It reconstructs actual trades, including reversals from similarly high prices and large positions accumulated on the losing side. Neither signal on its own provides strong evidence of repeatable profits.",
+          "mainResult": "At the 0.94-dollar threshold, winning-side purchases earned USD 15.32 million against USD 38.71 million in losing-side losses, for a reported net loss of USD 23.40 million. Although 85.5% of accounts were profitable, the median account earned just seven cents, and a minority of large losses outweighed the small gains. For large accumulations, 1,522 winning-side positions earned USD 139.3 million against USD 131.5 million in losses on 2,018 losing-side positions, leaving USD 7.8 million net. Excluding markets related to the 2024 US presidential election leaves a loss of about USD 1.3 million. The ten most profitable large accumulators captured 43.0% of profits but also held 43.6% of accumulated shares, so profit size alone does not establish forecasting skill.",
+          "practicalApplication": "When evaluating high-priced purchases near settlement, measure how many gains a reversal can erase rather than relying on the win rate. A test of a strategy that follows large accounts should use prices executable after the accumulation becomes observable, account for fees and slippage, and hold out markets tied to the same election as a group.",
+          "methodology": "The authors combine Polymarket metadata with Polygon execution and token-movement records from January 2024 to January 2026, filtering for definitive resolution, trading volume, participant count, and other activity criteria. For high-priced purchases, the convergence window starts when the eventual winner last trades below 0.94 dollars and ends at settlement; windows exceeding 30% of market lifetime are excluded. The authors tally gains on purchases made in that window and held to settlement, and realized losses on purchases of the losing side at or above 0.94 dollars. For large accumulations, they restrict the analysis to Politics, Culture, and Other markets. On both sides, they select positions with balances above $Q_3 + 1.5\\,\\mathrm{IQR}$, purchase VWAP below 0.70 dollars, cost basis of at least USD 10,000, and a holding period of at least 48 hours.",
+          "limitations": "Identifying the start of convergence requires knowing the eventual winner and that its price will not fall below the threshold again. Losing-side high-price purchases are not subject to the same timing and holding rules. The reported P&L therefore describes retrospectively classified trades, not a backtest of a single strategy executable in real time. Private information is unobservable, and the analysis does not account for common ownership of multiple wallets or cross-market hedging. The thresholds are heuristic, and generalization to other venues or elections remains untested.",
+          "reason": "Recommended for readers studying price formation and the information content of large trades in prediction markets. Its strongest contribution is to quantify, from actual executions, how a high win rate can coexist with an aggregate loss. It is more useful for identifying losses that signal evaluations can miss than as a proposed execution strategy.",
+          "tags": [
+            "prediction markets",
+            "Polymarket",
+            "market microstructure",
+            "price convergence",
+            "information asymmetry",
+            "large positions",
+            "tail risk",
+            "signal evaluation"
+          ]
+        }
+      }
+    },
+    "2612.13736": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.04,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.13783": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.05,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.14106": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.03,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.14298": {
+      "status": "pdf_out_of_scope",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.29,
+        "practical": 0.09
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "本研究は、参加者の過去の送金活動から役割を推定し、取引所・発行体をめぐるステーブルコイン資金フローを用いてペッグ乖離時の動きを分析する。",
+        "mainResult": "2022年のUSDTストレスと2023年のUSDCデペッグでは、取引所の純フロー方向は逆だった一方、送金活動はともに増加した。デペッグ前には大口送金や送金元未特定の件数異常が多く、発行体向け純流入の主な担い手は既存の大口保有者だったと報告する。",
+        "practicalApplication": "取引所・発行体へのフローや送金件数の異常を、ステーブルコインのストレス監視に用いる可能性がある。ただし、実運用での予測力はこの要約から確認できない。",
+        "methodology": "Ethereum上で2022年5月から2023年6月までに記録された、最低額条件を満たすUSDT・USDCの送金45,996,223件を分析。過去の送金活動に基づいて参加者の役割を推定し、フロー・活動指標を直近の過去基準と比較した。",
+        "limitations": "分析対象はEthereum上の2銘柄と2つのストレス事例に限られる。観察的分析であり、因果関係や将来のデペッグを予測する性能は要約に示されていない。参加者の役割推定、最低額条件、指標間の重複も結果の解釈に影響しうる。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "ステーブルコインのストレス局面を資金フローと参加者の役割から分析しており、市場監視や暗号資産市場のマイクロストラクチャーに関連する。実証範囲と予測性能には限界がある。",
+        "tags": [
+          "ステーブルコイン",
+          "資金フロー",
+          "市場ストレス",
+          "Ethereum",
+          "オンチェーン分析"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This study infers participant roles from prior transfer activity and analyzes stablecoin fund flows involving exchanges and issuers around peg deviations.",
+          "mainResult": "In the 2022 USDT stress episode and the 2023 USDC depeg, transfer activity rose in both cases, although exchange net-flow directions differed. The study reports more anomalies in large-transfer and unidentified-transfer counts before depegging, and finds established large holders were the main contributors to net inflows directed to issuers.",
+          "practicalApplication": "Anomalies in flows to exchanges and issuers, as well as transfer counts, could be used to monitor stablecoin stress. However, predictive performance in operational use is not established by the abstract.",
+          "methodology": "The study analyzes 45,996,223 USDT and USDC transfers on Ethereum meeting minimum-value thresholds from May 2022 to June 2023. It infers participant roles from prior transfer activity and compares flow and activity measures with recent historical baselines.",
+          "limitations": "The analysis is limited to two tokens on Ethereum and two stress episodes. It is observational, and the abstract does not establish causality or the ability to predict future depegging. Role inference, minimum-value thresholds, and overlap between measures may also affect interpretation.",
+          "reason": "The study analyzes stablecoin stress through fund flows and participant roles, making it relevant to market monitoring and crypto market microstructure. Its empirical scope and predictive performance remain limited.",
+          "tags": [
+            "Stablecoins",
+            "Fund flows",
+            "Market stress",
+            "Ethereum",
+            "On-chain analysis"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "TerraUSD崩壊時のUSDTと、Silicon Valley Bank破綻後のUSDCを対象に、ペッグ離脱前の資金移動を比較した。分析対象はEthereum上の送金記録45,996,223件で、取引所の約定記録ではない。離脱前の24時間には両銘柄とも取引所への入出金が活発になったが、差し引きではUSDTが9億650万ドルの純流出、USDCが1億6,510万ドルの純流入と、方向は逆だった。",
+        "mainResult": "100万ドル以上の送金件数と、送金先・送金元のいずれも既知の取引所や発行体に特定されない送金の件数について、異常と判定された観測時点の割合は、離脱前24時間でイベント期間外の約10～19倍だった。大口送金件数が異常域に入り、そのまま離脱まで続いたのは、USDTで13時間15分前、USDCで11時間前であり、いずれも取引所入出金件数より早かった。USDCでは、過去の活動に基づいて分類できた2群から取引所への純流入9億1,360万ドルが、両群に属さない送金の純流出7億4,840万ドルで大半相殺された。両事例とも、既知の発行体アドレスへの純流入の大半は、過去に大口送金歴のあるアドレスによるものだった。",
+        "practicalApplication": "ステーブルコインのリスク監視では、大口送金件数の急増を調査のきっかけとし、取引所への純流入だけでなく、入出金総額と参加者別の内訳を確認する使い方が考えられる。発行体への純流入全体と大口アドレスからの純流入では、離脱前の異常時点の重なりがUSDTで$100\\%$、USDCで$87.5\\%$だった。この2指標の同時点灯を独立した裏付けとみなすべきではない。",
+        "methodology": "2022年5月から2023年6月のERC-20送金ログに金額の下限を設け、各送金の時点で、それ以前に100万ドル以上の送金歴があるアドレスと、活動歴はあるが大口送金歴がないアドレスを区別した。初めて100万ドル以上を動かした送金はどちらの群にも含めない。15分ごとに直前24時間の送金件数・金額・純フローを集計し、直前7日間の同一指標の第99百分位を上回れば異常とした。終値が初めて0.99ドルを下回った15分足の開始時刻を離脱時点とし、その前24時間の異常頻度を、両イベントの前後72時間を除く期間と比較した。",
+        "limitations": "対象は事後に選んだ2事例だけで、24時間窓を15分ずつずらすため、連続する異常判定は独立した警報ではない。報告された頻度比から、警報後にペッグが外れる確率は求められない。アドレスの観測履歴はUSDTで約11日、USDCで約10か月と異なり、大口送金歴の見落としが群間比較に影響しうる。対象チェーンはEthereumのみで、発行体ラベルも各社1アドレスに限られる。発行体への送金は償還の成立を、取引所への送金は売買の成立を示さない。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "純フローが隠す相反した資金移動を実額で示した点は、ステーブルコインのリスク監視に有用である。一方、取引所は送金の相手先として観測されるだけで、注文、約定、流動性、価格形成への影響は検証していない。金利・イールドカーブの分析もなく、当サイトの中心テーマとの接点は間接的である。",
+        "tags": [
+          "ステーブルコイン",
+          "ペッグ離脱",
+          "オンチェーン資金フロー",
+          "参加者別分析",
+          "異常検知",
+          "Ethereum"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper compares fund movements before two depegs: USDT during the TerraUSD collapse and USDC after Silicon Valley Bank failed. The data comprise 45,996,223 Ethereum transfer records, not exchange trades. Transfers into and out of exchanges increased for both coins in the final 24 hours, but net flows went in opposite directions: a $906.5 million outflow for USDT and a $165.1 million inflow for USDC.",
+          "mainResult": "For counts of transfers worth at least $1 million and counts of unidentified transfers with no known exchange or issuer endpoint, the share of evaluations flagged as anomalous was about 10–19 times higher in the final 24 hours than outside the event windows. The uninterrupted run of large-transfer count anomalies began 13 hours 15 minutes before the USDT depeg and 11 hours before the USDC depeg, earlier than the run for exchange transfer counts in both cases. For USDC, $913.6 million in net exchange inflows from the two groups classified by prior activity was largely offset by $748.4 million in net outflows from transfers outside those groups. In both episodes, addresses with a prior large transfer accounted for most net inflows to known issuer addresses.",
+          "practicalApplication": "Stablecoin risk monitors could use a surge in large-transfer counts as a prompt to investigate, inspecting gross exchange flows and their participant breakdown rather than net inflows alone. Pre-depeg anomalies in aggregate issuer net inflows and in net inflows from established large-transfer addresses overlapped by $100\\%$ for USDT and $87.5\\%$ for USDC. Concurrent alerts from these two measures should not be treated as independent corroboration.",
+          "methodology": "The authors apply minimum value thresholds to ERC-20 transfer logs from May 2022 to June 2023. At each transfer, they distinguish addresses with a prior transfer of at least $1 million from previously active addresses with no large transfer. An address's first million-dollar transfer belongs to neither group. Every 15 minutes, they aggregate transfer counts, values and net flows over the preceding 24 hours, flagging values above the same measure's 99th percentile over the preceding seven days. Onset is the opening time of the first 15-minute candle to close below $0.99. Anomaly frequencies in the final 24 hours are compared with frequencies outside the 72 hours on either side of both events.",
+          "limitations": "The study examines only two retrospectively selected episodes. Because the 24-hour windows advance by just 15 minutes, consecutive exceedances are not independent alerts. The reported frequency ratios do not give the probability of a depeg after an alert. Available address history differs substantially: about 11 days for USDT versus ten months for USDC. Missing earlier large transfers could affect group comparisons. Coverage is limited to Ethereum and one labeled address per issuer. A transfer to an issuer does not establish that a redemption occurred, nor does a transfer to an exchange establish that a trade occurred.",
+          "reason": "Quantifying the opposing movements hidden by net flows is useful for stablecoin risk monitoring. Exchanges are observed only as transfer endpoints, however; the paper does not test effects on orders, trades, liquidity or price formation. It also provides no analysis of interest rates or yield curves, so its relevance to the site's core topics is indirect.",
+          "tags": [
+            "Stablecoins",
+            "Depegging",
+            "On-chain fund flows",
+            "Participant-level analysis",
+            "Anomaly detection",
+            "Ethereum"
+          ]
+        }
+      }
+    },
+    "2612.14586": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.04,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.14872": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.1,
+        "practical": 0.04
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "独立な Poisson 到着時点に限定した Hunt 過程の最適停止と、到着率を無限大にした極限を理論的に研究する。",
+        "mainResult": "固定到着率では、Poisson optional stopping operator の一意な不動点が最適価値となり、状態が停止集合に入った最初の到着時点で停止する方策が最適と報告する。到着率の増加に伴う価値の極限を特徴づけ、条件の下で古典的な非制約最適停止問題の価値と一致することを示す。",
+        "practicalApplication": "停止機会が Poisson 到着時点に制限される確率制御問題の理論的な価値評価や方策設計に応用可能。ただし、金融市場での執行や金利モデルへの具体的な応用は要旨に示されていない。",
+        "methodology": "Hunt 過程の報酬に対する resolvent 可積分性を仮定し、生成作用素方程式や smooth fit に依存せず、Poisson optional stopping operator の不動点と超中央値関数による極限の特徴づけを用いる。",
+        "limitations": "評価は要旨に記載された理論結果に限られ、具体的な金融データ、数値実験、計算性能や実務上の有効性は示されていない。極限値と古典的価値の一致には追加の正則性条件が関わる。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "確率的最適停止の数学的研究としては明確な理論的貢献がある一方、対象サイトの電子取引、マーケット・マイクロストラクチャー、金利モデル、イールドカーブへの実質的な関連は要旨から確認できない。",
+        "tags": [
+          "最適停止",
+          "Hunt 過程",
+          "Poisson 到着",
+          "確率過程"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper theoretically studies optimal stopping for a Hunt process when stopping is restricted to independent Poisson arrival times, and the limit as the arrival rate tends to infinity.",
+          "mainResult": "For a fixed arrival rate, the authors report that the unique fixed point of the Poisson optional stopping operator gives the optimal value, with an optimal policy that stops at the first arrival when the state enters the stopping set. They characterize the value limit as the rate increases and show that, under suitable conditions, it equals the value of the classical unrestricted stopping problem.",
+          "practicalApplication": "The results may support theoretical valuation and policy design for stochastic control problems with stopping opportunities restricted to Poisson arrival times. The abstract identifies no specific application to financial execution or interest-rate models.",
+          "methodology": "Assuming resolvent integrability of rewards for a Hunt process, the authors characterize a fixed point of the Poisson optional stopping operator and the limit using supermedian functions, without relying on generator equations or smooth fit.",
+          "limitations": "The assessment is limited to the theoretical results described in the abstract; it reports no financial data, numerical experiments, computational performance, or practical effectiveness. Equality of the limiting value and the classical value involves additional regularity conditions.",
+          "reason": "The paper makes a clear theoretical contribution to stochastic optimal stopping, but the abstract establishes no material connection to electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "optimal stopping",
+            "Hunt process",
+            "Poisson arrivals",
+            "stochastic processes"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.15240": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.15329": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.14,
+        "practical": 0.06
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本研究は、同質財の反復ベルトラン競争で、企業がLLM価格設定エージェントを採用するか、逸脱を罰するか、有限期間の終盤で価格をどう選ぶかを分析する。",
+        "mainResult": "推定ゲームでは、期間ごとの市場履歴を読むGemini配備（GR）の相互採用が唯一の均衡となり、均衡価格の独占マークアップ実現率は0.35–0.39から0.88に上昇した。逸脱への対応は条件付きで、終盤の値下げも多くの試行で理論的な後ろ向き帰納と異なった。",
+        "practicalApplication": "LLM価格エージェントの導入が競争価格や企業利益に及ぼす影響を検討する際の、実験的な論点を提供する。特に、履歴の提示形式や相手に関する信念が、価格設定と逸脱抑止に関わる可能性を示す。",
+        "methodology": "反復ベルトラン複占で12種類の価格アルゴリズムを比較し、推定されたアルゴリズム選択ゲームのナッシュ均衡を計算した。ログ状態からの強制的な価格変更テストと、異なる期間長での終盤行動実験も行った。",
+        "limitations": "要旨からは、実験環境、モデル・プロンプトの詳細、推定の不確実性や外部妥当性を十分に評価できない。結果は特定のモデル配備と同質財の複占設定に基づき、実市場への一般化は示されていない。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "LLMによるアルゴリズム価格設定と競争行動に関する研究だが、電子執行、マーケット・マイクロストラクチャー、金利モデル、イールドカーブ、金利を直接扱わないため対象外とする。",
+        "tags": [
+          "LLMエージェント",
+          "アルゴリズム価格設定",
+          "反復ゲーム",
+          "ベルトラン競争",
+          "ゲーム理論"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The study analyzes whether firms adopt LLM pricing agents, whether they punish deviations, and how they price near the end of a finite horizon in repeated Bertrand competition with homogeneous goods.",
+          "mainResult": "In the estimated game, mutual adoption of Gemini reading period-by-period market histories (GR) is the unique equilibrium, and the equilibrium realized share of the monopoly markup rises from 0.35–0.39 to 0.88. Responses to deviations are conditional, while end-of-horizon pricing in many runs differed from theoretical backward induction.",
+          "practicalApplication": "The study offers experimental considerations for assessing how LLM pricing agents may affect competitive prices and firm profits. It particularly suggests that history presentation and beliefs about the rival may matter for pricing and deterrence of deviations.",
+          "methodology": "The authors compared 12 pricing algorithms in repeated Bertrand duopoly and computed Nash equilibria of the estimated algorithm-choice game. They also conducted forced price-change tests from logged states and end-of-horizon experiments with different horizon lengths.",
+          "limitations": "The abstract does not provide enough detail to assess the experimental setting, model and prompt specifications, estimation uncertainty, or external validity. The results concern specific model deployments and homogeneous-good duopoly; generalization to real markets is not established.",
+          "reason": "Although relevant to LLM-based algorithmic pricing and competition, the study does not directly address electronic execution, market microstructure, interest-rate models, yield curves, or rates, so it is out of scope.",
+          "tags": [
+            "LLM agents",
+            "algorithmic pricing",
+            "repeated games",
+            "Bertrand competition",
+            "game theory"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 592,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 646,
+      "estimatedCostUsd": 2.4864e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2506.08945v2"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 734,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 788,
+      "estimatedCostUsd": 3.0828e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13711v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 712,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 766,
+      "estimatedCostUsd": 2.9904e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13723v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 864,
+      "outputTokens": 812,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1676,
+      "estimatedCostUsd": 0.000492,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13723v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 17474,
+      "outputTokens": 2615,
+      "reasoningTokens": 676,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 17262,
+      "totalTokens": 20089,
+      "estimatedCostUsd": 0.278916,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 9,
+      "paperIds": [
+        "2612.13723v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 810,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 864,
+      "estimatedCostUsd": 3.402e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13736v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 561,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 615,
+      "estimatedCostUsd": 2.3562e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.13783v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 687,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 741,
+      "estimatedCostUsd": 2.8854e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14106v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 676,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 730,
+      "estimatedCostUsd": 2.8392e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14298v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 845,
+      "outputTokens": 1048,
+      "reasoningTokens": 143,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1893,
+      "estimatedCostUsd": 0.000608,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14298v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 16351,
+      "outputTokens": 2932,
+      "reasoningTokens": 1053,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 16139,
+      "totalTokens": 19283,
+      "estimatedCostUsd": 0.280366,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 9,
+      "paperIds": [
+        "2612.14298v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 583,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 637,
+      "estimatedCostUsd": 2.4486e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14586v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 808,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 862,
+      "estimatedCostUsd": 3.3936e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14872v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 942,
+      "outputTokens": 781,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1723,
+      "estimatedCostUsd": 0.000485,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.14872v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 734,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 788,
+      "estimatedCostUsd": 3.0828e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.15240v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 838,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 892,
+      "estimatedCostUsd": 3.5196e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.15329v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 988,
+      "outputTokens": 842,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1830,
+      "estimatedCostUsd": 0.00052,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.15329v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
