@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "reportKind": "daily",
   "reportDate": "2026-11-10",
-  "generatedAt": "2026-12-07T20:05:49Z",
+  "generatedAt": "2026-12-11T23:51:54Z",
   "status": "UPDATE_NOT_CONFIRMED",
   "message": "PDF page count or Introduction could not be isolated safely; no full PDF was sent. The review remains pending. Diagnostic: stage=paper_analysis; error=PdfInspectionError.",
   "expectedBatchDate": "2026-11-10",
