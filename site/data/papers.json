@@ -2,6 +2,53 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-11-daily-openai-01",
+      "date": "2026-12-11",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.15979v1",
+          "title": "Exact Simulation of the SABR Model: The General Case",
+          "authors": [
+            "Haodong Gao",
+            "Siyi Wang"
+          ],
+          "topics": [
+            "Interest-rate models"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.16128v1",
+          "title": "Asymmetric Information-Based Stock Trading Statistical Modeling and Data Analysis: An Information Transmission Approach",
+          "authors": [
+            "Yuan Zhao",
+            "Atah Abdi",
+            "Ali Abdi"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.15702v1",
+          "title": "Portfolio Selection Forecasts Are a Belle Art, Not Economics or Finance",
+          "authors": [
+            "Victor Olkhov"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 4,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-10-daily-openai-01",
       "date": "2026-12-10",
       "kind": "daily",
