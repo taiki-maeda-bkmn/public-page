@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "daily": {
-    "status": "NO_NEW_BATCH_EXPECTED",
-    "checkedAt": "2026-12-13T22:06:28Z",
+    "status": "UPDATE_NOT_CONFIRMED",
+    "checkedAt": "2026-12-15T02:29:41Z",
     "lastCompletedBatchDate": "2026-12-11",
-    "pendingBatchDate": null
+    "pendingBatchDate": "2026-12-15"
   },
   "pendingPeriods": [
     {
@@ -97,7 +97,8 @@
     "2026-11-10",
     "2026-11-17",
     "2026-11-24",
-    "2026-12-08"
+    "2026-12-08",
+    "2026-12-15"
   ],
   "dailyRetryPolicy": "next_daily_run"
 }
