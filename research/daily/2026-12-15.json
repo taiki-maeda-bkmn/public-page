@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 2,
+  "reportKind": "daily",
+  "reportDate": "2026-12-15",
+  "generatedAt": "2026-12-15T02:29:41Z",
+  "status": "UPDATE_NOT_CONFIRMED",
+  "message": "The newest arXiv listing is 2026-12-14, but the pending batch is 2026-12-15; review remains pending.",
+  "expectedBatchDate": "2026-12-15",
+  "observedBatchDate": "2026-12-14",
+  "periodStart": null,
+  "periodEnd": null,
+  "papers": []
+}
