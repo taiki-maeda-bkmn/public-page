@@ -2,6 +2,63 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-16-daily-openai-01",
+      "date": "2026-12-16",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.23034v1",
+          "title": "Completed Price Tapes Reduce Decision Complexity in AMM Execution",
+          "authors": [
+            "Jinrui Yang"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.22990v1",
+          "title": "When Fabricated Risk Histories Alter LLM Trading Decisions",
+          "authors": [
+            "Weicheng Xue"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.23048v1",
+          "title": "PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance",
+          "authors": [
+            "Ke Wang",
+            "Yangyang Liang"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.23469v1",
+          "title": "Automated Monetary Policy Sentiment Index (MPSI): A FinBERT-Driven Framework for Interpreting Central Bank Communications in the United States",
+          "authors": [
+            "Foster B. Dompreh"
+          ],
+          "topics": [
+            "Rates"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-13-daily-openai-01",
       "date": "2026-12-13",
       "kind": "daily",
