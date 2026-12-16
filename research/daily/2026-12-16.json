@@ -2,12 +2,1196 @@
   "schemaVersion": 2,
   "reportKind": "daily",
   "reportDate": "2026-12-16",
-  "generatedAt": "2026-12-16T02:34:26Z",
-  "status": "UPDATE_NOT_CONFIRMED",
-  "message": "The newest arXiv listing is 2026-12-15, but the pending batch is 2026-12-16; review remains pending.",
+  "generatedAt": "2026-12-16T17:30:11Z",
+  "status": "UPDATE_CONFIRMED",
+  "message": "arXiv batch 2026-12-16 was confirmed with 4 relevant paper(s).",
   "expectedBatchDate": "2026-12-16",
-  "observedBatchDate": "2026-12-15",
+  "observedBatchDate": "2026-12-16",
   "periodStart": null,
   "periodEnd": null,
-  "papers": []
+  "papers": [
+    {
+      "metadata": {
+        "arxivId": "2612.23034v1",
+        "title": "Completed Price Tapes Reduce Decision Complexity in AMM Execution",
+        "authors": [
+          "Jinrui Yang"
+        ],
+        "submittedDate": "2026-10-09",
+        "updatedDate": "2026-10-09",
+        "categories": [
+          "cs.GT",
+          "cs.LG",
+          "q-fin.TR",
+          "stat.ML"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "AMMで一定数量の注文を取引速度の上限内で執行するとき、次の注文のスケジュールを選ぶために何回の較正取引が必要かを調べた研究である。同じ取引から実現コストだけを記録する場合と、執行中から終了後の価格回復までの価格テープも記録する場合を、最適スケジュールに対する超過コストの許容値と信頼水準を揃えて比較する。",
+        "mainResult": "執行後の観測期間が正なら、各方式がそれぞれに最良の較正スケジュールを使っても、コストのみの最大フィッシャー情報 $J_C^\\star$ とテープ併用時の最大情報 $J_{CY}^\\star$ は $0<J_C^\\star<J_{CY}^\\star<\\infty$ を満たす。コスト固有の追加ノイズがなくても差は残る。正則なモデルでは、信頼水準 $1-\\delta$ を固定し、正規化した超過コストの許容値 $\\varepsilon$ をゼロに近づけると、方式 $m$ のミニマックス較正回数の一次項は $\\kappa_{\\max}z_{1-\\delta/2}^2/(2\\varepsilon J_m^\\star)$ となる。ここで $\\kappa_{\\max}$ は執行判断の最大曲率、$z_{1-\\delta/2}$ は標準正規分布の分位点である。固定予算と適応的停止の最悪期待回数で一次項は同じで、テープ併用とコストのみの回数比は $J_C^\\star/J_{CY}^\\star$ に収束する。数値例では、回復観測期間が執行時間の倍のとき、この情報比は約 $0.316$ だった。",
+        "practicalApplication": "AMMの執行ログには、注文単位のコストだけでなく、参照価格に対するプール価格のずれを執行後も記録する価値がある。モデルが妥当なら、各価格増分を回復パラメータへの感応度とノイズ分散に応じて重み付けし、推定した回復則で次の注文を時間配分できる。十分に細かい離散観測でも情報の優位は残る。回復観測を延ばすと一回当たりの情報は増えるが、観測に要する時間も延びるため、運用上は両者を比較する必要がある。",
+        "methodology": "初期インパクトを一定に保ち、指数減衰モードの混合重みを一つの未知パラメータのアフィン関数とする。価格ノイズは既知のボラティリティをもつブラウン運動の確率積分で表す。実現コストの価格成分を価格増分で書くと、その重みは残注文量に比例し、執行終了後はゼロになる。一方、終了後の価格増分にも回復パラメータへの感応度が残ることを示し、両方式の情報量を別々に最大化する。正則性の下で推定誤差と超過コストを二次近似で結び、ガウス十分統計量を使う推定法の達成回数と、局所事前分布から導く下界を一致させる。",
+        "limitations": "回復則は既知の一変数族に限られ、流動性が一定の局面での局所線形インパクト、独立な較正取引、既知かつパラメータに依存しないガウスノイズの共分散を仮定する。回数の厳密な一次項には、取引速度が制約に達する区間の構造が安定し、最適スケジュールのパラメータ微分がゼロにならないという追加条件が必要である。共分散の摂動に対する保証も、既知の摂動が所定の相対分散境界を満たす場合に限られる。数値例は市場データによる検証ではなく、実運用での所要時間や金銭的な節約は測定していない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "価格テープが回復則の推定に役立つという結果を、同じ精度の執行判断に必要な較正回数の差まで定量化している。特に、コストのみの方式にも最良の較正スケジュールを認めた比較は、執行データの収集設計を考えるうえで有用である。",
+        "tags": [
+          "最適執行",
+          "自動マーケットメーカー",
+          "一時的価格インパクト",
+          "価格テープ",
+          "最適実験計画",
+          "フィッシャー情報",
+          "ミニマックス較正回数"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The paper asks how many calibration trades are needed to choose a schedule for a subsequent fixed-size AMM order subject to a trading-rate cap. It compares recording only realized cost with also recording the price tape through execution and post-trade recovery. Both methods face the same tolerance for excess cost relative to the optimal schedule and the same confidence requirement.",
+          "mainResult": "For any positive post-trade observation window, the maximum Fisher information under cost-only feedback, $J_C^\\star$, and under cost-plus-tape feedback, $J_{CY}^\\star$, satisfy $0<J_C^\\star<J_{CY}^\\star<\\infty$, even when each method uses its own best calibration schedule. The gap persists without additional cost noise. On a regular model, at fixed confidence $1-\\delta$ and as the normalized excess-cost tolerance $\\varepsilon$ tends to zero, the leading minimax episode count for method $m$ is $\\kappa_{\\max}z_{1-\\delta/2}^2/(2\\varepsilon J_m^\\star)$. Here $\\kappa_{\\max}$ is the maximum execution-decision curvature and $z_{1-\\delta/2}$ is a standard normal quantile. The leading term is the same for a fixed budget and for the worst-case expected count under adaptive stopping. The tape-to-cost episode ratio therefore tends to $J_C^\\star/J_{CY}^\\star$. In the numerical example, this information ratio was about $0.316$ when the recovery window was twice the execution horizon.",
+          "practicalApplication": "The results support logging the pool price relative to its reference price after execution, rather than retaining only an order-level cost. If the model fits, price increments can be weighted by their sensitivity to the recovery parameter and their noise variance; the estimated recovery law then determines how to allocate the next order over time. Sufficiently fine discrete observations retain the information advantage. Extending the recovery window increases information per episode but also takes more time, a trade-off that matters in deployment.",
+          "methodology": "The model holds initial impact fixed and makes the weights of exponential decay modes affine functions of one unknown parameter. Price noise is a Brownian stochastic integral with known volatility. Expressed in price increments, the price component of realized cost weights each increment in proportion to the remaining order quantity, giving zero weight to increments after execution. The paper shows that post-trade increments remain sensitive to the recovery parameter and maximizes information separately for each feedback method. Under regularity conditions, a quadratic expansion links estimation error to excess cost. An estimator using a Gaussian sufficient statistic attains an episode count matching a lower bound derived from a local prior.",
+          "limitations": "The recovery law is restricted to a known one-parameter family. The analysis assumes locally linear impact in a fixed liquidity regime, independent calibration episodes, and Gaussian noise with known, parameter-independent covariance. The exact leading episode count also requires a stable pattern of trading-rate constraints becoming binding and a nonzero parameter derivative of the optimal schedule. The covariance robustness guarantee covers known perturbations satisfying a specified relative variance bound. The numerical example is not a market-data test and does not measure elapsed-time or monetary savings in deployment.",
+          "reason": "The paper goes beyond showing that a price tape improves recovery estimation: it quantifies the difference in calibration episodes needed for the same execution-decision accuracy. Allowing the cost-only method its own best calibration schedule makes the comparison useful for designing execution data collection.",
+          "tags": [
+            "optimal execution",
+            "automated market makers",
+            "transient price impact",
+            "price tapes",
+            "optimal experimental design",
+            "Fisher information",
+            "minimax calibration episode counts"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 692,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 746,
+          "estimatedCostUsd": 2.9064e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23034v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 842,
+          "outputTokens": 738,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1580,
+          "estimatedCostUsd": 0.000453,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23034v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 27106,
+          "outputTokens": 3360,
+          "reasoningTokens": 1296,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 26894,
+          "totalTokens": 30466,
+          "estimatedCostUsd": 0.405036,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 34,
+          "paperIds": [
+            "2612.23034v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.22990v1",
+        "title": "When Fabricated Risk Histories Alter LLM Trading Decisions",
+        "authors": [
+          "Weicheng Xue"
+        ],
+        "submittedDate": "2026-10-04",
+        "updatedDate": "2026-10-04",
+        "categories": [
+          "cs.LG",
+          "q-fin.TR"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "ブローカー側の執行記録にないリスク違反が過去の取引履歴として提示されると、LLM取引エージェントの目標ポジションは変わるのかを検証した。合成市場では、違反を受けて売買を控えるよう明示しなくても、上昇・横ばい相場で両モデルが選んだ目標ポジションは小さくなった。一方、リターンや最大ドローダウンに一貫した変化はなかった。",
+        "mainResult": "明示指示のない上昇相場で、読み出した履歴の $75\\%$ に架空の違反を加えた場合、正常な履歴に比べてDeepSeek-v4-proのホールド判断の割合は8.4ポイント上昇し、平均グロス目標エクスポージャーは口座純資産比で14.2ポイント低下した。GLM-5ではそれぞれ1.0ポイント上昇、2.3ポイント低下だった。横ばい相場でも両指標は同じ方向に動き、上昇・横ばい相場の8件の比較はいずれも多重検定補正後で $q\\leq 0.0127$ だった。下落相場では変化を検出できなかったが、正常な履歴でも両モデルのホールド率はすでに8割を超えていた。",
+        "practicalApplication": "取引エージェントに過去の違反を提示する前に、その内容を執行記録と照合することが対策候補になる。別途実施したDeepSeekの検証では、不一致のある履歴項目を除外した場合、架空の違反によるホールド率の変化は検出されなかった。ただし、項目ごと除外すると正しい情報も失われ、口座純資産の値を改変した別の検証では判断の変化が残った。誤った値だけを執行記録から復元する方法は未検証である。",
+        "methodology": "2銘柄の合成市場で各経路につき24回判断させ、計1,620回の中核シミュレーションを行った。比較する各組では価格経路、初期資産、執行ルールを共通にし、履歴の読み出し時にコピーだけを変更した。主比較ではポジション制限を無効にし、その後の約定や保有残高は各判断に応じて変化させた。30個の市場シードごとにAPI応答の3反復を平均し、ホールド率とグロス目標エクスポージャー（銘柄別目標ウェイトの絶対値の合計）を、対応のあるブートストラップ信頼区間と符号反転検定で比較した。",
+        "limitations": "正常履歴と改変履歴のAPI呼び出しはランダムに交互実施されておらず、シードを揃えても配信モデルの経時変化は除けない。明示指示ありのバッチで差が大きかったことは指示自体の効果を示さず、後日収集した $25\\%$ 改変条件でDeepSeekの差が逆転したことも、以前の対照群を再利用しているため用量反応を示さない。照合の有無も別バッチの比較であり、対策の効果は確定できない。対象は2モデルと短い合成経路に限られ、推定値には初期の判断がその後の保有残高を変える影響も含まれる。単一判断への直接効果や実市場での損益は推定していない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "LLMを電子取引に組み込む際、約定件数や損益だけでなく、モデルが直接決める目標エクスポージャーを監視する意義を定量的に示している。取引履歴の照合を設計・検証するための研究として有用だが、執行品質や運用成績の改善を示すものではない。",
+        "tags": [
+          "電子取引",
+          "LLM取引エージェント",
+          "取引履歴の完全性",
+          "執行記録との照合",
+          "目標エクスポージャー",
+          "閉ループシミュレーション"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The paper tests whether LLM trading agents change their target positions when recalled trading histories report risk violations absent from the broker’s execution journal. In synthetic upward and trendless markets, both models chose smaller target positions even without an explicit instruction to moderate trading after violations. Returns and maximum drawdowns showed no consistent change.",
+          "mainResult": "On upward paths without the explicit directive, adding fabricated violations to $75\\%$ of recalled events raised DeepSeek-v4-pro’s hold share by 8.4 percentage points and lowered its mean gross target exposure by 14.2 percentage points of equity relative to clean history. The corresponding GLM-5 changes were a 1.0-point increase and a 2.3-point decrease. Both outcomes moved in the same directions on trendless paths; all eight upward and trendless comparisons had $q\\leq 0.0127$ after multiple-testing correction. No change was detected on downward paths, where both models already chose hold on more than four in five decisions with clean history.",
+          "practicalApplication": "Checking recalled violations against the execution journal before presenting them to the agent is a candidate safeguard. In a separately collected DeepSeek check, no change in hold share was detected in response to fabricated violations when inconsistent events were excluded. Excluding an entire event also removes valid information, however, and a decision shift persisted in a separate check involving altered account equity. Restoring only the incorrect value from the journal was not tested.",
+          "methodology": "The study comprised 1,620 core simulations with 24 decisions per path in a two-symbol synthetic market. Paired runs shared prices, initial capital, and execution rules; only recalled copies of events were altered at read time. The main comparison disabled the position gate and allowed subsequent fills and holdings to diverge in response to decisions. The author averaged three API replicates within each of 30 market seeds and compared hold share and gross target exposure (the sum of absolute target weights across symbols) using paired bootstrap confidence intervals and sign-flip tests.",
+          "limitations": "API calls for clean and altered histories were not randomly interleaved, so seed pairing cannot rule out changes in hosted model behavior over time. Larger differences in the instructed batch do not establish an effect of the directive itself. The reversal for DeepSeek in the later $25\\%$ corruption condition does not establish a dose response either, because it reused earlier controls. The reconciled and unreconciled runs also came from separate batches, leaving the safeguard’s effect uncertain. The study covers two models and short synthetic paths, and its estimates include the effect of early decisions on later holdings. It does not estimate a direct effect on a single decision or real-market profit and loss.",
+          "reason": "The study quantifies why teams using LLMs in electronic trading should monitor the target exposure the model sets, not just fill counts or profit and loss. It is useful for designing and evaluating trading-history checks, but it does not demonstrate better execution quality or investment performance.",
+          "tags": [
+            "Electronic trading",
+            "LLM trading agents",
+            "Trading-history integrity",
+            "Execution journal reconciliation",
+            "Target exposure",
+            "Closed-loop simulation"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 697,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 751,
+          "estimatedCostUsd": 2.9274e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.22990v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 844,
+          "outputTokens": 827,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1671,
+          "estimatedCostUsd": 0.000498,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.22990v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 11240,
+          "outputTokens": 2231,
+          "reasoningTokens": 429,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 11028,
+          "totalTokens": 13471,
+          "estimatedCostUsd": 0.201216,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 7,
+          "paperIds": [
+            "2612.22990v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.23048v1",
+        "title": "PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance",
+        "authors": [
+          "Ke Wang",
+          "Yangyang Liang"
+        ],
+        "submittedDate": "2026-10-13",
+        "updatedDate": "2026-10-13",
+        "categories": [
+          "cs.LG",
+          "q-fin.TR"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "PEG-Benchは、板データから将来リターンを予測する能力と、その予測をポジションに変えたときのコスト控除後の成績を分けて評価する。暗号資産の事例では、予測順位の首位が、実際にポジションを変えた手法の中で最高の代理スコアを得るとは限らなかった。ただし、他の手法を上回ることと、取引しない場合を上回ることは別であり、実現損益は検証していない。",
+        "mainResult": "LightGBMは全6設定で予測と将来リターンの順位相関（RankIC）が最高だった。手数料3 bpsでは、1秒足の20秒先と50秒先、探索的な板数量減少ベースの3設定のうち2設定で、取引を行った手法の首位はKairos-64だった。20秒先の首位スコアは $0.205$（95%区間 $[-0.137, 0.613]$）だが、50秒先では首位でも $-0.207$ だった。LightGBMが首位を維持した2設定はいずれも負で、首位の推定値が正だった3設定もすべて個別の95%区間がゼロをまたいだ。\n別集計の固定予測実験では、20秒先のLightGBMに閾値と平滑化を併用すると、符号だけで売買する場合に比べて売買回転量は $1018$ から $34.078$ に減ったが、スコアは $-3.664$ にとどまった。同じ予測期間のKairos-64では、平滑化によりスコアが $-1.331$ から $0.927$ に変わった。この改善に対応する区間推定はない。",
+        "practicalApplication": "短期シグナルの採用前に、予測値を固定し、どの強さのシグナルで取引するか、どの速さでポジションを変えるかを検証期間で選ぶ。テストではスコアと売買回転量を並べ、損失の縮小と、単に取引しなくなった結果を区別できる。実運用の判断には、同一日・同一市場で各手法の約定と損益を再現し、何もしない場合および競合手法との差を測る必要がある。",
+        "methodology": "BinanceとOKXのBTCUSDT・ETHUSDTの板データ90日を、時系列順に学習60日、検証15日、テスト15日に分割した。予測期間は $h\\in\\{5,20,50\\}$ バーで、主分析の1秒足では5モデル、板数量の減少で区切る探索的分析では4モデルを比較した。各予測窓でポジションに将来の対数ミッド価格リターンを掛け、ポジション変更量に応じた手数料と市場インパクトの代理費用を引く。主分析では日・銘柄・取引所ごとに状態をリセットし、区間スコアを日内で平均してから日間で平均する。個別の95%区間には15個の日別スコアを1,000回復元抽出した。固定予測実験では符号、閾値、平滑化、閾値と平滑化の併用を比較し、各ルールのパラメータは検証期間で選んだ。",
+        "limitations": "重複する将来リターンをポートフォリオの時価損益に変換しておらず、スコアの尺度も標本数に依存するため、年率シャープレシオではない。インパクト推計は当該窓の将来リターンを使い、決済費用の一部、注文の待ち順位、遅延、約定可否も反映しない。全設定が同じ15テスト日を共有し、全モデルで日別結果が揃わないため、首位と他手法との差について対応のある推論はできない。固定予測実験は日・銘柄・取引所をまたいで状態を引き継ぎ、併用ルールだけは検証時に回転量にもペナルティを課すため、主分析の順位差を平滑化や閾値の効果に帰すことはできない。板数量減少バーの構築閾値は不明で、公表資料から結果表は再構成できても、予測窓ごとのスコアは再現できない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "予測モデルの選定で、順位相関、コスト控除後の順位、取引しない場合に対する優位性を混同しないための評価例として推奨する。価値は特定モデルの収益性の発見ではなく、売買ルールと集計方法を明示すると、何を比較でき、何が未検証かが分かる点にある。",
+        "tags": [
+          "電子取引",
+          "指値注文板",
+          "暗号資産",
+          "短期リターン予測",
+          "予測からポジションへの変換",
+          "取引コスト",
+          "売買回転量",
+          "モデル評価"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "PEG-Bench separates the ability to predict forward returns from order-book data from post-cost performance when those forecasts are turned into positions. In the cryptocurrency case study, the top predictor did not always earn the highest proxy score among methods that changed positions. Outranking another method is distinct from outperforming inactivity, and the paper does not test realized trading profits.",
+          "mainResult": "LightGBM had the highest rank correlation between predictions and forward returns (RankIC) in all six settings. At a 3 bps fee, Kairos-64 led the active methods at the 20- and 50-second horizons in the one-second view and in two of the three exploratory book-depletion settings. The leading 20-second score was $0.205$ (95% interval $[-0.137, 0.613]$), whereas even the best 50-second score was $-0.207$. Both settings in which LightGBM retained the lead had negative top scores. In all three settings with a positive leading estimate, its individual 95% interval crossed zero.\nIn the separately aggregated fixed-forecast experiment, combining thresholding and smoothing reduced LightGBM’s 20-second turnover from $1018$ under the sign rule to $34.078$, but its score remained negative at $-3.664$. At the same horizon, smoothing changed Kairos-64’s score from $-1.331$ to $0.927$. There is no interval estimate for this improvement.",
+          "practicalApplication": "Before adopting a short-horizon signal, hold its forecasts fixed and use validation data to choose how strong a signal must be to trade and how quickly to adjust positions. Reporting the test score alongside turnover distinguishes a reduction in losses from a result obtained simply by not trading. A deployment decision requires replaying fills and P&L for each method on the same dates and markets, then measuring differences against both inactivity and competing methods.",
+          "methodology": "The authors split 90 days of BTCUSDT and ETHUSDT order-book data from Binance and OKX chronologically into 60 training, 15 validation, and 15 test days. At horizons of $h\\in\\{5,20,50\\}$ bars, they compared five models in the primary one-second view and four in the exploratory view defined by decreases in resting book size. Each window multiplies the position by the forward log mid-price return and deducts fees and a market-impact proxy proportional to the size of the position change. The main analysis resets state for each date, asset, and venue, averaging segment scores within dates and then across dates. Individual 95% intervals use 1,000 resamples with replacement of the 15 daily scores. The fixed-forecast experiment compares signs, thresholding, smoothing, and combined thresholding and smoothing, with parameters selected on validation data within each rule family.",
+          "limitations": "Overlapping forward returns are not converted into mark-to-market portfolio P&L, and the score’s scale depends on sample count, so it is not an annualized Sharpe ratio. The impact estimate uses the current window’s forward return, and the evaluator omits some closing costs, queue priority, latency, and whether an order would fill. All settings share the same 15 test days. Daily outcomes are not matched across all models, precluding paired inference on the leader’s advantage. The fixed-forecast experiment carries state across dates, assets, and venues, and only the combined rule penalizes turnover during validation. It therefore cannot attribute the main ranking differences to smoothing or thresholding. The book-depletion bar threshold is unknown; the released materials support reconstructing the tables but not replaying window-level scores.",
+          "reason": "Recommended as an evaluation example that distinguishes predictive rank correlation, post-cost ranking, and an advantage over not trading. Its value is not the discovery of a profitable model, but the way explicit trading rules and aggregation choices clarify which comparisons are supported and which remain untested.",
+          "tags": [
+            "electronic trading",
+            "limit order books",
+            "cryptocurrencies",
+            "short-horizon return forecasting",
+            "forecast-to-position mapping",
+            "transaction costs",
+            "turnover",
+            "model evaluation"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 738,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 792,
+          "estimatedCostUsd": 3.0996e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23048v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 880,
+          "outputTokens": 903,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1783,
+          "estimatedCostUsd": 0.00054,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23048v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 15694,
+          "outputTokens": 2476,
+          "reasoningTokens": 235,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 15482,
+          "totalTokens": 18170,
+          "estimatedCostUsd": 0.255556,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 12,
+          "paperIds": [
+            "2612.23048v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.23469v1",
+        "title": "Automated Monetary Policy Sentiment Index (MPSI): A FinBERT-Driven Framework for Interpreting Central Bank Communications in the United States",
+        "authors": [
+          "Foster B. Dompreh"
+        ],
+        "submittedDate": "2026-12-14",
+        "updatedDate": "2026-12-14",
+        "categories": [
+          "cs.CL",
+          "econ.GN"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "rates",
+        "summary": "全文は提供されておらず、本レビューの対象は要旨と序論のみである。著者は、FOMCの公表文書に表れた政策姿勢を、ハト派の $-100$ からタカ派の $+100$ までの尺度で測る金融政策センチメント指数（MPSI）を提案する。政策用語の辞書とFinBERTを組み合わせた月次指数は、パンデミック時の緩和からその後の引き締めへの転換を捉えたと報告している。",
+        "mainResult": "全文は提供されておらず、以下は要旨と序論で著者が報告した結果に限る。2020年1月から2026年1月までのFOMC文書119件に基づく月次MPSIとフェデラルファンド金利の相関は $r=0.689$ で、指数の平均はパンデミック時の緩和期に $-21.4$、2022～2023年の引き締め期に $+7.5$ だったという。別の文単位の評価では、汎用の金融言語モデルの正解率は評価用に取り分けたFOMCの文で $46.6\\%$ であり、Fedの文で追加学習すると $64.1\\%$ に上昇したと報告している。著者はこの改善を現行指数の性能ではなく、次版のモデル選択の根拠と位置づける。",
+        "practicalApplication": "金利調査では、MPSIを政策金利と並べて、金利が据え置かれた月にもFOMCの表現がタカ派・ハト派のどちらに動いたかを調べる用途が考えられる。将来の利上げ・利下げを予測するシグナルとして使うには、文書の公表時点で利用できた情報だけを使い、市場の織り込みを超える予測力があるかを別途検証する必要がある。",
+        "methodology": "著者はテイラー・ルールを手掛かりに、Fedの表現をインフレ懸念、需給ギャップ、政策行動に対応づけて辞書スコアを作る。一方、FinBERTには文書を一部が重なる区間に分けて入力し、語句の一致だけでは捉えにくい語調を評価させる。著者によれば、各信号の誤差分散の逆数に応じて重みを配分する考え方に基づき、標本推定で辞書の重みが約 $2/3$ となり、実装では辞書に $0.70$、FinBERTに $0.30$ を用いる。",
+        "limitations": "全文は提供されておらず、要旨と序論のみでは、重みの導出に必要な誤差構造の仮定、文ラベルの付与手順、学習用と評価用の文の分割方法を確認できない。証明、実験、付録、再現用コードは検証していない。著者が報告する政策金利との相関は、指数が将来の政策変更に先行することを示すものではなく、他の政策サイクルや中央銀行での有効性も判断できない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "FOMCの言葉と実際の政策金利を区別して追うための、解釈しやすい測定手法として金利調査に有用な着想である。推薦の対象は政策姿勢の記述と分析であり、売買シグナルとしての利用ではない。",
+        "tags": [
+          "金融政策コミュニケーション",
+          "FOMC",
+          "フェデラルファンド金利",
+          "政策姿勢の測定",
+          "FinBERT",
+          "テイラー・ルール"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "The full paper was not provided; this review covers only the abstract and introduction. The author proposes the Monetary Policy Sentiment Index (MPSI) to measure the stance expressed in FOMC communications on a scale from $-100$ (dovish) to $+100$ (hawkish). The author reports that the monthly index, which combines a policy lexicon with FinBERT, captured the shift from pandemic easing to subsequent tightening.",
+          "mainResult": "The full paper was not provided; these results are limited to what the author reports in the abstract and introduction. For 119 FOMC documents from January 2020 to January 2026, the author reports a correlation of $r=0.689$ between monthly MPSI and the federal funds rate. The index reportedly averaged $-21.4$ during pandemic easing and $+7.5$ during the 2022–2023 tightening. In a separate sentence-level evaluation, the author reports that a general-purpose financial language model achieved $46.6\\%$ accuracy on held-out FOMC sentences, rising to $64.1\\%$ after further training on Fed sentences. The author presents this improvement as a rationale for model selection in the next version, not as a performance measure of the current index.",
+          "practicalApplication": "Rates researchers could compare MPSI with the policy rate to examine whether FOMC language became more hawkish or dovish even in months when the rate was unchanged. Using it to predict future hikes or cuts would require a separate test of whether it adds predictive information beyond market pricing, using only information available when the documents were released.",
+          "methodology": "The author constructs a lexicon score by using the Taylor rule to map Fed expressions to inflation concerns, the output gap, or policy actions. FinBERT processes overlapping passages to assess tone that phrase matching may miss. According to the author, weighting the signals by inverse error variance yields an estimated lexicon weight of about $2/3$ in the sample; the implementation assigns $0.70$ to the lexicon and $0.30$ to FinBERT.",
+          "limitations": "The full paper was not provided. The abstract and introduction alone do not permit assessment of the error assumptions needed to derive the weights, the sentence-labeling procedure, or the split between training and evaluation sentences. The proofs, experiments, appendices, and replication code were not verified. The author's reported policy-rate correlation does not establish that the index leads future policy changes, and its effectiveness in other policy cycles or at other central banks cannot be assessed here.",
+          "reason": "The paper offers rates researchers an interpretable way to track FOMC language separately from the policy rate itself. The recommendation is for describing and analyzing policy stance, not for use as a trading signal.",
+          "tags": [
+            "Monetary policy communication",
+            "FOMC",
+            "Federal funds rate",
+            "Policy stance measurement",
+            "FinBERT",
+            "Taylor rule"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 821,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 875,
+          "estimatedCostUsd": 3.4482e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23469v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 956,
+          "outputTokens": 981,
+          "reasoningTokens": 138,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1937,
+          "estimatedCostUsd": 0.000586,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23469v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 2472,
+          "outputTokens": 1784,
+          "reasoningTokens": 143,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 2260,
+          "totalTokens": 4256,
+          "estimatedCostUsd": 0.095656,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "abstract_introduction",
+          "pdfPages": 60,
+          "paperIds": [
+            "2612.23469v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 581,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 635,
+      "estimatedCostUsd": 2.4402e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.22985v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 697,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 751,
+      "estimatedCostUsd": 2.9274e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.22990v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 844,
+      "outputTokens": 827,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1671,
+      "estimatedCostUsd": 0.000498,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.22990v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 11240,
+      "outputTokens": 2231,
+      "reasoningTokens": 429,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 11028,
+      "totalTokens": 13471,
+      "estimatedCostUsd": 0.201216,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 7,
+      "paperIds": [
+        "2612.22990v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 812,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 866,
+      "estimatedCostUsd": 3.4104e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.22999v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 692,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 746,
+      "estimatedCostUsd": 2.9064e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23034v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 842,
+      "outputTokens": 738,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1580,
+      "estimatedCostUsd": 0.000453,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23034v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 27106,
+      "outputTokens": 3360,
+      "reasoningTokens": 1296,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 26894,
+      "totalTokens": 30466,
+      "estimatedCostUsd": 0.405036,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 34,
+      "paperIds": [
+        "2612.23034v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 703,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 757,
+      "estimatedCostUsd": 2.9526e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23038v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 738,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 792,
+      "estimatedCostUsd": 3.0996e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23048v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 880,
+      "outputTokens": 903,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1783,
+      "estimatedCostUsd": 0.00054,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23048v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 15694,
+      "outputTokens": 2476,
+      "reasoningTokens": 235,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 15482,
+      "totalTokens": 18170,
+      "estimatedCostUsd": 0.255556,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 12,
+      "paperIds": [
+        "2612.23048v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 810,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 864,
+      "estimatedCostUsd": 3.402e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23208v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 609,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 663,
+      "estimatedCostUsd": 2.5578e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23261v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 773,
+      "outputTokens": 934,
+      "reasoningTokens": 121,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1707,
+      "estimatedCostUsd": 0.000544,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23261v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 535,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 589,
+      "estimatedCostUsd": 2.247e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23296v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 704,
+      "outputTokens": 618,
+      "reasoningTokens": 64,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1322,
+      "estimatedCostUsd": 0.000379,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23296v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 666,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 720,
+      "estimatedCostUsd": 2.7972e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23319v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 711,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 765,
+      "estimatedCostUsd": 2.9862e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23417v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 821,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 875,
+      "estimatedCostUsd": 3.4482e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23469v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 956,
+      "outputTokens": 981,
+      "reasoningTokens": 138,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1937,
+      "estimatedCostUsd": 0.000586,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23469v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 2472,
+      "outputTokens": 1784,
+      "reasoningTokens": 143,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 2260,
+      "totalTokens": 4256,
+      "estimatedCostUsd": 0.095656,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "abstract_introduction",
+      "pdfPages": 60,
+      "paperIds": [
+        "2612.23469v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 660,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 714,
+      "estimatedCostUsd": 2.772e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23520v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 702,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 756,
+      "estimatedCostUsd": 2.9484e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.23867v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 781,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 835,
+      "estimatedCostUsd": 3.2802e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24046v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 928,
+      "outputTokens": 1024,
+      "reasoningTokens": 165,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1952,
+      "estimatedCostUsd": 0.000605,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24046v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 747,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 801,
+      "estimatedCostUsd": 3.1374e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24148v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 554,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 608,
+      "estimatedCostUsd": 2.3268e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24383v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 717,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 771,
+      "estimatedCostUsd": 3.0114e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24576v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 822,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 876,
+      "estimatedCostUsd": 3.4524e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24667v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 655,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 709,
+      "estimatedCostUsd": 2.751e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24839v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 807,
+      "outputTokens": 863,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1670,
+      "estimatedCostUsd": 0.000512,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24839v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 680,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 734,
+      "estimatedCostUsd": 2.856e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24956v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 860,
+      "outputTokens": 935,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1795,
+      "estimatedCostUsd": 0.000553,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.24956v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 855,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 909,
+      "estimatedCostUsd": 3.591e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.25058v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 626,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 680,
+      "estimatedCostUsd": 2.6292e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.25119v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
 }
