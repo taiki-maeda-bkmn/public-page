@@ -2,6 +2,52 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-17-daily-openai-01",
+      "date": "2026-12-17",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.25661v1",
+          "title": "Oligopolistic Kyle Models: Discrete-Time Limits and Continuous-Time Admissibility",
+          "authors": [
+            "Seongjin Kim",
+            "Jin Hyuk Choi",
+            "Byung Hwa Lim"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.26164v1",
+          "title": "TickSSM 3: Nested Multi-Horizon Order-Flow Forecasting with Fused Continuous-Time Scans",
+          "authors": [
+            "Anubhav Pandey"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.26053v1",
+          "title": "Equilibrium Prices in Heterogeneous Financial Markets: A Free Energy Approach",
+          "authors": [
+            "Carlos García-Azpeitia"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-16-daily-openai-01",
       "date": "2026-12-16",
       "kind": "daily",
