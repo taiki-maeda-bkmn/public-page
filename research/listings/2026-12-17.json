@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 1,
+  "batchDate": "2026-12-17",
+  "capturedAt": "2026-12-17T13:40:21Z",
+  "pages": [
+    {
+      "category": "q-fin.CP",
+      "items": [
+        {
+          "arxivId": "2311.03538",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2511.07235",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2608.12583",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2610.23517",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.26143",
+          "listingType": "cross"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.EC",
+      "items": [
+        {
+          "arxivId": "2509.12084",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2604.19968",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2608.04432",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2608.12143",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2609.28504",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.25156",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.25181",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.26923",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.MF",
+      "items": [
+        {
+          "arxivId": "2012.09082",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2311.03538",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.25552",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.25661",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.26053",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.26498",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.26659",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.PR",
+      "items": [
+        {
+          "arxivId": "2311.03538",
+          "listingType": "replacement"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.RM",
+      "items": [
+        {
+          "arxivId": "2611.36770",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.25190",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.25193",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.25615",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.26164",
+          "listingType": "cross"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.TR",
+      "items": [
+        {
+          "arxivId": "2610.23517",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.22999",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.25661",
+          "listingType": "new"
+        }
+      ]
+    }
+  ]
+}
