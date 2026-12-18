@@ -1,0 +1,530 @@
+{
+  "schemaVersion": 2,
+  "reportKind": "daily",
+  "reportDate": "2026-12-18",
+  "generatedAt": "2026-12-18T13:13:29Z",
+  "status": "UPDATE_CONFIRMED",
+  "message": "arXiv batch 2026-12-18 was confirmed with 1 relevant paper(s).",
+  "expectedBatchDate": "2026-12-18",
+  "observedBatchDate": "2026-12-18",
+  "periodStart": null,
+  "periodEnd": null,
+  "papers": [
+    {
+      "metadata": {
+        "arxivId": "2612.28838v1",
+        "title": "Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests",
+        "authors": [
+          "Yuki Oda",
+          "Kiyoshi Izumi"
+        ],
+        "submittedDate": "2026-12-17",
+        "updatedDate": "2026-12-17",
+        "categories": [
+          "cs.CL",
+          "q-fin.CP"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "rates",
+        "summary": "全文は提供されておらず、本レビューは要旨と序論のみに基づく。著者らは、日付を消した国債市況記事でも、LLMが掲載年を正しく推定した記事ほど、その後の金利方向の予測成績が高かったと報告する。政策姿勢などの記述は、予測に使える情報であると同時に、記事がいつ書かれたかを示す手掛かりにもなるため、日付を消すだけでは先読みバイアスを排除できないという指摘である。",
+        "mainResult": "全文は未提供であり、以下は要旨と序論での著者報告である。日付を除いた記事から20取引日先の10年国債利回りの方向を答える課題で、Claude Opus 5.5の均衡精度は全体で$77.2\\%$、掲載年を正しく推定した群で$81.2\\%$、誤った群で$50.4\\%$だった。GPT-5.5でも両群に差があったが、数字や暦表現も除くと、群間差はClaudeでは残り、GPTでは統計的に確認できなかったという。また、記事を与えず日付だけを示しても、実現した金利方向との一致を測る均衡精度はClaudeで$89.2\\%$、GPTで$89.7\\%$だったと報告している。",
+        "practicalApplication": "金利ニュースのバックテストでは、各記事について方向予測とは別に同じモデルへ掲載年月を一度尋ねる。全体の均衡精度に加え、掲載年の正答群・誤答群それぞれの記事数と均衡精度、群間差の区間推定を示せば、高いスコアが年代を特定しやすい記事に偏っていないかを点検できる。",
+        "methodology": "著者らは2015年から2022年のロイターの日本語国債朝況記事300本を用い、同じマスク済み記事について、金利方向の予測と掲載年月の推定を別々に依頼した。評価指標は、利回り上昇時と低下時の正答率を平均した均衡精度である。明示的な日付を除く条件と、数字や暦表現なども除く条件を比較し、日付だけを示す場合や、同じ本文に約1年前の日付を添える場合も調べた。分析の設計に使わなかった米国債市況記事221本も評価対象とした。",
+        "limitations": "全文は提供されておらず、要旨と序論以外の実験詳細や付録は確認していない。報告された群間差は、モデルが過去の結果を記憶していたことの証明ではない。政策局面が読み取りやすい記事は、当時の情報だけでも金利方向を予測しやすい可能性がある。米国債記事では、通常のマスクで掲載年を誤った記事が少なく、著者らが群間比較を報告できたのは強いマスクの条件に限られる。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "過去の債券ニュースを使う予測評価に、記事ごとに一問追加するだけで適用できる監査手法を示している。売買シグナルの根拠としてではなく、金利予測のバックテストを読む際の診断法として推奨する。",
+        "tags": [
+          "金利予測",
+          "日本国債",
+          "米国債",
+          "大規模言語モデル",
+          "先読みバイアス",
+          "バックテスト監査"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "The full paper was not provided; this review is based only on the abstract and introduction. The authors report that even after dates were removed from bond-market commentaries, LLMs predicted subsequent yield direction more accurately on articles whose publication year they identified correctly. Their concern is that descriptions of the policy stance can inform a forecast while also revealing when an article was written, so removing dates alone cannot rule out look-ahead bias.",
+          "mainResult": "The full paper was not provided; these are the authors’ claims in the abstract and introduction. When predicting the direction of the 10-year Japanese government bond yield over the next 20 trading days from date-masked articles, Claude Opus 5.5 reportedly achieved $77.2\\%$ balanced accuracy overall, $81.2\\%$ on articles it placed in the correct year, and $50.4\\%$ on those it placed in the wrong year. The authors also report a gap for GPT-5.5, but when numerals and calendar expressions were removed as well, the gap persisted for Claude and was no longer statistically detectable for GPT. Given only a date and no article, the models reportedly identified the realized yield direction with balanced accuracy of $89.2\\%$ for Claude and $89.7\\%$ for GPT.",
+          "practicalApplication": "In a rates-news backtest, ask the same model once per article to estimate the publication year and month, separately from the directional forecast. Alongside overall balanced accuracy, report the article count and balanced accuracy for each year-identification group, plus an interval estimate for the gap. This shows whether a high score is concentrated in articles that are easier to date.",
+          "methodology": "The authors used 300 Japanese-language Reuters morning commentaries on Japanese government bonds from 2015 to 2022. For each masked article, they requested a yield-direction forecast and a publication year and month estimate separately. Their metric, balanced accuracy, averages the hit rates for rising and falling yields. They compared explicit-date removal with stronger masking that also removed numerals and calendar expressions, and tested both a date alone and the same text paired with a date roughly one year too early. The evaluation also included 221 U.S. Treasury commentaries not used to design the analysis.",
+          "limitations": "The full paper was not provided; experimental details and appendices beyond the abstract and introduction were not reviewed. The reported gap between groups does not prove that the models memorized historical outcomes. Articles with an identifiable policy regime may also be easier to forecast from contemporaneous information alone. For U.S. Treasury articles, the authors report a group comparison only under the stronger mask because too few articles were assigned to the wrong year under the primary mask.",
+          "reason": "The paper proposes an audit for historical bond-news forecasts that requires only one extra question per article. It is recommended as a diagnostic for interpreting rates backtests, not as evidence for a trading signal.",
+          "tags": [
+            "yield forecasting",
+            "Japanese government bonds",
+            "U.S. Treasuries",
+            "large language models",
+            "look-ahead bias",
+            "backtest auditing"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 627,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 681,
+          "estimatedCostUsd": 2.6334e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.28838v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 781,
+          "outputTokens": 857,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1638,
+          "estimatedCostUsd": 0.000507,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.28838v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 2565,
+          "outputTokens": 1721,
+          "reasoningTokens": 97,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 2353,
+          "totalTokens": 4286,
+          "estimatedCostUsd": 0.094066,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "abstract_introduction",
+          "pdfPages": 66,
+          "paperIds": [
+            "2612.28838v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    }
+  ],
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 644,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 698,
+      "estimatedCostUsd": 2.7048e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.27280v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 661,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 715,
+      "estimatedCostUsd": 2.7762e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.27535v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 614,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 668,
+      "estimatedCostUsd": 2.5788e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28139v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 781,
+      "outputTokens": 762,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1543,
+      "estimatedCostUsd": 0.000459,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28139v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 610,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 664,
+      "estimatedCostUsd": 2.562e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28439v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 766,
+      "outputTokens": 723,
+      "reasoningTokens": 67,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1489,
+      "estimatedCostUsd": 0.000438,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28439v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 851,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 905,
+      "estimatedCostUsd": 3.5742e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28442v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 991,
+      "outputTokens": 774,
+      "reasoningTokens": 98,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1765,
+      "estimatedCostUsd": 0.000486,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28442v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 773,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 827,
+      "estimatedCostUsd": 3.2466e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28464v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 627,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 681,
+      "estimatedCostUsd": 2.6334e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28838v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 781,
+      "outputTokens": 857,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1638,
+      "estimatedCostUsd": 0.000507,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28838v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 2565,
+      "outputTokens": 1721,
+      "reasoningTokens": 97,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 2353,
+      "totalTokens": 4286,
+      "estimatedCostUsd": 0.094066,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "abstract_introduction",
+      "pdfPages": 66,
+      "paperIds": [
+        "2612.28838v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 590,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 644,
+      "estimatedCostUsd": 2.478e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28862v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 743,
+      "outputTokens": 826,
+      "reasoningTokens": 65,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1569,
+      "estimatedCostUsd": 0.000487,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28862v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 684,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 738,
+      "estimatedCostUsd": 2.8728e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28958v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 553,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 607,
+      "estimatedCostUsd": 2.3226e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29086v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 796,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 850,
+      "estimatedCostUsd": 3.3432e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29093v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 940,
+      "outputTokens": 692,
+      "reasoningTokens": 115,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1632,
+      "estimatedCostUsd": 0.00044,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29093v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 866,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 920,
+      "estimatedCostUsd": 3.6372e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29189v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 734,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 788,
+      "estimatedCostUsd": 3.0828e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29231v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
