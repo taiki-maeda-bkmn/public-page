@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "daily": {
     "status": "UPDATE_CONFIRMED",
-    "checkedAt": "2026-12-17T13:40:21Z",
-    "lastCompletedBatchDate": "2026-12-17",
+    "checkedAt": "2026-12-18T13:13:29Z",
+    "lastCompletedBatchDate": "2026-12-18",
     "pendingBatchDate": null
   },
   "pendingPeriods": [

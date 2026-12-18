@@ -2,6 +2,27 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-18-daily-openai-01",
+      "date": "2026-12-18",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.28838v1",
+          "title": "Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests",
+          "authors": [
+            "Yuki Oda",
+            "Kiyoshi Izumi"
+          ],
+          "topics": [
+            "Rates"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-17-daily-openai-01",
       "date": "2026-12-17",
       "kind": "daily",
