@@ -1,0 +1,785 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-18",
+  "fingerprint": "82a64d200208655e3f1a6cbdf2a3d8df9c1e0a2c395abee47e35b7a681f5b9b2",
+  "candidateFingerprints": {
+    "2612.27280": "6a33df31f7ebb010e8b638397fe38f3b2e5d3115041a03ded3c4934ef5da2bbc",
+    "2612.27535": "8fd3419bf5bae23214a816ab2bd177277315b62426facbdaf6652c925d0a112f",
+    "2612.28139": "5a7184b5e370659308a54b58a6c93d8121e7dd1f59790253bd392266d4ffdcdc",
+    "2612.28439": "52c9e10f831d6ca8b5f58e1f9f3b187317a7849b3477bc5e17624c8c32b9de71",
+    "2612.28442": "c7546ea66f81892b94ad7b949afa7ef04bdf3f2603e48c0a77862d44cfc276bc",
+    "2612.28464": "0904228eb363f40a2efb02d7f67490b040ba4a2145f2b237517068e28838d3c8",
+    "2612.28838": "eb40c27b0116dcb93d2a19ede42ce06e943a0d54818a803ecbe4b8cd9671e8cf",
+    "2612.28862": "9ac57b40432f3c981fcf6218dcf5c2509e09d0e11879258e0c297a66a3e05bb3",
+    "2612.28958": "6f15b05a39e6717e803fa94a00ed2e7af4cbdea8695cff803bfd249275081fc4",
+    "2612.29086": "9aa4fa3051e8cde65dfd183b5e24a0b569bb1a6235432f4ab3a15190d97af1bb",
+    "2612.29093": "0fc6c622eda44fbc3e0850d9f95ea2f59e3941121d25398de147798aaa28e4b9",
+    "2612.29189": "919d093f4d447b4701e39a10a8588ce37c00a5424f8e95e6b52060e77b7d8ab3",
+    "2612.29231": "e022b8d60637cf9eb9c1147bde40ac669deebf50c3de913e34ba0fc589360020"
+  },
+  "results": {
+    "2612.27280": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.27535": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.08,
+        "execution": 0.04,
+        "practical": 0.07
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.28139": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.06,
+        "practical": 0.16
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本研究は、rough Hestonを参照モデルとする局所確率ボラティリティモデルの反復的なオプション価格較正手法を提案する。有限因子近似、半鞅最適輸送、DeepONetを組み合わせる。",
+        "mainResult": "合成オプション価格を用いた検証では、復元モデルの独立シミュレーションが複数のパラメータ領域で目標価格と良好に一致したと報告する。",
+        "practicalApplication": "相場気配の更新に応じて再利用できる価格写像を目指しており、オプション価格へのモデル較正を効率化する可能性がある。実市場データや実運用での有効性は示されていない。",
+        "methodology": "rough Hestonの有限因子Markov近似から半�鞅最適輸送問題を構成し、双対HJB方程式と最適スポット分散のフィードバック式を導出する。物理制約を組み込んだDeepONetで双対解を学習し、双対変数に関する微分から価格写像を得る。",
+        "limitations": "評価はモデル生成の気配値に基づき、実市場データでの較正精度、計算時間、頑健性や既存手法との比較は要旨から確認できない。結果は要旨での報告であり、独立検証の詳細も不明である。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "オプション・ボラティリティモデルの較正に関する研究だが、対象サイトの電子執行、マーケットマイクロストラクチャ、金利モデル、イールドカーブ、金利分野には直接該当しない。",
+        "tags": [
+          "rough volatility",
+          "local stochastic volatility",
+          "rough Heston",
+          "optimal transport",
+          "DeepONet",
+          "option pricing"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study proposes a method for repeatedly calibrating local stochastic volatility models to option prices, using rough Heston as a reference. It combines a finite-factor approximation, semimartingale optimal transport, and a DeepONet.",
+          "mainResult": "Tests using model-generated option prices reportedly show that independent simulations of the recovered models agree well with target prices across several parameter regimes.",
+          "practicalApplication": "The method aims to provide a reusable pricing map as market quotes change, potentially making option-price calibration more efficient. Its effectiveness on real market data or in live use is not established.",
+          "methodology": "The authors formulate a semimartingale optimal-transport problem from a finite-factor Markovian approximation of rough Heston, derive the dual HJB equation and a feedback formula for optimal spot variance, and train a physics-informed DeepONet on dual solutions. Differentiation with respect to dual variables yields the pricing map.",
+          "limitations": "The evaluation uses model-generated quotes. The abstract does not establish calibration accuracy on real market data, computation time, robustness, or comparisons with existing methods. Details of the reported independent validation are also unavailable.",
+          "reason": "The paper concerns calibration of option and volatility models, but it is not directly within the site's focus on electronic execution, market microstructure, interest-rate models, yield curves, or rates.",
+          "tags": [
+            "rough volatility",
+            "local stochastic volatility",
+            "rough Heston",
+            "optimal transport",
+            "DeepONet",
+            "option pricing"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.28439": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.1
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "英国の配電網に接続されたデータセンター76施設の2023～2025年の時間別電力利用を分析した研究です。",
+        "mainResult": "施設は契約容量の平均41%をピーク時に使い、平均利用量は契約容量の4分の1未満と報告されています。提案モデルは持続性ベースラインより翌日予測誤差を28%低減したとされています。",
+        "practicalApplication": "系統接続を計画する際、未利用の接続容量を考慮し、非確定接続契約を優先するという電力網計画への示唆があります。",
+        "methodology": "英国の配電網に接続された76施設について、3年間の時間別利用データを分析し、サイト別ベクトル表現を学習するモデルで翌日需要を予測しています。",
+        "limitations": "要旨だけでは予測誤差の定義や検証設計、モデルの詳細は確認できません。対象は英国の76施設に限られ、他地域や施設への一般化は不明です。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "電力需要と配電網計画を扱う研究であり、電子取引、市場マイクロストラクチャ、金利モデル、イールドカーブへの直接的な関連性はありません。",
+        "tags": [
+          "データセンター",
+          "電力需要",
+          "配電網",
+          "需要予測"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study analyses hourly electricity use from 2023 to 2025 at 76 data centres connected to distribution networks in England.",
+          "mainResult": "Facilities reportedly peak at an average of 41% of contracted capacity and use less than a quarter of it on average. The proposed model reportedly reduces next-day forecast error by 28% relative to a persistence baseline.",
+          "practicalApplication": "The findings suggest that grid planners should account for unused connection capacity and favour non-firm connection agreements.",
+          "methodology": "The study analyses three years of hourly utilisation data from 76 facilities connected to distribution networks in England and forecasts next-day demand using a model that learns site-specific vector representations.",
+          "limitations": "The abstract does not specify the forecast-error definition, validation design, or model details. The sample is limited to 76 facilities in England, and generalisability to other regions or facilities is unclear.",
+          "reason": "The study concerns electricity demand and distribution-grid planning, with no direct relevance to electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "data centres",
+            "electricity demand",
+            "distribution grid",
+            "demand forecasting"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.28442": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.05,
+        "practical": 0.14
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本稿は、フロンティアAI企業がトークン販売に加えて特許ライセンス事業を持つ条件を、条件付きの経済モデルで分析する。",
+        "mainResult": "著者の較正では、現時点で特許収益の優位性を示す比率はパラメータ領域の約5分の4で成立し、成熟時には約半分で成立すると報告する。特許事業は投資家の収益要件の約10〜20%を補い得るという。",
+        "practicalApplication": "AI企業の事業構成や知的財産戦略の検討に関する示唆はあるが、電子取引、マーケットマイクロストラクチャー、金利モデル、イールドカーブ分析への直接的な適用は示されていない。",
+        "methodology": "イノベーション収益化の枠組みに、タスク経済、外部選択肢を含むナッシュ交渉、製品クラスへの自由参入、現在価値比較を組み込み、GDPvalなどを用いて較正する。",
+        "limitations": "抄録の結果は明示的に条件付きであり、モデル仮定と較正に依存する。実証的な因果検証や、金融市場・金利関連データでの検証は抄録から確認できない。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "AI企業の知的財産と収益モデルを扱う研究であり、本サイトの量的金融および金利分野には実質的に該当しない。",
+        "tags": [
+          "フロンティアAI",
+          "特許ライセンス",
+          "事業モデル",
+          "知的財産"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This paper uses a conditional economic model to analyze when frontier AI firms should add patent licensing to token sales.",
+          "mainResult": "The authors report that, under their calibration, a ratio indicating patent-profit superiority holds across about four fifths of the parameter space today and about half at maturity. They estimate that the patent business could contribute roughly 10–20% of investors’ required returns.",
+          "practicalApplication": "The analysis may inform AI firms’ business mix and intellectual-property strategy, but it presents no direct application to electronic trading, market microstructure, interest-rate models, or yield-curve analysis.",
+          "methodology": "The paper combines a framework for profiting from innovation with a task-based economy, Nash bargaining with outside options, free entry into product classes, and present-value comparisons, then calibrates the model using sources including GDPval.",
+          "limitations": "The abstract explicitly describes the results as conditional and dependent on model assumptions and calibration. It does not establish empirical causality or report validation using financial-market or interest-rate data.",
+          "reason": "The research concerns intellectual property and revenue models for AI firms and is not materially relevant to this site’s quantitative-finance or interest-rate scope.",
+          "tags": [
+            "frontier AI",
+            "patent licensing",
+            "business models",
+            "intellectual property"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.28464": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.07,
+        "execution": 0.04,
+        "practical": 0.09
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.28838": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.96,
+        "execution": 0.07,
+        "practical": 0.07
+      },
+      "screenAnalysis": {
+        "classification": "rates",
+        "summary": "日付を伏せた債券市場コメントでも、LLMが記事の掲載年を推定できる場合、金利方向予測の成績が高くなると報告する研究です。",
+        "mainResult": "300件の日本国債市場コメントで、Claude Opus 5.5は10年国債利回りの20日方向をbalanced accuracy 77.2%で予測したと報告しています。掲載年を正しく推定した記事では81.2%、誤った記事では50.4%で、GPT-5.5および米国債コメントでも同様の傾向が示されたとしています。",
+        "practicalApplication": "日付を隠したニュース予測バックテストでは、全体の精度に加え、モデルが掲載年を正しく推定したかどうかで成績を分けて報告することが実務上の提案です。",
+        "methodology": "掲載日を伏せた日本国債市場コメント300件について、LLMに利回り方向を予測させ、別のリクエストで掲載時期も推定させています。さらに米国債コメント221件を、より強いマスキング条件で検証したと要約されています。",
+        "limitations": "提供された要旨だけでは、データの選定方法、予測・評価期間の詳細、信頼区間や統計的有意性、比較対象、強いマスキングの具体的内容は確認できません。報告された関連は、掲載年推定が予測成績の原因であることを確立するものではありません。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "債券ニュースを用いたLLMバックテストにおける日付漏洩の評価方法を具体的に提案しており、金利予測の検証実務に関係します。ただし、要旨のみでは結果の頑健性を十分に評価できません。",
+        "tags": [
+          "債券市場",
+          "日本国債",
+          "米国債",
+          "金利予測",
+          "LLM",
+          "ルックアヘッドバイアス",
+          "バックテスト"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "The study reports that even when dates are masked in bond-market commentaries, LLMs achieve higher yield-direction forecast accuracy on articles for which they can infer the publication year.",
+          "mainResult": "On 300 Japanese government bond market commentaries, Claude Opus 5.5 reportedly predicted the 20-day direction of the 10-year yield with 77.2% balanced accuracy. Accuracy was 81.2% for articles whose publication year it inferred correctly and 50.4% for those whose year it inferred incorrectly. Similar patterns were reported for GPT-5.5 and U.S. Treasury commentaries.",
+          "practicalApplication": "For news-forecasting backtests with masked dates, the practical recommendation is to report performance both overall and conditional on whether the model correctly infers the publication year.",
+          "methodology": "The abstract describes asking LLMs to predict yield direction from 300 Japanese bond-market commentaries with publication dates masked, then using a separate request to estimate publication timing. It also reports a test on 221 U.S. Treasury commentaries with stronger masking.",
+          "limitations": "The abstract does not specify data selection, forecast and evaluation details, confidence intervals or statistical significance, baselines, or the exact stronger masking procedure. The reported association does not establish that inferring the publication year causes better forecast performance.",
+          "reason": "The paper proposes a concrete way to assess date leakage in LLM backtests using bond-market news, making it relevant to interest-rate forecasting evaluation. However, the abstract alone does not allow a thorough assessment of the robustness of the results.",
+          "tags": [
+            "Bond markets",
+            "Japanese government bonds",
+            "U.S. Treasuries",
+            "interest-rate forecasting",
+            "LLMs",
+            "look-ahead bias",
+            "backtesting"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "rates",
+        "summary": "全文は提供されておらず、本レビューは要旨と序論のみに基づく。著者らは、日付を消した国債市況記事でも、LLMが掲載年を正しく推定した記事ほど、その後の金利方向の予測成績が高かったと報告する。政策姿勢などの記述は、予測に使える情報であると同時に、記事がいつ書かれたかを示す手掛かりにもなるため、日付を消すだけでは先読みバイアスを排除できないという指摘である。",
+        "mainResult": "全文は未提供であり、以下は要旨と序論での著者報告である。日付を除いた記事から20取引日先の10年国債利回りの方向を答える課題で、Claude Opus 5.5の均衡精度は全体で$77.2\\%$、掲載年を正しく推定した群で$81.2\\%$、誤った群で$50.4\\%$だった。GPT-5.5でも両群に差があったが、数字や暦表現も除くと、群間差はClaudeでは残り、GPTでは統計的に確認できなかったという。また、記事を与えず日付だけを示しても、実現した金利方向との一致を測る均衡精度はClaudeで$89.2\\%$、GPTで$89.7\\%$だったと報告している。",
+        "practicalApplication": "金利ニュースのバックテストでは、各記事について方向予測とは別に同じモデルへ掲載年月を一度尋ねる。全体の均衡精度に加え、掲載年の正答群・誤答群それぞれの記事数と均衡精度、群間差の区間推定を示せば、高いスコアが年代を特定しやすい記事に偏っていないかを点検できる。",
+        "methodology": "著者らは2015年から2022年のロイターの日本語国債朝況記事300本を用い、同じマスク済み記事について、金利方向の予測と掲載年月の推定を別々に依頼した。評価指標は、利回り上昇時と低下時の正答率を平均した均衡精度である。明示的な日付を除く条件と、数字や暦表現なども除く条件を比較し、日付だけを示す場合や、同じ本文に約1年前の日付を添える場合も調べた。分析の設計に使わなかった米国債市況記事221本も評価対象とした。",
+        "limitations": "全文は提供されておらず、要旨と序論以外の実験詳細や付録は確認していない。報告された群間差は、モデルが過去の結果を記憶していたことの証明ではない。政策局面が読み取りやすい記事は、当時の情報だけでも金利方向を予測しやすい可能性がある。米国債記事では、通常のマスクで掲載年を誤った記事が少なく、著者らが群間比較を報告できたのは強いマスクの条件に限られる。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "過去の債券ニュースを使う予測評価に、記事ごとに一問追加するだけで適用できる監査手法を示している。売買シグナルの根拠としてではなく、金利予測のバックテストを読む際の診断法として推奨する。",
+        "tags": [
+          "金利予測",
+          "日本国債",
+          "米国債",
+          "大規模言語モデル",
+          "先読みバイアス",
+          "バックテスト監査"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "The full paper was not provided; this review is based only on the abstract and introduction. The authors report that even after dates were removed from bond-market commentaries, LLMs predicted subsequent yield direction more accurately on articles whose publication year they identified correctly. Their concern is that descriptions of the policy stance can inform a forecast while also revealing when an article was written, so removing dates alone cannot rule out look-ahead bias.",
+          "mainResult": "The full paper was not provided; these are the authors’ claims in the abstract and introduction. When predicting the direction of the 10-year Japanese government bond yield over the next 20 trading days from date-masked articles, Claude Opus 5.5 reportedly achieved $77.2\\%$ balanced accuracy overall, $81.2\\%$ on articles it placed in the correct year, and $50.4\\%$ on those it placed in the wrong year. The authors also report a gap for GPT-5.5, but when numerals and calendar expressions were removed as well, the gap persisted for Claude and was no longer statistically detectable for GPT. Given only a date and no article, the models reportedly identified the realized yield direction with balanced accuracy of $89.2\\%$ for Claude and $89.7\\%$ for GPT.",
+          "practicalApplication": "In a rates-news backtest, ask the same model once per article to estimate the publication year and month, separately from the directional forecast. Alongside overall balanced accuracy, report the article count and balanced accuracy for each year-identification group, plus an interval estimate for the gap. This shows whether a high score is concentrated in articles that are easier to date.",
+          "methodology": "The authors used 300 Japanese-language Reuters morning commentaries on Japanese government bonds from 2015 to 2022. For each masked article, they requested a yield-direction forecast and a publication year and month estimate separately. Their metric, balanced accuracy, averages the hit rates for rising and falling yields. They compared explicit-date removal with stronger masking that also removed numerals and calendar expressions, and tested both a date alone and the same text paired with a date roughly one year too early. The evaluation also included 221 U.S. Treasury commentaries not used to design the analysis.",
+          "limitations": "The full paper was not provided; experimental details and appendices beyond the abstract and introduction were not reviewed. The reported gap between groups does not prove that the models memorized historical outcomes. Articles with an identifiable policy regime may also be easier to forecast from contemporaneous information alone. For U.S. Treasury articles, the authors report a group comparison only under the stronger mask because too few articles were assigned to the wrong year under the primary mask.",
+          "reason": "The paper proposes an audit for historical bond-news forecasts that requires only one extra question per article. It is recommended as a diagnostic for interpreting rates backtests, not as evidence for a trading signal.",
+          "tags": [
+            "yield forecasting",
+            "Japanese government bonds",
+            "U.S. Treasuries",
+            "large language models",
+            "look-ahead bias",
+            "backtest auditing"
+          ]
+        }
+      }
+    },
+    "2612.28862": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.1,
+        "execution": 0.03,
+        "practical": 0.04
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "依存関係の曖昧さの下で、背景リスクを伴う損失に対する最適な保険契約を分析する。",
+        "mainResult": "著者らは一つの反単調混合が一様に最悪の依存構造となることを示し、保険契約の特徴付けや支出・厚生に関する結果を導く。指数効用の場合には、問題をランク依存効用モデルとして表せると報告する。",
+        "practicalApplication": "依存関係の不確実性を考慮した保険設計や保険契約の評価に関係するが、電子取引、マーケット・マイクロストラクチャー、金利モデル、イールドカーブへの直接的な応用は示されていない。",
+        "methodology": "Huber汚染型の依存関係曖昧性の下で、買い手の最悪ケース期待効用を最大化する保険設計を理論的に解析し、効用関数や参照密度に関する条件付きで契約形状、閾値、比較結果を導く。",
+        "limitations": "評価は提供された要旨に基づく。結果の仮定、証明、数値検証、実データでの有効性は要旨から確認できず、対象分野との関連も限定的である。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "保険設計と依存関係の曖昧性に関する研究であり、サイトの対象である電子取引、マーケット・マイクロストラクチャー、金利モデル、イールドカーブに実質的には該当しない。",
+        "tags": [
+          "保険設計",
+          "依存関係の曖昧性",
+          "効用最大化"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper analyzes optimal insurance contracts for a loss accompanied by a background risk under dependence ambiguity.",
+          "mainResult": "The authors show that one anti-comonotonic mixture is uniformly least favourable and derive contract characterizations and results on expenditure and welfare. They report that, under exponential utility, the problem can be represented as a rank-dependent utility model.",
+          "practicalApplication": "The results may inform insurance design and contract evaluation under uncertain dependence, but the abstract identifies no direct application to electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "methodology": "The paper theoretically analyzes insurance design that maximizes the buyer's worst-case expected utility under Huber contamination dependence ambiguity, deriving contract shapes, thresholds, and comparative results under stated conditions on utility and reference densities.",
+          "limitations": "This assessment is based on the supplied abstract. Its assumptions, proofs, numerical validation, and performance on real data cannot be assessed from the abstract, and its relevance to the site's focus is limited.",
+          "reason": "The research concerns insurance design and dependence ambiguity and is not materially about the site's focus areas of electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "insurance design",
+            "dependence ambiguity",
+            "utility maximization"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.28958": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.05,
+        "practical": 0.05
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.29086": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.04,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.29093": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.08,
+        "practical": 0.24
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "排出枠価格を求める連立FBSDE/PDEに対し、PINNと深層FBSDEソルバーを交互に学習させる手法を提案する研究です。",
+        "mainResult": "既知解を持つベンチマーク実験では、モンテカルロによる確率的整合性情報がPINNの誤差を初期状態および軌道上で最大5分の1に低減したと報告しています。",
+        "practicalApplication": "排出枠価格の数値計算に応用できる可能性がありますが、電子取引、金利モデル、イールドカーブを主題とする研究ではありません。",
+        "methodology": "PINNによるPDEの局所制約と、モンテカルロ経路に基づく深層FBSDE推定を整合性項で結び、両ネットワークを交互に学習します。",
+        "limitations": "要旨で報告される検証は既知解を持つベンチマークに限られ、実市場データでの有効性や実運用上の性能は示されていません。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "数値計算法としては興味深いものの、対象サイトの中心領域との関連性が低いためです。",
+        "tags": [
+          "排出枠価格",
+          "FBSDE",
+          "PINN",
+          "モンテカルロ",
+          "数値計算"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study proposes alternating training of a PINN and a deep FBSDE solver for a coupled FBSDE/PDE governing allowance prices.",
+          "mainResult": "In benchmark experiments with known solutions, the authors report that Monte Carlo probabilistic-consistency information reduces PINN error by up to a factor of five at the initial state and along trajectories.",
+          "practicalApplication": "The method may be applicable to numerical pricing of emission allowances, but the paper does not focus on electronic trading, interest-rate models, or yield curves.",
+          "methodology": "The method couples the PINN's local PDE constraints with deep FBSDE estimates based on Monte Carlo paths through consistency terms, and trains the two networks alternately.",
+          "limitations": "The abstract reports validation only on benchmarks with known solutions; it does not establish effectiveness on real-market data or performance in practical deployment.",
+          "reason": "The numerical method is of interest, but its relevance to the site's core areas is limited.",
+          "tags": [
+            "allowance pricing",
+            "FBSDE",
+            "PINN",
+            "Monte Carlo",
+            "numerical methods"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.29189": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.29231": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 644,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 698,
+      "estimatedCostUsd": 2.7048e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.27280v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 661,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 715,
+      "estimatedCostUsd": 2.7762e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.27535v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 614,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 668,
+      "estimatedCostUsd": 2.5788e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28139v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 781,
+      "outputTokens": 762,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1543,
+      "estimatedCostUsd": 0.000459,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28139v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 610,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 664,
+      "estimatedCostUsd": 2.562e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28439v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 766,
+      "outputTokens": 723,
+      "reasoningTokens": 67,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1489,
+      "estimatedCostUsd": 0.000438,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28439v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 851,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 905,
+      "estimatedCostUsd": 3.5742e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28442v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 991,
+      "outputTokens": 774,
+      "reasoningTokens": 98,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1765,
+      "estimatedCostUsd": 0.000486,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28442v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 773,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 827,
+      "estimatedCostUsd": 3.2466e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28464v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 627,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 681,
+      "estimatedCostUsd": 2.6334e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28838v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 781,
+      "outputTokens": 857,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1638,
+      "estimatedCostUsd": 0.000507,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28838v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 2565,
+      "outputTokens": 1721,
+      "reasoningTokens": 97,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 2353,
+      "totalTokens": 4286,
+      "estimatedCostUsd": 0.094066,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "abstract_introduction",
+      "pdfPages": 66,
+      "paperIds": [
+        "2612.28838v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 590,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 644,
+      "estimatedCostUsd": 2.478e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28862v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 743,
+      "outputTokens": 826,
+      "reasoningTokens": 65,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1569,
+      "estimatedCostUsd": 0.000487,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28862v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 684,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 738,
+      "estimatedCostUsd": 2.8728e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.28958v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 553,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 607,
+      "estimatedCostUsd": 2.3226e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29086v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 796,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 850,
+      "estimatedCostUsd": 3.3432e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29093v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 940,
+      "outputTokens": 692,
+      "reasoningTokens": 115,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1632,
+      "estimatedCostUsd": 0.00044,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29093v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 866,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 920,
+      "estimatedCostUsd": 3.6372e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29189v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 734,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 788,
+      "estimatedCostUsd": 3.0828e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.29231v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
