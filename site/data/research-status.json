@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "daily": {
     "status": "NO_NEW_BATCH_EXPECTED",
-    "checkedAt": "2026-12-19T12:40:29Z",
+    "checkedAt": "2026-12-20T12:46:41Z",
     "lastCompletedBatchDate": "2026-12-18",
     "pendingBatchDate": null
   },
@@ -95,8 +95,7 @@
       "reportKind": "weekly",
       "periodEnd": "2026-12-18",
       "missingBatchDates": [
-        "2026-12-14",
-        "2026-12-15"
+        "2026-12-14"
       ],
       "ready": false
     }
@@ -106,8 +105,7 @@
     "2026-11-10",
     "2026-11-17",
     "2026-11-24",
-    "2026-12-08",
-    "2026-12-15"
+    "2026-12-08"
   ],
   "dailyRetryPolicy": "next_daily_run"
 }

@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-20-daily-openai-01",
+      "date": "2026-12-20",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": []
+    },
+    {
       "editionId": "2026-12-19-daily-openai-01",
       "date": "2026-12-19",
       "kind": "daily",
@@ -126,6 +133,66 @@
           ],
           "topics": [
             "Rates"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
+      "editionId": "2026-12-15-daily-openai-01",
+      "date": "2026-12-15",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.19340v1",
+          "title": "The Missing Response Rule: How AI Informed Traders Misjudge Their Own Price Impact",
+          "authors": [
+            "Victoria Ruojie Li"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.19711v1",
+          "title": "Passive-Action Residual Flow Matching for Agent-Responsive Limit Order Book Simulation",
+          "authors": [
+            "Ximan Sun",
+            "Yanhui Ren",
+            "Zhipeng Cao"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.21695v1",
+          "title": "Probabilistic mid-price forecasting with relative order book representations",
+          "authors": [
+            "Peiguang Zhang",
+            "Heping Fang",
+            "Peng Yang"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.19051v1",
+          "title": "From Games to Frictional Markets: How Experience Organization Governs the Transfer of Self-Discovered RL Rules",
+          "authors": [
+            "Haomin Luo"
+          ],
+          "topics": [
+            "Electronic trading"
           ],
           "schedulerRating": 6,
           "schedulerRatingScale": 10
