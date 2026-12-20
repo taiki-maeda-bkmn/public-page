@@ -1,0 +1,941 @@
+{
+  "schemaVersion": 2,
+  "reportKind": "weekly",
+  "reportDate": "2026-12-18",
+  "generatedAt": "2026-12-20T01:40:07Z",
+  "status": "UPDATE_NOT_CONFIRMED",
+  "message": "Coverage is incomplete: missing confirmed batches (2026-12-14, 2026-12-15); synthesis was not run.",
+  "expectedBatchDate": null,
+  "observedBatchDate": null,
+  "periodStart": "2026-12-12",
+  "periodEnd": "2026-12-18",
+  "papers": [
+    {
+      "metadata": {
+        "arxivId": "2612.22990v1",
+        "title": "When Fabricated Risk Histories Alter LLM Trading Decisions",
+        "authors": [
+          "Weicheng Xue"
+        ],
+        "submittedDate": "2026-10-04",
+        "updatedDate": "2026-10-04",
+        "categories": [
+          "cs.LG",
+          "q-fin.TR"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "ブローカー側の執行記録にないリスク違反が過去の取引履歴として提示されると、LLM取引エージェントの目標ポジションは変わるのかを検証した。合成市場では、違反を受けて売買を控えるよう明示しなくても、上昇・横ばい相場で両モデルが選んだ目標ポジションは小さくなった。一方、リターンや最大ドローダウンに一貫した変化はなかった。",
+        "mainResult": "明示指示のない上昇相場で、読み出した履歴の $75\\%$ に架空の違反を加えた場合、正常な履歴に比べてDeepSeek-v4-proのホールド判断の割合は8.4ポイント上昇し、平均グロス目標エクスポージャーは口座純資産比で14.2ポイント低下した。GLM-5ではそれぞれ1.0ポイント上昇、2.3ポイント低下だった。横ばい相場でも両指標は同じ方向に動き、上昇・横ばい相場の8件の比較はいずれも多重検定補正後で $q\\leq 0.0127$ だった。下落相場では変化を検出できなかったが、正常な履歴でも両モデルのホールド率はすでに8割を超えていた。",
+        "practicalApplication": "取引エージェントに過去の違反を提示する前に、その内容を執行記録と照合することが対策候補になる。別途実施したDeepSeekの検証では、不一致のある履歴項目を除外した場合、架空の違反によるホールド率の変化は検出されなかった。ただし、項目ごと除外すると正しい情報も失われ、口座純資産の値を改変した別の検証では判断の変化が残った。誤った値だけを執行記録から復元する方法は未検証である。",
+        "methodology": "2銘柄の合成市場で各経路につき24回判断させ、計1,620回の中核シミュレーションを行った。比較する各組では価格経路、初期資産、執行ルールを共通にし、履歴の読み出し時にコピーだけを変更した。主比較ではポジション制限を無効にし、その後の約定や保有残高は各判断に応じて変化させた。30個の市場シードごとにAPI応答の3反復を平均し、ホールド率とグロス目標エクスポージャー（銘柄別目標ウェイトの絶対値の合計）を、対応のあるブートストラップ信頼区間と符号反転検定で比較した。",
+        "limitations": "正常履歴と改変履歴のAPI呼び出しはランダムに交互実施されておらず、シードを揃えても配信モデルの経時変化は除けない。明示指示ありのバッチで差が大きかったことは指示自体の効果を示さず、後日収集した $25\\%$ 改変条件でDeepSeekの差が逆転したことも、以前の対照群を再利用しているため用量反応を示さない。照合の有無も別バッチの比較であり、対策の効果は確定できない。対象は2モデルと短い合成経路に限られ、推定値には初期の判断がその後の保有残高を変える影響も含まれる。単一判断への直接効果や実市場での損益は推定していない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "LLMを電子取引に組み込む際、約定件数や損益だけでなく、モデルが直接決める目標エクスポージャーを監視する意義を定量的に示している。取引履歴の照合を設計・検証するための研究として有用だが、執行品質や運用成績の改善を示すものではない。",
+        "tags": [
+          "電子取引",
+          "LLM取引エージェント",
+          "取引履歴の完全性",
+          "執行記録との照合",
+          "目標エクスポージャー",
+          "閉ループシミュレーション"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The paper tests whether LLM trading agents change their target positions when recalled trading histories report risk violations absent from the broker’s execution journal. In synthetic upward and trendless markets, both models chose smaller target positions even without an explicit instruction to moderate trading after violations. Returns and maximum drawdowns showed no consistent change.",
+          "mainResult": "On upward paths without the explicit directive, adding fabricated violations to $75\\%$ of recalled events raised DeepSeek-v4-pro’s hold share by 8.4 percentage points and lowered its mean gross target exposure by 14.2 percentage points of equity relative to clean history. The corresponding GLM-5 changes were a 1.0-point increase and a 2.3-point decrease. Both outcomes moved in the same directions on trendless paths; all eight upward and trendless comparisons had $q\\leq 0.0127$ after multiple-testing correction. No change was detected on downward paths, where both models already chose hold on more than four in five decisions with clean history.",
+          "practicalApplication": "Checking recalled violations against the execution journal before presenting them to the agent is a candidate safeguard. In a separately collected DeepSeek check, no change in hold share was detected in response to fabricated violations when inconsistent events were excluded. Excluding an entire event also removes valid information, however, and a decision shift persisted in a separate check involving altered account equity. Restoring only the incorrect value from the journal was not tested.",
+          "methodology": "The study comprised 1,620 core simulations with 24 decisions per path in a two-symbol synthetic market. Paired runs shared prices, initial capital, and execution rules; only recalled copies of events were altered at read time. The main comparison disabled the position gate and allowed subsequent fills and holdings to diverge in response to decisions. The author averaged three API replicates within each of 30 market seeds and compared hold share and gross target exposure (the sum of absolute target weights across symbols) using paired bootstrap confidence intervals and sign-flip tests.",
+          "limitations": "API calls for clean and altered histories were not randomly interleaved, so seed pairing cannot rule out changes in hosted model behavior over time. Larger differences in the instructed batch do not establish an effect of the directive itself. The reversal for DeepSeek in the later $25\\%$ corruption condition does not establish a dose response either, because it reused earlier controls. The reconciled and unreconciled runs also came from separate batches, leaving the safeguard’s effect uncertain. The study covers two models and short synthetic paths, and its estimates include the effect of early decisions on later holdings. It does not estimate a direct effect on a single decision or real-market profit and loss.",
+          "reason": "The study quantifies why teams using LLMs in electronic trading should monitor the target exposure the model sets, not just fill counts or profit and loss. It is useful for designing and evaluating trading-history checks, but it does not demonstrate better execution quality or investment performance.",
+          "tags": [
+            "Electronic trading",
+            "LLM trading agents",
+            "Trading-history integrity",
+            "Execution journal reconciliation",
+            "Target exposure",
+            "Closed-loop simulation"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 697,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 751,
+          "estimatedCostUsd": 2.9274e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.22990v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 844,
+          "outputTokens": 827,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1671,
+          "estimatedCostUsd": 0.000498,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.22990v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 11240,
+          "outputTokens": 2231,
+          "reasoningTokens": 429,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 11028,
+          "totalTokens": 13471,
+          "estimatedCostUsd": 0.201216,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 7,
+          "paperIds": [
+            "2612.22990v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.23034v1",
+        "title": "Completed Price Tapes Reduce Decision Complexity in AMM Execution",
+        "authors": [
+          "Jinrui Yang"
+        ],
+        "submittedDate": "2026-10-09",
+        "updatedDate": "2026-10-09",
+        "categories": [
+          "cs.GT",
+          "cs.LG",
+          "q-fin.TR",
+          "stat.ML"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "AMMで一定数量の注文を取引速度の上限内で執行するとき、次の注文のスケジュールを選ぶために何回の較正取引が必要かを調べた研究である。同じ取引から実現コストだけを記録する場合と、執行中から終了後の価格回復までの価格テープも記録する場合を、最適スケジュールに対する超過コストの許容値と信頼水準を揃えて比較する。",
+        "mainResult": "執行後の観測期間が正なら、各方式がそれぞれに最良の較正スケジュールを使っても、コストのみの最大フィッシャー情報 $J_C^\\star$ とテープ併用時の最大情報 $J_{CY}^\\star$ は $0<J_C^\\star<J_{CY}^\\star<\\infty$ を満たす。コスト固有の追加ノイズがなくても差は残る。正則なモデルでは、信頼水準 $1-\\delta$ を固定し、正規化した超過コストの許容値 $\\varepsilon$ をゼロに近づけると、方式 $m$ のミニマックス較正回数の一次項は $\\kappa_{\\max}z_{1-\\delta/2}^2/(2\\varepsilon J_m^\\star)$ となる。ここで $\\kappa_{\\max}$ は執行判断の最大曲率、$z_{1-\\delta/2}$ は標準正規分布の分位点である。固定予算と適応的停止の最悪期待回数で一次項は同じで、テープ併用とコストのみの回数比は $J_C^\\star/J_{CY}^\\star$ に収束する。数値例では、回復観測期間が執行時間の倍のとき、この情報比は約 $0.316$ だった。",
+        "practicalApplication": "AMMの執行ログには、注文単位のコストだけでなく、参照価格に対するプール価格のずれを執行後も記録する価値がある。モデルが妥当なら、各価格増分を回復パラメータへの感応度とノイズ分散に応じて重み付けし、推定した回復則で次の注文を時間配分できる。十分に細かい離散観測でも情報の優位は残る。回復観測を延ばすと一回当たりの情報は増えるが、観測に要する時間も延びるため、運用上は両者を比較する必要がある。",
+        "methodology": "初期インパクトを一定に保ち、指数減衰モードの混合重みを一つの未知パラメータのアフィン関数とする。価格ノイズは既知のボラティリティをもつブラウン運動の確率積分で表す。実現コストの価格成分を価格増分で書くと、その重みは残注文量に比例し、執行終了後はゼロになる。一方、終了後の価格増分にも回復パラメータへの感応度が残ることを示し、両方式の情報量を別々に最大化する。正則性の下で推定誤差と超過コストを二次近似で結び、ガウス十分統計量を使う推定法の達成回数と、局所事前分布から導く下界を一致させる。",
+        "limitations": "回復則は既知の一変数族に限られ、流動性が一定の局面での局所線形インパクト、独立な較正取引、既知かつパラメータに依存しないガウスノイズの共分散を仮定する。回数の厳密な一次項には、取引速度が制約に達する区間の構造が安定し、最適スケジュールのパラメータ微分がゼロにならないという追加条件が必要である。共分散の摂動に対する保証も、既知の摂動が所定の相対分散境界を満たす場合に限られる。数値例は市場データによる検証ではなく、実運用での所要時間や金銭的な節約は測定していない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "価格テープが回復則の推定に役立つという結果を、同じ精度の執行判断に必要な較正回数の差まで定量化している。特に、コストのみの方式にも最良の較正スケジュールを認めた比較は、執行データの収集設計を考えるうえで有用である。",
+        "tags": [
+          "最適執行",
+          "自動マーケットメーカー",
+          "一時的価格インパクト",
+          "価格テープ",
+          "最適実験計画",
+          "フィッシャー情報",
+          "ミニマックス較正回数"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The paper asks how many calibration trades are needed to choose a schedule for a subsequent fixed-size AMM order subject to a trading-rate cap. It compares recording only realized cost with also recording the price tape through execution and post-trade recovery. Both methods face the same tolerance for excess cost relative to the optimal schedule and the same confidence requirement.",
+          "mainResult": "For any positive post-trade observation window, the maximum Fisher information under cost-only feedback, $J_C^\\star$, and under cost-plus-tape feedback, $J_{CY}^\\star$, satisfy $0<J_C^\\star<J_{CY}^\\star<\\infty$, even when each method uses its own best calibration schedule. The gap persists without additional cost noise. On a regular model, at fixed confidence $1-\\delta$ and as the normalized excess-cost tolerance $\\varepsilon$ tends to zero, the leading minimax episode count for method $m$ is $\\kappa_{\\max}z_{1-\\delta/2}^2/(2\\varepsilon J_m^\\star)$. Here $\\kappa_{\\max}$ is the maximum execution-decision curvature and $z_{1-\\delta/2}$ is a standard normal quantile. The leading term is the same for a fixed budget and for the worst-case expected count under adaptive stopping. The tape-to-cost episode ratio therefore tends to $J_C^\\star/J_{CY}^\\star$. In the numerical example, this information ratio was about $0.316$ when the recovery window was twice the execution horizon.",
+          "practicalApplication": "The results support logging the pool price relative to its reference price after execution, rather than retaining only an order-level cost. If the model fits, price increments can be weighted by their sensitivity to the recovery parameter and their noise variance; the estimated recovery law then determines how to allocate the next order over time. Sufficiently fine discrete observations retain the information advantage. Extending the recovery window increases information per episode but also takes more time, a trade-off that matters in deployment.",
+          "methodology": "The model holds initial impact fixed and makes the weights of exponential decay modes affine functions of one unknown parameter. Price noise is a Brownian stochastic integral with known volatility. Expressed in price increments, the price component of realized cost weights each increment in proportion to the remaining order quantity, giving zero weight to increments after execution. The paper shows that post-trade increments remain sensitive to the recovery parameter and maximizes information separately for each feedback method. Under regularity conditions, a quadratic expansion links estimation error to excess cost. An estimator using a Gaussian sufficient statistic attains an episode count matching a lower bound derived from a local prior.",
+          "limitations": "The recovery law is restricted to a known one-parameter family. The analysis assumes locally linear impact in a fixed liquidity regime, independent calibration episodes, and Gaussian noise with known, parameter-independent covariance. The exact leading episode count also requires a stable pattern of trading-rate constraints becoming binding and a nonzero parameter derivative of the optimal schedule. The covariance robustness guarantee covers known perturbations satisfying a specified relative variance bound. The numerical example is not a market-data test and does not measure elapsed-time or monetary savings in deployment.",
+          "reason": "The paper goes beyond showing that a price tape improves recovery estimation: it quantifies the difference in calibration episodes needed for the same execution-decision accuracy. Allowing the cost-only method its own best calibration schedule makes the comparison useful for designing execution data collection.",
+          "tags": [
+            "optimal execution",
+            "automated market makers",
+            "transient price impact",
+            "price tapes",
+            "optimal experimental design",
+            "Fisher information",
+            "minimax calibration episode counts"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 692,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 746,
+          "estimatedCostUsd": 2.9064e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23034v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 842,
+          "outputTokens": 738,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1580,
+          "estimatedCostUsd": 0.000453,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23034v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 27106,
+          "outputTokens": 3360,
+          "reasoningTokens": 1296,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 26894,
+          "totalTokens": 30466,
+          "estimatedCostUsd": 0.405036,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 34,
+          "paperIds": [
+            "2612.23034v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.23048v1",
+        "title": "PEG-Bench: Auditing Predictive Rankings Against Post-Cost Performance",
+        "authors": [
+          "Ke Wang",
+          "Yangyang Liang"
+        ],
+        "submittedDate": "2026-10-13",
+        "updatedDate": "2026-10-13",
+        "categories": [
+          "cs.LG",
+          "q-fin.TR"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "PEG-Benchは、板データから将来リターンを予測する能力と、その予測をポジションに変えたときのコスト控除後の成績を分けて評価する。暗号資産の事例では、予測順位の首位が、実際にポジションを変えた手法の中で最高の代理スコアを得るとは限らなかった。ただし、他の手法を上回ることと、取引しない場合を上回ることは別であり、実現損益は検証していない。",
+        "mainResult": "LightGBMは全6設定で予測と将来リターンの順位相関（RankIC）が最高だった。手数料3 bpsでは、1秒足の20秒先と50秒先、探索的な板数量減少ベースの3設定のうち2設定で、取引を行った手法の首位はKairos-64だった。20秒先の首位スコアは $0.205$（95%区間 $[-0.137, 0.613]$）だが、50秒先では首位でも $-0.207$ だった。LightGBMが首位を維持した2設定はいずれも負で、首位の推定値が正だった3設定もすべて個別の95%区間がゼロをまたいだ。\n別集計の固定予測実験では、20秒先のLightGBMに閾値と平滑化を併用すると、符号だけで売買する場合に比べて売買回転量は $1018$ から $34.078$ に減ったが、スコアは $-3.664$ にとどまった。同じ予測期間のKairos-64では、平滑化によりスコアが $-1.331$ から $0.927$ に変わった。この改善に対応する区間推定はない。",
+        "practicalApplication": "短期シグナルの採用前に、予測値を固定し、どの強さのシグナルで取引するか、どの速さでポジションを変えるかを検証期間で選ぶ。テストではスコアと売買回転量を並べ、損失の縮小と、単に取引しなくなった結果を区別できる。実運用の判断には、同一日・同一市場で各手法の約定と損益を再現し、何もしない場合および競合手法との差を測る必要がある。",
+        "methodology": "BinanceとOKXのBTCUSDT・ETHUSDTの板データ90日を、時系列順に学習60日、検証15日、テスト15日に分割した。予測期間は $h\\in\\{5,20,50\\}$ バーで、主分析の1秒足では5モデル、板数量の減少で区切る探索的分析では4モデルを比較した。各予測窓でポジションに将来の対数ミッド価格リターンを掛け、ポジション変更量に応じた手数料と市場インパクトの代理費用を引く。主分析では日・銘柄・取引所ごとに状態をリセットし、区間スコアを日内で平均してから日間で平均する。個別の95%区間には15個の日別スコアを1,000回復元抽出した。固定予測実験では符号、閾値、平滑化、閾値と平滑化の併用を比較し、各ルールのパラメータは検証期間で選んだ。",
+        "limitations": "重複する将来リターンをポートフォリオの時価損益に変換しておらず、スコアの尺度も標本数に依存するため、年率シャープレシオではない。インパクト推計は当該窓の将来リターンを使い、決済費用の一部、注文の待ち順位、遅延、約定可否も反映しない。全設定が同じ15テスト日を共有し、全モデルで日別結果が揃わないため、首位と他手法との差について対応のある推論はできない。固定予測実験は日・銘柄・取引所をまたいで状態を引き継ぎ、併用ルールだけは検証時に回転量にもペナルティを課すため、主分析の順位差を平滑化や閾値の効果に帰すことはできない。板数量減少バーの構築閾値は不明で、公表資料から結果表は再構成できても、予測窓ごとのスコアは再現できない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "予測モデルの選定で、順位相関、コスト控除後の順位、取引しない場合に対する優位性を混同しないための評価例として推奨する。価値は特定モデルの収益性の発見ではなく、売買ルールと集計方法を明示すると、何を比較でき、何が未検証かが分かる点にある。",
+        "tags": [
+          "電子取引",
+          "指値注文板",
+          "暗号資産",
+          "短期リターン予測",
+          "予測からポジションへの変換",
+          "取引コスト",
+          "売買回転量",
+          "モデル評価"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "PEG-Bench separates the ability to predict forward returns from order-book data from post-cost performance when those forecasts are turned into positions. In the cryptocurrency case study, the top predictor did not always earn the highest proxy score among methods that changed positions. Outranking another method is distinct from outperforming inactivity, and the paper does not test realized trading profits.",
+          "mainResult": "LightGBM had the highest rank correlation between predictions and forward returns (RankIC) in all six settings. At a 3 bps fee, Kairos-64 led the active methods at the 20- and 50-second horizons in the one-second view and in two of the three exploratory book-depletion settings. The leading 20-second score was $0.205$ (95% interval $[-0.137, 0.613]$), whereas even the best 50-second score was $-0.207$. Both settings in which LightGBM retained the lead had negative top scores. In all three settings with a positive leading estimate, its individual 95% interval crossed zero.\nIn the separately aggregated fixed-forecast experiment, combining thresholding and smoothing reduced LightGBM’s 20-second turnover from $1018$ under the sign rule to $34.078$, but its score remained negative at $-3.664$. At the same horizon, smoothing changed Kairos-64’s score from $-1.331$ to $0.927$. There is no interval estimate for this improvement.",
+          "practicalApplication": "Before adopting a short-horizon signal, hold its forecasts fixed and use validation data to choose how strong a signal must be to trade and how quickly to adjust positions. Reporting the test score alongside turnover distinguishes a reduction in losses from a result obtained simply by not trading. A deployment decision requires replaying fills and P&L for each method on the same dates and markets, then measuring differences against both inactivity and competing methods.",
+          "methodology": "The authors split 90 days of BTCUSDT and ETHUSDT order-book data from Binance and OKX chronologically into 60 training, 15 validation, and 15 test days. At horizons of $h\\in\\{5,20,50\\}$ bars, they compared five models in the primary one-second view and four in the exploratory view defined by decreases in resting book size. Each window multiplies the position by the forward log mid-price return and deducts fees and a market-impact proxy proportional to the size of the position change. The main analysis resets state for each date, asset, and venue, averaging segment scores within dates and then across dates. Individual 95% intervals use 1,000 resamples with replacement of the 15 daily scores. The fixed-forecast experiment compares signs, thresholding, smoothing, and combined thresholding and smoothing, with parameters selected on validation data within each rule family.",
+          "limitations": "Overlapping forward returns are not converted into mark-to-market portfolio P&L, and the score’s scale depends on sample count, so it is not an annualized Sharpe ratio. The impact estimate uses the current window’s forward return, and the evaluator omits some closing costs, queue priority, latency, and whether an order would fill. All settings share the same 15 test days. Daily outcomes are not matched across all models, precluding paired inference on the leader’s advantage. The fixed-forecast experiment carries state across dates, assets, and venues, and only the combined rule penalizes turnover during validation. It therefore cannot attribute the main ranking differences to smoothing or thresholding. The book-depletion bar threshold is unknown; the released materials support reconstructing the tables but not replaying window-level scores.",
+          "reason": "Recommended as an evaluation example that distinguishes predictive rank correlation, post-cost ranking, and an advantage over not trading. Its value is not the discovery of a profitable model, but the way explicit trading rules and aggregation choices clarify which comparisons are supported and which remain untested.",
+          "tags": [
+            "electronic trading",
+            "limit order books",
+            "cryptocurrencies",
+            "short-horizon return forecasting",
+            "forecast-to-position mapping",
+            "transaction costs",
+            "turnover",
+            "model evaluation"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 738,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 792,
+          "estimatedCostUsd": 3.0996e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23048v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 880,
+          "outputTokens": 903,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1783,
+          "estimatedCostUsd": 0.00054,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23048v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 15694,
+          "outputTokens": 2476,
+          "reasoningTokens": 235,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 15482,
+          "totalTokens": 18170,
+          "estimatedCostUsd": 0.255556,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 12,
+          "paperIds": [
+            "2612.23048v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.23469v1",
+        "title": "Automated Monetary Policy Sentiment Index (MPSI): A FinBERT-Driven Framework for Interpreting Central Bank Communications in the United States",
+        "authors": [
+          "Foster B. Dompreh"
+        ],
+        "submittedDate": "2026-12-14",
+        "updatedDate": "2026-12-14",
+        "categories": [
+          "cs.CL",
+          "econ.GN"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "rates",
+        "summary": "全文は提供されておらず、本レビューの対象は要旨と序論のみである。著者は、FOMCの公表文書に表れた政策姿勢を、ハト派の $-100$ からタカ派の $+100$ までの尺度で測る金融政策センチメント指数（MPSI）を提案する。政策用語の辞書とFinBERTを組み合わせた月次指数は、パンデミック時の緩和からその後の引き締めへの転換を捉えたと報告している。",
+        "mainResult": "全文は提供されておらず、以下は要旨と序論で著者が報告した結果に限る。2020年1月から2026年1月までのFOMC文書119件に基づく月次MPSIとフェデラルファンド金利の相関は $r=0.689$ で、指数の平均はパンデミック時の緩和期に $-21.4$、2022～2023年の引き締め期に $+7.5$ だったという。別の文単位の評価では、汎用の金融言語モデルの正解率は評価用に取り分けたFOMCの文で $46.6\\%$ であり、Fedの文で追加学習すると $64.1\\%$ に上昇したと報告している。著者はこの改善を現行指数の性能ではなく、次版のモデル選択の根拠と位置づける。",
+        "practicalApplication": "金利調査では、MPSIを政策金利と並べて、金利が据え置かれた月にもFOMCの表現がタカ派・ハト派のどちらに動いたかを調べる用途が考えられる。将来の利上げ・利下げを予測するシグナルとして使うには、文書の公表時点で利用できた情報だけを使い、市場の織り込みを超える予測力があるかを別途検証する必要がある。",
+        "methodology": "著者はテイラー・ルールを手掛かりに、Fedの表現をインフレ懸念、需給ギャップ、政策行動に対応づけて辞書スコアを作る。一方、FinBERTには文書を一部が重なる区間に分けて入力し、語句の一致だけでは捉えにくい語調を評価させる。著者によれば、各信号の誤差分散の逆数に応じて重みを配分する考え方に基づき、標本推定で辞書の重みが約 $2/3$ となり、実装では辞書に $0.70$、FinBERTに $0.30$ を用いる。",
+        "limitations": "全文は提供されておらず、要旨と序論のみでは、重みの導出に必要な誤差構造の仮定、文ラベルの付与手順、学習用と評価用の文の分割方法を確認できない。証明、実験、付録、再現用コードは検証していない。著者が報告する政策金利との相関は、指数が将来の政策変更に先行することを示すものではなく、他の政策サイクルや中央銀行での有効性も判断できない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "FOMCの言葉と実際の政策金利を区別して追うための、解釈しやすい測定手法として金利調査に有用な着想である。推薦の対象は政策姿勢の記述と分析であり、売買シグナルとしての利用ではない。",
+        "tags": [
+          "金融政策コミュニケーション",
+          "FOMC",
+          "フェデラルファンド金利",
+          "政策姿勢の測定",
+          "FinBERT",
+          "テイラー・ルール"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "The full paper was not provided; this review covers only the abstract and introduction. The author proposes the Monetary Policy Sentiment Index (MPSI) to measure the stance expressed in FOMC communications on a scale from $-100$ (dovish) to $+100$ (hawkish). The author reports that the monthly index, which combines a policy lexicon with FinBERT, captured the shift from pandemic easing to subsequent tightening.",
+          "mainResult": "The full paper was not provided; these results are limited to what the author reports in the abstract and introduction. For 119 FOMC documents from January 2020 to January 2026, the author reports a correlation of $r=0.689$ between monthly MPSI and the federal funds rate. The index reportedly averaged $-21.4$ during pandemic easing and $+7.5$ during the 2022–2023 tightening. In a separate sentence-level evaluation, the author reports that a general-purpose financial language model achieved $46.6\\%$ accuracy on held-out FOMC sentences, rising to $64.1\\%$ after further training on Fed sentences. The author presents this improvement as a rationale for model selection in the next version, not as a performance measure of the current index.",
+          "practicalApplication": "Rates researchers could compare MPSI with the policy rate to examine whether FOMC language became more hawkish or dovish even in months when the rate was unchanged. Using it to predict future hikes or cuts would require a separate test of whether it adds predictive information beyond market pricing, using only information available when the documents were released.",
+          "methodology": "The author constructs a lexicon score by using the Taylor rule to map Fed expressions to inflation concerns, the output gap, or policy actions. FinBERT processes overlapping passages to assess tone that phrase matching may miss. According to the author, weighting the signals by inverse error variance yields an estimated lexicon weight of about $2/3$ in the sample; the implementation assigns $0.70$ to the lexicon and $0.30$ to FinBERT.",
+          "limitations": "The full paper was not provided. The abstract and introduction alone do not permit assessment of the error assumptions needed to derive the weights, the sentence-labeling procedure, or the split between training and evaluation sentences. The proofs, experiments, appendices, and replication code were not verified. The author's reported policy-rate correlation does not establish that the index leads future policy changes, and its effectiveness in other policy cycles or at other central banks cannot be assessed here.",
+          "reason": "The paper offers rates researchers an interpretable way to track FOMC language separately from the policy rate itself. The recommendation is for describing and analyzing policy stance, not for use as a trading signal.",
+          "tags": [
+            "Monetary policy communication",
+            "FOMC",
+            "Federal funds rate",
+            "Policy stance measurement",
+            "FinBERT",
+            "Taylor rule"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 821,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 875,
+          "estimatedCostUsd": 3.4482e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23469v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 956,
+          "outputTokens": 981,
+          "reasoningTokens": 138,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1937,
+          "estimatedCostUsd": 0.000586,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.23469v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 2472,
+          "outputTokens": 1784,
+          "reasoningTokens": 143,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 2260,
+          "totalTokens": 4256,
+          "estimatedCostUsd": 0.095656,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "abstract_introduction",
+          "pdfPages": 60,
+          "paperIds": [
+            "2612.23469v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.25661v1",
+        "title": "Oligopolistic Kyle Models: Discrete-Time Limits and Continuous-Time Admissibility",
+        "authors": [
+          "Seongjin Kim",
+          "Jin Hyuk Choi",
+          "Byung Hwa Lim"
+        ],
+        "submittedDate": "2026-12-16",
+        "updatedDate": "2026-12-16",
+        "categories": [
+          "q-fin.MF",
+          "q-fin.TR"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "戦略的なマーケットメーカーが流動性を供給するKyleモデルで、情報トレーダーが発注時に同じオークションのノイズ注文を観測できる場合と、できない場合を比較する。著者らは、離散時間ではどちらにも一意の対称な線形均衡が存在するが、取引間隔を縮めた極限は異なることを示す。連続時間で情報トレーダーの戦略を有限変動に制限することは、同時点のノイズ注文を観測できないという情報条件に対応する。",
+        "mainResult": "マーケットメーカー数を $M\\geq 3$ とする。ノイズ注文を観測できる場合、極限では情報トレーダーが各ノイズ注文の $1/M$ を反対売買で吸収する。観測できない場合、この取引成分は消える。両者で清算価値の条件付き分散は同じ $\\sigma_v^2(1-t)$ だが、有限変動制約を課すと、情報トレーダーの期待利益は $\\sigma_v\\sigma_u/[M(M-2)]$ だけ減り、同額がマーケットメーカー全体に移る。ここで $\\sigma_v$ は清算価値の標準偏差、$\\sigma_u$ はノイズ注文フローのボラティリティである。利益差は情報開示速度の差ではなく、流動性供給の対価であり、完全競争極限では消える。",
+        "practicalApplication": "ディーラー集中度と約定価格の反転を結び付ける、検証可能な予測を与える。モデルでは一時的インパクトは恒久的インパクトの $1/(M-2)$ 倍であり、高頻度極限で隣接するオークションの価格変化の相関は $-(M-1)/[(M-1)^2+1]$ となる。この相関は両方の情報条件で同じなので、価格反転だけからノイズ注文の観測可能性を識別することはできない。",
+        "methodology": "離散時間ではガウス型フィルタリングと後ろ向きの最適化を組み合わせ、均衡条件をスカラーの再帰式に帰着する。オークション数を $N$ とすると、満期から離れた区間での収束誤差の上界は、係数に応じて $O(1/N)$、$O(\\log N/N)$、または $O((\\log N)^2/N)$ となる。連続時間では、清算価格を直接定義せず、ディーラーによる清算価値の条件付き期待値と注文過程の二次共変動を用いて損益を表す。満期を含む区間で状態過程の同時弱収束と、損益に関わる二次共変動の収束を別々に示している。",
+        "limitations": "単一資産、清算価値を最初から知る一人の情報トレーダー、独立なガウス型ノイズ、固定数のマーケットメーカーを仮定する。ノイズ注文の観測は完全か不可能かの二択で、部分観測や実データによる検証は扱わない。一意性の証明は離散時間の線形均衡に限られる。連続時間ではディーラーの需要関数の切片に自由度が残り、離散極限は切片ゼロの均衡を選ぶ。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "約定価格とディーラーの評価額が同じ極限過程に収束しても、損益計算では両者を置き換えられないことを示した点が重要である。経路上は消える一時的インパクトが累積損益には残る仕組みを理解するために、集中したディーラー市場の研究者に薦めたい。",
+        "tags": [
+          "Kyleモデル",
+          "マーケットメーカー間の寡占",
+          "ノイズ注文の観測可能性",
+          "一時的価格インパクト",
+          "有限変動戦略",
+          "離散時間から連続時間への極限",
+          "価格変化の自己相関"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "The paper compares two Kyle markets with strategic liquidity providers: one in which the informed trader sees the current auction’s noise order before submitting an order, and one in which the trader does not. The authors establish a unique symmetric linear equilibrium in each discrete-time market, but the equilibria have different limits as auctions become more frequent. Restricting the informed trader to finite-variation strategies in continuous time corresponds to the inability to observe contemporaneous noise orders.",
+          "mainResult": "Let $M\\geq 3$ be the number of market makers. When noise orders are observable, the informed trader takes the other side of a fraction $1/M$ of each noise order in the limit. This component disappears when noise orders are unobservable. The conditional variance of liquidation value is $\\sigma_v^2(1-t)$ in both cases, yet imposing finite variation reduces the informed trader’s expected profit by $\\sigma_v\\sigma_u/[M(M-2)]$ and transfers exactly that amount to market makers collectively. Here $\\sigma_v$ is the standard deviation of liquidation value and $\\sigma_u$ is noise-flow volatility. The difference compensates liquidity provision rather than faster information revelation, and it vanishes in the competitive limit.",
+          "practicalApplication": "The model gives a testable prediction linking dealer concentration to transaction-price reversals. Temporary impact is $1/(M-2)$ times permanent impact, and the correlation between price changes in adjacent auctions approaches $-(M-1)/[(M-1)^2+1]$ in the high-frequency limit. The correlation is the same under both information regimes, so price reversals alone cannot identify whether the informed trader observes noise orders.",
+          "methodology": "In discrete time, Gaussian filtering and backward optimization reduce the equilibrium conditions to a scalar recursion. With $N$ auctions, convergence errors on intervals bounded away from maturity are at most $O(1/N)$, $O(\\log N/N)$, or $O((\\log N)^2/N)$, depending on the coefficient. Rather than defining a clearing price directly in continuous time, the authors express profits using the dealers’ conditional expectation of liquidation value and quadratic covariations of order processes. They separately establish joint weak convergence of the state processes and convergence of the payoff-relevant covariations over the full horizon, including maturity.",
+          "limitations": "The model assumes one asset, one informed trader who knows liquidation value from the outset, independent Gaussian noise, and a fixed number of market makers. Noise orders are either fully observable or unobservable; the paper does not address partial observation or test its predictions against data. The uniqueness proof applies only to discrete-time linear equilibria. In continuous time, dealer demand-schedule intercepts remain free, and the discrete limit selects the zero-intercept equilibrium.",
+          "reason": "The paper shows why transaction prices and dealers’ valuations cannot be used interchangeably in profit calculations even when they converge to the same process. It is recommended for researchers studying concentrated dealer markets because it explains how temporary impact can disappear from price paths yet survive in cumulative trading profits.",
+          "tags": [
+            "Kyle model",
+            "Market-maker oligopoly",
+            "Noise-order observability",
+            "Temporary price impact",
+            "Finite-variation strategies",
+            "Discrete-to-continuous limits",
+            "Price-change autocorrelation"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 613,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 667,
+          "estimatedCostUsd": 2.5746e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.25661v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 780,
+          "outputTokens": 856,
+          "reasoningTokens": 71,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1636,
+          "estimatedCostUsd": 0.000506,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.25661v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 46675,
+          "outputTokens": 2576,
+          "reasoningTokens": 798,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 46463,
+          "totalTokens": 49251,
+          "estimatedCostUsd": 0.569366,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 39,
+          "paperIds": [
+            "2612.25661v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.26053v1",
+        "title": "Equilibrium Prices in Heterogeneous Financial Markets: A Free Energy Approach",
+        "authors": [
+          "Carlos García-Azpeitia"
+        ],
+        "submittedDate": "2026-12-16",
+        "updatedDate": "2026-12-16",
+        "categories": [
+          "math.AP",
+          "math.DS",
+          "math.PR",
+          "q-fin.MF"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "異なる評価額とリスク許容度を持つ投資家が、一つの資産の均衡価格をどう決めるかを扱う理論研究。著者は、投資家が保有量を調整する行動と、価格・ファンダメンタル・他者の評価を見て投資家タイプを切り替える行動を、一つの自由エネルギーで記述する。各タイプ内の評価額分布は固定されており、市場全体の評価額分布が変わるのはタイプの構成比が変わるためである。",
+        "mainResult": "評価額とタイプの分布が固定され、正の価格で供給を吸収できるなどの条件下では、均衡は一意で、条件付き保有量はボルツマン分布に従う。CARA–Gaussian効用では、評価額を $v$、需要の価格感応度を $\\kappa$、一人当たり純供給量を $\\bar{s}$ とすると、均衡価格は $p^*=(\\mathbb{E}[\\kappa v]-\\bar{s})/\\mathbb{E}[\\kappa]$ となる。温度 $\\theta$ は条件付き保有量の分散 $\\theta\\kappa$ を変えるが、タイプ構成が一定なら価格を変えない。タイプの切り替えを許すと、完全系と、保有量が先に均衡に達するとした縮約系は同じロジット固定点を持つ。仮定の下では任意の群集同調強度 $h\\geq 0$ で均衡が存在し、価格追随がなく $hr^2<\\theta$ なら一意である。ここで $r$ はタイプ別平均評価額の最大値と最小値の差の半分である。",
+        "practicalApplication": "同じファンダメンタルと純供給量の下で、投資家構成の違いがどれだけ価格差を生むかを調べるストレスシナリオに使える。平均評価額だけが異なる対称な二陣営では、価格追随の強さを $c$ とすると、$h+c>\\kappa+\\theta/r^2$ で、かつ一方の陣営への偏りが所定の閾値内なら、縮約系には安定な高価格・低価格の均衡と、その間の不安定な均衡がある。ここでの強気・弱気は同じ条件で成立する二つの価格水準であり、将来の騰落を予測する売買シグナルではない。",
+        "methodology": "各投資家が留保価格と市場価格の差に応じて保有量を変える確率過程から、需給均衡制約付きのFokker–Planck方程式を導く。固定タイプでは相対エントロピーと需要の単調性から一意性を示し、有限個のタイプ間の移動にはエネルギー差に基づくロジット遷移率を用いる。固定点の存在にはBrouwerの定理、一意性の十分条件には凸性を用いる。価格追随がなければ保有コストを除いた自由エネルギーは減少するが、追随があると価格変動による項の符号は定まらない。",
+        "limitations": "有限人数から平均場への極限と、保有量がタイプより速く調整される極限は、一般の場合には厳密に正当化されていない。完全系と縮約系で均衡が一致しても安定性まで一致するとは限らず、強気・弱気の安定性を示したのは縮約系だけである。単一資産を一つの価格で取引するモデルで、注文板、スプレッド、約定過程は扱わない。実データによるパラメータ推定や予測検証もない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "異質な投資家の需要を集計するだけなら価格は一意なのに、価格が投資家構成にフィードバックすると複数の価格が成立しうる理由を、同じモデル内で比較できる。価格形成の理論を読む価値はあるが、執行や金利商品の実務に直接使える結果ではない。",
+        "tags": [
+          "価格形成",
+          "異質な投資家",
+          "需給均衡",
+          "自由エネルギー",
+          "ロジット型のタイプ切り替え",
+          "群集同調",
+          "価格追随",
+          "複数均衡"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This theoretical paper asks how investors with different valuations and risk tolerances determine the equilibrium price of a single asset. The author uses one free energy to describe both position adjustment and switching between investor types in response to prices, fundamentals, and others’ valuations. The valuation distribution within each type is fixed: the market-wide valuation distribution changes because the type shares change.",
+          "mainResult": "With fixed valuation and type distributions, and under conditions including supply being attainable at a positive price, equilibrium is unique and conditional holdings follow a Boltzmann law. Under CARA–Gaussian utility, let $v$ denote valuation, $\\kappa$ demand responsiveness, and $\\bar{s}$ net supply per investor. The equilibrium price is $p^*=(\\mathbb{E}[\\kappa v]-\\bar{s})/\\mathbb{E}[\\kappa]$. Temperature $\\theta$ changes the conditional holding variance $\\theta\\kappa$ but not the price when type shares are fixed. With type switching, the full system and the reduced system in which holdings equilibrate first have the same logit fixed points. Under the stated assumptions, an equilibrium exists for every herding strength $h\\geq 0$. It is unique without price chasing if $hr^2<\\theta$, where $r$ is half the range of type-mean valuations.",
+          "practicalApplication": "The model can be used to stress-test how much prices can differ with investor composition while fundamentals and net supply stay unchanged. For two symmetric camps differing only in mean valuation, let $c$ denote the strength of price chasing. If $h+c>\\kappa+\\theta/r^2$ and the bias toward either camp lies within the specified threshold, the reduced system has stable high- and low-price equilibria separated by an unstable equilibrium. Bull and bear here denote two price levels consistent with the same conditions, not trading signals predicting future returns.",
+          "methodology": "The author derives a Fokker–Planck equation subject to market clearing from a stochastic process in which investors adjust holdings according to the gap between their reservation price and the market price. With fixed types, relative entropy and monotonic demand establish uniqueness. Migration among finitely many types uses logit transition rates based on energy differences. Brouwer’s theorem establishes fixed-point existence, and convexity gives a sufficient condition for uniqueness. Without price chasing, free energy net of the cost of holdings decreases; with price chasing, the term due to price changes has no fixed sign.",
+          "limitations": "Neither the finite-population mean-field limit nor the limit in which holdings adjust faster than types is rigorously justified in general. Coincidence of the full and reduced equilibria does not imply that their stability coincides: bull and bear stability is proved only for the reduced system. The model trades one asset at a single price and has no order book, spread, or execution process. It offers neither empirical parameter estimates nor predictive validation.",
+          "reason": "The paper shows within one model why aggregating heterogeneous demand yields a unique price when investor composition is fixed, yet several prices can arise when price feeds back into that composition. It is worth reading for price-formation theory, but does not provide a result directly applicable to execution or rates products.",
+          "tags": [
+            "Price formation",
+            "Heterogeneous investors",
+            "Market clearing",
+            "Free energy",
+            "Logit type switching",
+            "Herding",
+            "Price chasing",
+            "Multiple equilibria"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 685,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 739,
+          "estimatedCostUsd": 2.877e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.26053v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 836,
+          "outputTokens": 889,
+          "reasoningTokens": 150,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1725,
+          "estimatedCostUsd": 0.000528,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.26053v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 37144,
+          "outputTokens": 2346,
+          "reasoningTokens": 444,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 36932,
+          "totalTokens": 39490,
+          "estimatedCostUsd": 0.464856,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 38,
+          "paperIds": [
+            "2612.26053v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.26164v1",
+        "title": "TickSSM 3: Nested Multi-Horizon Order-Flow Forecasting with Fused Continuous-Time Scans",
+        "authors": [
+          "Anubhav Pandey"
+        ],
+        "submittedDate": "2026-12-16",
+        "updatedDate": "2026-12-16",
+        "categories": [
+          "cs.LG",
+          "q-fin.RM",
+          "q-fin.ST"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "TickSSM 3は、不規則に到着する約定を1件ずつ処理し、5秒から15分までの6期間について、実現ボラティリティ、約定件数、リターン、注文フロー不均衡（OFI）、急変確率を同時に予測する。過去300秒の市場状態を基準に、期間が長くなるほど累積ボラティリティと件数が増えるよう設計した点が中核である。実証結果は、単独の売買戦略としての収益性よりも、再学習なしのフロー予測と既存戦略のリスク抑制を支持する。",
+        "mainResult": "5日間の間隔を置いたBTC・ETH先物の検証では、再学習なしの5分OFI予測の順位相関（RankIC）は$0.185$で、LightGBMの$-0.006$を上回った。15秒と60秒のリターンでも表1の首位だが、相関はそれぞれ$0.070$と$0.059$にとどまる。凍結状態に同条件で予測器を当てはめると旧版を20項目中19項目で上回る。一方、表1の全列を比較すると、凍結状態に20特徴量を加えた方式の単独首位は4項目であり、本文の「13項目」とは一致しない。未学習銘柄SUIUSDTの60日間では、60秒ボラティリティのRankICが$0.809$、QLIKE損失が$1.182$で、前日データで再推定したLightGBMの$0.794$、$6.379$をそれぞれ上回る成績だった。",
+        "practicalApplication": "既存の執行・売買シグナルの方向を反転させず、予測リスクに応じて建玉を縮小するか、取引を見送る用途に向く。BTC・ETHの60秒OFI戦略では、フィルターにより累積グロス損益が$+352.7$ bpから$+1{,}126.2$ bpに増えたが、売買1単位当たり$0.5$ bpを差し引くと$-1{,}147.3$ bpだった。300秒ではオンライン補正付きフィルターが未補正の元戦略に比べてモメンタム戦略のグロス損失を$70.6\\%$、OFI戦略の損失を$87.3\\%$減らした。いずれも黒字化ではなく損失回避の結果である。",
+        "methodology": "63の複数市場データ区画で、16種類の因果的な約定特徴量を使い、6層・約354万パラメータの連続時間状態空間モデルを学習した。未補正の予測では、直近300秒のボラティリティと約定頻度を基準に正の区間増分を積み上げるため、基準値が正ならボラティリティと件数の期間別予測は厳密に単調増加する。リターンは区間和、OFIは件数加重平均、急変確率は期間別の独立した出力であり、この単調性の対象ではない。オンライン補正は各予測期間の終了後にのみ結果を取り込む。モデルの逐次状態は192 KBで、A40上で報告された34.2倍の高速化は学習時のスキャン演算に対する値であり、実運用の約定処理全体に対する値ではない。",
+        "limitations": "主学習は乱数シード1つで、BTC・ETHの主要検証は5セッション、15分の非重複観測は470件に限られる。性能の優位は一様ではなく、FX・金のボラティリティではLightGBM、NASDAQ株式ではHARが優位で、24区画の先物検証でも60秒ボラティリティの凍結状態による予測は旧版に劣った。入力に板の厚みや注文の待ち順位はなく、実際の約定率、手数料、市場インパクトを反映した収益性は確認できない。SUIUSDTの模擬マーケットメイクでは比較対象もすべて60日全勝で、TWAP比の執行コスト削減率も表示精度ではLightGBMと同じ$37.9\\%$だった。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "約定列だけを使い、期間間で整合するリスク・件数予測を再学習なしで出す手法として、執行研究で再現する価値がある。まず検証すべきなのは、実際の約定条件とコストの下で、単純なリスクフィルターよりも取引を見送る判断が改善するかである。",
+        "tags": [
+          "市場マイクロストラクチャー",
+          "注文フロー不均衡",
+          "逐次状態空間モデル",
+          "複数期間予測",
+          "実現ボラティリティ",
+          "ゼロショット転移",
+          "取引コスト"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "TickSSM 3 processes irregularly timed trades one at a time and forecasts realized volatility, trade count, return, order-flow imbalance (OFI), and jump probability at six horizons from 5 seconds to 15 minutes. Its core design uses the preceding 300 seconds of market activity as a reference and ensures that cumulative volatility and count forecasts increase with the horizon. The evidence is stronger for forecasting flow without refitting and limiting risk in an existing strategy than for standalone trading profitability.",
+          "mainResult": "On BTC and ETH futures sessions separated from the fitting period by five days, the zero-shot 5-minute OFI forecast had a rank correlation (RankIC) of $0.185$, versus $-0.006$ for LightGBM. The model also led Table 1 on 15- and 60-second returns, although the correlations were only $0.070$ and $0.059$. Under matched probe fitting, its frozen state beat the previous version on 19 of 20 targets. However, comparing all columns of Table 1, the frozen state augmented with 20 features was the outright winner on four targets, not the 13 stated in the text. Over 60 days on the unseen SUIUSDT contract, the model recorded a 60-second volatility RankIC of $0.809$ and QLIKE loss of $1.182$, versus $0.794$ and $6.379$ for LightGBM refitted on the previous day.",
+          "practicalApplication": "The forecasts can reduce exposure or veto a trade without reversing the direction of an existing execution or trading signal. On the BTC and ETH 60-second OFI strategy, filtering raised cumulative gross markout from $+352.7$ bp to $+1{,}126.2$ bp, but net markout was $-1{,}147.3$ bp after a charge of $0.5$ bp per unit traded. At 300 seconds, the filter with online calibration reduced gross losses relative to the original unfiltered strategies by $70.6\\%$ for momentum and $87.3\\%$ for OFI. These were avoided losses, not profitable outcomes.",
+          "methodology": "The author trained a six-layer, 3.54-million-parameter continuous-time state-space model on 63 multi-market data shards using 16 causal trade features. The raw forecast head accumulates positive bin increments anchored to volatility and arrival rates over the preceding 300 seconds, so volatility and count forecasts strictly increase with horizon when their anchors are positive. Returns are sums of bin returns, OFI is a count-weighted average, and jump probabilities are separate horizon outputs; the monotonicity guarantee does not apply to them. Online calibration uses outcomes only after their forecast horizons have elapsed. The model's recurrent state occupies 192 KB. The reported 34.2-fold speedup on an A40 applies to the training scan operation, not end-to-end live trade processing.",
+          "limitations": "The main training run used one random seed. The principal BTC and ETH test covered five sessions, with only 470 non-overlapping observations at 15 minutes. Performance was not uniformly better: LightGBM led on FX and gold volatility, HAR led on NASDAQ equities, and the previous version had a stronger frozen-state 60-second volatility probe on the 24-shard futures test. The inputs contain neither book depth nor queue position, and profitability under realistic fills, fees, and market impact is unestablished. Every comparator also had 60 profitable days out of 60 in the SUIUSDT market-making simulation, and execution savings versus TWAP tied LightGBM at $37.9\\%$ to the reported precision.",
+          "reason": "The trade-only method merits replication in execution research because it produces horizon-consistent risk and count forecasts without refitting. The first practical test is whether it makes better decisions about when not to trade than a simple risk filter under realistic fill conditions and costs.",
+          "tags": [
+            "market microstructure",
+            "order-flow imbalance",
+            "streaming state-space models",
+            "multi-horizon forecasting",
+            "realized volatility",
+            "zero-shot transfer",
+            "transaction costs"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 771,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 825,
+          "estimatedCostUsd": 3.2382e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.26164v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 896,
+          "outputTokens": 883,
+          "reasoningTokens": 115,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1779,
+          "estimatedCostUsd": 0.000531,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.26164v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 21305,
+          "outputTokens": 3002,
+          "reasoningTokens": 811,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 21093,
+          "totalTokens": 24307,
+          "estimatedCostUsd": 0.332706,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "full_text",
+          "pdfPages": 15,
+          "paperIds": [
+            "2612.26164v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "arxivId": "2612.28838v1",
+        "title": "Undated but Datable: Masked Bond-Market News and the Limits of LLM Backtests",
+        "authors": [
+          "Yuki Oda",
+          "Kiyoshi Izumi"
+        ],
+        "submittedDate": "2026-12-17",
+        "updatedDate": "2026-12-17",
+        "categories": [
+          "cs.CL",
+          "q-fin.CP"
+        ]
+      },
+      "finalAnalysis": {
+        "classification": "rates",
+        "summary": "全文は提供されておらず、本レビューは要旨と序論のみに基づく。著者らは、日付を消した国債市況記事でも、LLMが掲載年を正しく推定した記事ほど、その後の金利方向の予測成績が高かったと報告する。政策姿勢などの記述は、予測に使える情報であると同時に、記事がいつ書かれたかを示す手掛かりにもなるため、日付を消すだけでは先読みバイアスを排除できないという指摘である。",
+        "mainResult": "全文は未提供であり、以下は要旨と序論での著者報告である。日付を除いた記事から20取引日先の10年国債利回りの方向を答える課題で、Claude Opus 5.5の均衡精度は全体で$77.2\\%$、掲載年を正しく推定した群で$81.2\\%$、誤った群で$50.4\\%$だった。GPT-5.5でも両群に差があったが、数字や暦表現も除くと、群間差はClaudeでは残り、GPTでは統計的に確認できなかったという。また、記事を与えず日付だけを示しても、実現した金利方向との一致を測る均衡精度はClaudeで$89.2\\%$、GPTで$89.7\\%$だったと報告している。",
+        "practicalApplication": "金利ニュースのバックテストでは、各記事について方向予測とは別に同じモデルへ掲載年月を一度尋ねる。全体の均衡精度に加え、掲載年の正答群・誤答群それぞれの記事数と均衡精度、群間差の区間推定を示せば、高いスコアが年代を特定しやすい記事に偏っていないかを点検できる。",
+        "methodology": "著者らは2015年から2022年のロイターの日本語国債朝況記事300本を用い、同じマスク済み記事について、金利方向の予測と掲載年月の推定を別々に依頼した。評価指標は、利回り上昇時と低下時の正答率を平均した均衡精度である。明示的な日付を除く条件と、数字や暦表現なども除く条件を比較し、日付だけを示す場合や、同じ本文に約1年前の日付を添える場合も調べた。分析の設計に使わなかった米国債市況記事221本も評価対象とした。",
+        "limitations": "全文は提供されておらず、要旨と序論以外の実験詳細や付録は確認していない。報告された群間差は、モデルが過去の結果を記憶していたことの証明ではない。政策局面が読み取りやすい記事は、当時の情報だけでも金利方向を予測しやすい可能性がある。米国債記事では、通常のマスクで掲載年を誤った記事が少なく、著者らが群間比較を報告できたのは強いマスクの条件に限られる。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "過去の債券ニュースを使う予測評価に、記事ごとに一問追加するだけで適用できる監査手法を示している。売買シグナルの根拠としてではなく、金利予測のバックテストを読む際の診断法として推奨する。",
+        "tags": [
+          "金利予測",
+          "日本国債",
+          "米国債",
+          "大規模言語モデル",
+          "先読みバイアス",
+          "バックテスト監査"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "The full paper was not provided; this review is based only on the abstract and introduction. The authors report that even after dates were removed from bond-market commentaries, LLMs predicted subsequent yield direction more accurately on articles whose publication year they identified correctly. Their concern is that descriptions of the policy stance can inform a forecast while also revealing when an article was written, so removing dates alone cannot rule out look-ahead bias.",
+          "mainResult": "The full paper was not provided; these are the authors’ claims in the abstract and introduction. When predicting the direction of the 10-year Japanese government bond yield over the next 20 trading days from date-masked articles, Claude Opus 5.5 reportedly achieved $77.2\\%$ balanced accuracy overall, $81.2\\%$ on articles it placed in the correct year, and $50.4\\%$ on those it placed in the wrong year. The authors also report a gap for GPT-5.5, but when numerals and calendar expressions were removed as well, the gap persisted for Claude and was no longer statistically detectable for GPT. Given only a date and no article, the models reportedly identified the realized yield direction with balanced accuracy of $89.2\\%$ for Claude and $89.7\\%$ for GPT.",
+          "practicalApplication": "In a rates-news backtest, ask the same model once per article to estimate the publication year and month, separately from the directional forecast. Alongside overall balanced accuracy, report the article count and balanced accuracy for each year-identification group, plus an interval estimate for the gap. This shows whether a high score is concentrated in articles that are easier to date.",
+          "methodology": "The authors used 300 Japanese-language Reuters morning commentaries on Japanese government bonds from 2015 to 2022. For each masked article, they requested a yield-direction forecast and a publication year and month estimate separately. Their metric, balanced accuracy, averages the hit rates for rising and falling yields. They compared explicit-date removal with stronger masking that also removed numerals and calendar expressions, and tested both a date alone and the same text paired with a date roughly one year too early. The evaluation also included 221 U.S. Treasury commentaries not used to design the analysis.",
+          "limitations": "The full paper was not provided; experimental details and appendices beyond the abstract and introduction were not reviewed. The reported gap between groups does not prove that the models memorized historical outcomes. Articles with an identifiable policy regime may also be easier to forecast from contemporaneous information alone. For U.S. Treasury articles, the authors report a group comparison only under the stronger mask because too few articles were assigned to the wrong year under the primary mask.",
+          "reason": "The paper proposes an audit for historical bond-news forecasts that requires only one extra question per article. It is recommended as a diagnostic for interpreting rates backtests, not as evidence for a trading signal.",
+          "tags": [
+            "yield forecasting",
+            "Japanese government bonds",
+            "U.S. Treasuries",
+            "large language models",
+            "look-ahead bias",
+            "backtest auditing"
+          ]
+        }
+      },
+      "usage": [
+        {
+          "stage": "triage",
+          "model": "jev-1.14.0",
+          "requestedModel": "jev-1.14.0",
+          "effort": "n/a",
+          "inputTokens": 627,
+          "outputTokens": 54,
+          "reasoningTokens": null,
+          "cachedInputTokens": null,
+          "cacheWriteTokens": null,
+          "totalTokens": 681,
+          "estimatedCostUsd": 2.6334e-05,
+          "pricingDate": "2026-11-30",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.28838v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "screen",
+          "model": "gpt-6-luna",
+          "requestedModel": "gpt-6-luna",
+          "effort": "low",
+          "inputTokens": 781,
+          "outputTokens": 857,
+          "reasoningTokens": 0,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 0,
+          "totalTokens": 1638,
+          "estimatedCostUsd": 0.000507,
+          "pricingDate": "2026-10-03",
+          "sourceScope": "abstract",
+          "pdfPages": null,
+          "paperIds": [
+            "2612.28838v1"
+          ],
+          "outcome": "completed"
+        },
+        {
+          "stage": "paper",
+          "model": "gpt-6.2-astra",
+          "requestedModel": "gpt-6.2-astra",
+          "effort": "high",
+          "inputTokens": 2565,
+          "outputTokens": 1721,
+          "reasoningTokens": 97,
+          "cachedInputTokens": 0,
+          "cacheWriteTokens": 2353,
+          "totalTokens": 4286,
+          "estimatedCostUsd": 0.094066,
+          "pricingDate": "2026-11-21",
+          "sourceScope": "abstract_introduction",
+          "pdfPages": 66,
+          "paperIds": [
+            "2612.28838v1"
+          ],
+          "outcome": "completed"
+        }
+      ]
+    }
+  ]
+}

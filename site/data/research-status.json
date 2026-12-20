@@ -90,6 +90,15 @@
         "2026-12-08"
       ],
       "ready": false
+    },
+    {
+      "reportKind": "weekly",
+      "periodEnd": "2026-12-18",
+      "missingBatchDates": [
+        "2026-12-14",
+        "2026-12-15"
+      ],
+      "ready": false
     }
   ],
   "pendingDailyBatches": [
