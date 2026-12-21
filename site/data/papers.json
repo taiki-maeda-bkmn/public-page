@@ -2,6 +2,80 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-21-daily-openai-01",
+      "date": "2026-12-21",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.29770v1",
+          "title": "The Verified Limit Order Book: Formal Proofs, New-Zero Extraction Tax, and Asynchronous Shells for Market Simulation",
+          "authors": [
+            "Alexander Litchev",
+            "Michael Okeke",
+            "Maksymilian Sieklinksi",
+            "Nick Firoozye",
+            "Philip Treleaven"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.30973v1",
+          "title": "A Kyle-Back mean-field model with a large population of insiders",
+          "authors": [
+            "Pierpaolo Armilio",
+            "Luciano Campi",
+            "Umut Çetin"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.31083v1",
+          "title": "Model-free barrier hedges under daily execution and finite strikes",
+          "authors": [
+            "Wanyu Zhang"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.30838v1",
+          "title": "How deadbands reprice imbalance prices in Nordic balancing markets",
+          "authors": [
+            "My Thi Diem Phan"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.31148v1",
+          "title": "Beyond DeepLOB: Novel Deep Learning Architectures for Mid-Price Prediction of Limit Order Book",
+          "authors": [
+            "Sreraman Muralidharan"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-20-daily-openai-01",
       "date": "2026-12-20",
       "kind": "daily",
