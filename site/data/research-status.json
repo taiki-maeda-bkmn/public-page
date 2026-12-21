@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "daily": {
-    "status": "NO_NEW_BATCH_EXPECTED",
-    "checkedAt": "2026-12-20T12:46:41Z",
-    "lastCompletedBatchDate": "2026-12-18",
+    "status": "UPDATE_CONFIRMED",
+    "checkedAt": "2026-12-21T15:59:32Z",
+    "lastCompletedBatchDate": "2026-12-21",
     "pendingBatchDate": null
   },
   "pendingPeriods": [
