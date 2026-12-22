@@ -2,6 +2,90 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-22-daily-openai-01",
+      "date": "2026-12-22",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.32070v1",
+          "title": "Stateless AI Traders in a Continuous Double Auction: A Study of Agentic Markets and Agentic Institutions",
+          "authors": [
+            "James Caton",
+            "John Schuler",
+            "Kevin Vallier"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.32551v1",
+          "title": "Learning to Filter and Control: A Deep FBSDE Approach to Partial Information",
+          "authors": [
+            "Bilal Saleh Husain",
+            "Sebastian Jaimungal"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.34649v1",
+          "title": "Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals",
+          "authors": [
+            "Wen-Ting Wang"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.34895v1",
+          "title": "What Maker Rebates Buy: Trading Volume, Inventory Risk, and the Price of Participation",
+          "authors": [
+            "Jintao Li",
+            "Yijiong Zhang"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.34912v1",
+          "title": "Arbitrage-free Bachelier SSVI surfaces and their connection to Normal SABR",
+          "authors": [
+            "Fabien Le Floc'h"
+          ],
+          "topics": [
+            "Interest-rate models"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.31751v1",
+          "title": "Forward Equations and Implied Trees: A Unified No-Arbitrage View of Dupire and HJM",
+          "authors": [
+            "Osvaldo Paulo Israel Cançado Assunção"
+          ],
+          "topics": [
+            "Interest-rate models"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-21-daily-openai-01",
       "date": "2026-12-21",
       "kind": "daily",
