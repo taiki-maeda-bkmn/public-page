@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "batchDate": "2026-12-23",
+  "capturedAt": "2026-12-23T14:13:43Z",
+  "pages": [
+    {
+      "category": "q-fin.CP",
+      "items": [
+        {
+          "arxivId": "2612.36754",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.36993",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37253",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37581",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.37692",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.EC",
+      "items": [
+        {
+          "arxivId": "2511.08218",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2601.05050",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2602.06607",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2608.13775",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.35564",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.35568",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.37404",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37441",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37459",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37550",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37567",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.MF",
+      "items": [
+        {
+          "arxivId": "2603.25350",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.24148",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.34895",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.35867",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.36160",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.36323",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37101",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37581",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37585",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37664",
+          "listingType": "new"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.PR",
+      "items": [
+        {
+          "arxivId": "2612.34649",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.36323",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.36993",
+          "listingType": "cross"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.RM",
+      "items": [
+        {
+          "arxivId": "2603.25350",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.37664",
+          "listingType": "cross"
+        }
+      ]
+    },
+    {
+      "category": "q-fin.TR",
+      "items": [
+        {
+          "arxivId": "2610.39458",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.29770",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.34649",
+          "listingType": "replacement"
+        },
+        {
+          "arxivId": "2612.35567",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.35574",
+          "listingType": "cross"
+        },
+        {
+          "arxivId": "2612.36065",
+          "listingType": "new"
+        },
+        {
+          "arxivId": "2612.37698",
+          "listingType": "new"
+        }
+      ]
+    }
+  ]
+}
