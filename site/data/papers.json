@@ -2,6 +2,47 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-24-daily-openai-01",
+      "date": "2026-12-24",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.37911v1",
+          "title": "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing",
+          "authors": [
+            "Ni Ma",
+            "Chen-Tse Tsai",
+            "Yeu-Chern Harn",
+            "Chirag Gupta",
+            "Prabhanjan Kambadur",
+            "Ioana Baldini",
+            "David Rosenberg",
+            "Camilo Ortiz"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.39489v1",
+          "title": "Loss-Versus-Rebalancing for Proprietary AMMs: A Local-Time Comparison with Constant-Function Market Makers",
+          "authors": [
+            "Santiago Di Paolo",
+            "Agustín Muñoz González",
+            "Juan Pablo Pinasco"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-22-daily-openai-01",
       "date": "2026-12-22",
       "kind": "daily",
