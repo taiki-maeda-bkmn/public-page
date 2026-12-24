@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "lastCompletedBatchDate": "2026-12-22",
-  "pendingBatchDate": "2026-12-23",
-  "retryCount": 1,
-  "lastStatus": "UPDATE_NOT_CONFIRMED",
-  "lastAttemptedAt": "2026-12-23T14:13:43Z"
+  "lastCompletedBatchDate": "2026-12-24",
+  "pendingBatchDate": null,
+  "retryCount": 0,
+  "lastStatus": "UPDATE_CONFIRMED",
+  "lastAttemptedAt": "2026-12-24T14:15:40Z"
 }

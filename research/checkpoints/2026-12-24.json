@@ -1,0 +1,842 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-24",
+  "fingerprint": "5cb9523afbe6afb1f95b48e98c807e8fc77f026eb1c254c71a69c61be1717f15",
+  "candidateFingerprints": {
+    "2612.36566": "c1e7a5d10758ea8fdfff71bcbbf160ad0fa50092bbdf10dcf6329fa38ec0d83a",
+    "2612.37828": "fdc6d29f7d042c9a26c7a3276e0dadb0eb746aed81e96650b2b661f40565455e",
+    "2612.37911": "b6e34417a56c54d79ac48f36fc26f6d0d1f652751afbb49bfb546facee859b21",
+    "2612.38066": "fc5e410e2594275e421e1414a81c2055b56a883632431e1fc65a19148d716c09",
+    "2612.38607": "2eed371938cf856da2ab16303940388979b493aead963001e504ca59618d4489",
+    "2612.38654": "da6bd0fba870d456dd12f3281e4720577789a49e315f7f79ec0b8705a1cd51ed",
+    "2612.38665": "55e381ca3c88df81b9afe78fa47c0ad59f6ea7a784fd0e3abe08b20cd26b3262",
+    "2612.38850": "0636a4f7287b6b67ac474fa2aadfca1f83c72662f3c69d29d70e7d967aeac068",
+    "2612.38928": "01995aa14de382ce9138e174f8a80117ba53a61251579d55170386f23ea110f1",
+    "2612.39067": "876fff6029a2fe3b1e1fb27c92546b0ea9ab31cfbf883bcd7c173da268c9b353",
+    "2612.39317": "84d6a36ea2f119c78170157c31a41a29d218d241aa6cd29b1e61189541e9c915",
+    "2612.39375": "0ebddd4730e04d01a124aafbdad566b9c43379762d5255ddca691df429507d9a",
+    "2612.39489": "1c8faa58fa4e1c5a0516401cef064c22f2eda74078c294c0f14939108d971905"
+  },
+  "results": {
+    "2612.36566": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.02,
+        "practical": 0.11
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "洪水カタストロフィモデルの脆弱性評価に、物件・規制・空間要因も扱う深層分布回帰を適用する研究です。",
+        "mainResult": "著者らは、提案手法が従来手法より高精度で、保険対象の洪水損害における偶然的不確実性や確率的性質をよりよく表現すると報告しています。",
+        "practicalApplication": "洪水保険の損害評価やCATモデルの脆弱性モジュールに応用できる可能性がありますが、電子取引、金融市場構造、金利モデル、イールドカーブには直接関係しません。",
+        "methodology": "浸水深に加えて物件・規制・空間共変量を用いる統計的および深層分布回帰を、物件レベルの洪水脆弱性評価に拡張しています。",
+        "limitations": "提示された要約だけでは、データの詳細、比較対象、精度改善の定量値、外部検証の有無は確認できません。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "損害保険・災害リスク分析には関連しますが、本サイトの主要対象である電子取引、マーケットマイクロストラクチャー、金利研究との実質的な関連性はありません。",
+        "tags": [
+          "洪水リスク",
+          "CATモデル",
+          "深層分布回帰",
+          "保険損害"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study applies deep distributional regression, incorporating property, regulatory, and spatial factors, to vulnerability assessment in flood catastrophe models.",
+          "mainResult": "The authors report that the proposed method is more accurate than traditional approaches and better represents aleatoric uncertainty and the probabilistic properties of insured flood damage.",
+          "practicalApplication": "It may be applicable to flood-insurance loss assessment and vulnerability modules in catastrophe models, but it is not directly related to electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "methodology": "The study extends statistical and deep distributional regression for property-level flood vulnerability by using property, regulatory, and spatial covariates in addition to inundation depth.",
+          "limitations": "The supplied abstract does not specify the data details, comparison baselines, quantitative accuracy improvements, or whether external validation was performed.",
+          "reason": "The work is relevant to insurance and catastrophe-risk analysis, but has no material connection to the site's primary areas of electronic trading, market microstructure, and interest-rate research.",
+          "tags": [
+            "Flood risk",
+            "Catastrophe models",
+            "Deep distributional regression",
+            "Insurance losses"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.37828": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.12,
+        "practical": 0.04
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "連続時間のロジット複占モデルで、需要情報を持つ企業の価格が相手に情報を伝えることと、アルゴリズム間の共謀を区別できるか検討する研究です。",
+        "mainResult": "著者らの実験では、共謀できないゼロ忍耐の学習者でも、相手の価格により多くの情報を含ませ、スクランブル時にも似た利益損失を示しました。価格の情報性だけでは共謀の証拠にならず、共謀できない対照群が必要だと報告しています。",
+        "practicalApplication": "価格アルゴリズムの共謀を検査する際、価格の情報性やスクランブル実験だけで判断せず、共謀不能な対照群を設けるという評価設計の示唆があります。ただし、金融市場の執行や市場構造への直接的な応用は限定的です。",
+        "methodology": "連続時間ロジット複占の理論分析に加え、深層強化学習エージェントを訓練し、忍耐度、価格情報のスクランブル、学習条件などを比較しています。",
+        "limitations": "結果は特定の複占モデルとシミュレーション設定に基づきます。著者らは利益優位性の頑健性に疑問を示し、学習中に情報が役立つかもプラセボ信号では判別できないと述べています。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "価格アルゴリズムと共謀検出を扱いますが、主眼は産業組織論的な複占であり、対象サイトの電子執行、金融市場の市場構造、金利研究には直接該当しません。",
+        "tags": [
+          "アルゴリズム価格設定",
+          "アルゴリズム共謀",
+          "情報伝達",
+          "深層強化学習",
+          "複占"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study examines whether prices from a firm with superior demand information can distinguish information transmission from collusion between algorithms in a continuous-time logit duopoly.",
+          "mainResult": "In the authors’ experiments, zero-patience learners that cannot collude by construction still put more information in their prices and show similar profit losses under scrambling. They report that informative prices alone are not evidence of collusion and that a non-colluding control is needed.",
+          "practicalApplication": "For testing collusion by pricing algorithms, the study suggests using a control group that cannot collude rather than relying only on price informativeness or scrambling tests. Direct application to financial-market execution or market structure is limited.",
+          "methodology": "The authors combine theoretical analysis of a continuous-time logit duopoly with deep reinforcement-learning agents, comparing patience, scrambled price information, and learning conditions.",
+          "limitations": "The results rely on a particular duopoly model and simulation setup. The authors question the robustness of the profit advantage and note that a placebo signal does not establish whether information is useful during learning.",
+          "reason": "The paper concerns algorithmic pricing and collusion detection, but its focus is industrial-organization duopoly rather than electronic execution, financial-market microstructure, or interest-rate research.",
+          "tags": [
+            "Algorithmic pricing",
+            "Algorithmic collusion",
+            "Information transmission",
+            "Deep reinforcement learning",
+            "Duopoly"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.37911": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.97,
+        "execution": 0.4,
+        "practical": 0.34
+      },
+      "screenAnalysis": {
+        "classification": "rates",
+        "summary": "SHARPは、債券の流動性と市場環境に応じて参照する比較対象と時間窓を調整する、複数エージェント型の社債価格予測手法である。",
+        "mainResult": "2026年2〜5月のTRACE取引データで、SHARPはLightGBM、Chronos-2、単一エージェントCoT-LLM、最終取引価格を概ね上回ったと報告する。特に低流動性債や変動の大きい期間で改善が大きく、最終取引価格との比較では予測カバレッジも高かった。",
+        "practicalApplication": "社債の価格推定や評価業務で、低流動性銘柄の予測と予測根拠の確認を支援する可能性がある。ただし、実運用での性能や、提示された根拠が信頼できるかは要検証である。",
+        "methodology": "流動性に応じて比較対象債券の範囲を階層的に広げ、市場環境や取引密度に基づいて参照期間と時間減衰を選ぶLLMエージェント群を構成する。利回りスプレッドの同時予測、数値中間値を明示するCoT形式、過去の予測誤差によるオンライン校正も用いる。",
+        "limitations": "要約には精度指標や改善幅、統計的有意性、実運用コストの詳細がない。評価は2026年2〜5月のTRACEデータに限られ、他期間・市場への一般化や、説明の妥当性は確認できない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "社債価格推定への応用と流動性別の予測結果は実務上関心がある一方、提示された評価情報だけでは改善の大きさや頑健性を判断できない。",
+        "tags": [
+          "社債価格推定",
+          "流動性",
+          "LLMエージェント",
+          "予測カバレッジ",
+          "TRACE"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "SHARP is a multi-agent corporate-bond pricing method that adapts its peer cohorts and lookback windows to bond liquidity and market conditions.",
+          "mainResult": "On TRACE trade data from February to May 2026, SHARP reportedly generally outperformed LightGBM, Chronos-2, a single-agent CoT-LLM, and the last trade price. Improvements were greatest for less-liquid bonds or during volatile periods, and prediction coverage was higher than for the last trade price.",
+          "practicalApplication": "The method could support corporate-bond price estimation and valuation workflows, particularly for less-liquid securities, while providing prediction evidence for review. Its performance in live use and the reliability of its stated rationale require validation.",
+          "methodology": "The method uses a hierarchy of LLM agents that broadens the peer-bond cohort according to liquidity, while selecting lookback windows and time decay based on market conditions and trade density. It also uses joint yield-spread predictions, a CoT format that requires numerical intermediates, and online calibration from past prediction errors.",
+          "limitations": "The abstract provides no detailed accuracy metrics, improvement magnitudes, statistical significance, or live-use costs. Evaluation is limited to TRACE data from February to May 2026; generalization to other periods or markets and the validity of generated explanations remain unestablished.",
+          "reason": "The application to corporate-bond pricing and liquidity-stratified results are practically relevant, but the reported evaluation is insufficient to judge the magnitude or robustness of the improvements.",
+          "tags": [
+            "Corporate bond pricing",
+            "Liquidity",
+            "LLM agents",
+            "Prediction coverage",
+            "TRACE"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "SHARPは、米国社債について、指定時刻にディーラーが買う場合と売る場合を区別し、約定時の最低利回り（YTW）を推定する。直近の自銘柄取引が古い、または存在しないときに、どの類似債の取引をどこまで遡って参照するかが研究の中心である。金利の将来予測ではなく、疎らな取引から現在の約定水準を推定する研究である。",
+        "mainResult": "著者らの報告では、SHARP-Opusは、単体LLMに同じOpusを用いたベースライン群との比較で、6期間・5流動性層の30区分中25区分で平均絶対誤差（MAE）が最小だった。過去30日の売買高が100万ドル以下の層では、2月前半の平穏期と4月前半の変動期のMAEがそれぞれ29.31 bp、47.20 bpで、単体Opusの41.71 bp、56.90 bpを下回った。全層の取引件数加重MAEでは、LightGBMに対する改善幅は平穏期の0.77 bpから変動期の2.19 bpに広がった。SHARPは評価対象の全取引に推定値を返したが、直近の同方向取引を使う手法のカバー率は、両期間の最低流動性層で51～54%だった。この手法との誤差比較は、双方が推定できた取引に限られる。",
+        "practicalApplication": "有望な用途は、取引の少ない社債の参考気配作成と価格検証である。参照した約定と調整幅を担当者が点検でき、同じ流動性層でも低信頼度の推定ほど誤差が大きかったため、優先的に確認する銘柄を絞れる。一方、2月前半のOpus版は流動性層別の平均で1件57～142秒、推計費用は0.09～0.45米ドルだった。即時の自動応答より、事前計算や人手による確認に向く。",
+        "methodology": "2026年2月1日から5月1日までを6期間に分け、TRACEの25万ドル以上のディーラー対顧客取引を評価した。各約定時刻より前に報告された取引だけを履歴として使い、対象取引の金額は入力しない。最大4つのエージェントが、自銘柄、同一発行体、同格付け・同業種、さらに広い類似債群の順に証拠を探す。各段階で1～60日の候補から参照期間と時間減衰を選び、信頼度が10点中7点に達するか、追加の取引がなければ探索を止める。最初にYTWと対米国債スプレッドの両方を推定し、選んだ尺度で類似債との差や過去の予測誤差を反映する。最終的に利回りへ統一し、LightGBM、Chronos-2、単体LLM、直近取引と、比較対象に共通する標本で絶対誤差の平均と中央値を比べた。",
+        "limitations": "検証は約3か月間の実際に成立した機関投資家規模の取引に限られ、約定のない時点での価格、注文金額別の執行可能性、取引収益は検証していない。構成要素を外した実験は参照銘柄群を広げる効果を検証したが、構造化出力、利回りとスプレッドの同時推定、過去誤差による補正、最終統合の効果は個別に識別できない。5回の反復実行の標準誤差は取引標本の不確実性を表さない。説明中の事実主張の約4分の1は自動照合できず、照合できた主張の約89%が裏付けられたにとどまる。これは専門家による監査ではない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "低流動性債では、誤差だけでなく「値を出せるか」が実務を左右する。4月前半の最低流動性層では、自銘柄の取引だけで推定できたのは369件中317件だった。類似債まで使うと全369件をカバーし、共通の317件でもMAEが36.92 bpから34.19 bpに下がった。推定しにくい取引を除外した結果ではないことを確認できる点で、社債の電子取引価格を研究する読者に推薦する。",
+        "tags": [
+          "社債市場のマイクロストラクチャー",
+          "日中の約定利回り推定",
+          "低流動性債",
+          "類似債による価格評価",
+          "TRACE取引データ",
+          "マルチエージェントLLM"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "SHARP estimates the yield to worst (YTW) at which a US corporate bond would trade at a given time, distinguishing dealer buys from dealer sells. The central question is which comparable trades to use, and how far back to look, when the bond's own trades are stale or absent. The task is to infer a current transaction level from sparse trades, not to forecast future interest rates.",
+          "mainResult": "The authors report that SHARP-Opus had the lowest mean absolute error (MAE) in 25 of 30 period-by-liquidity cells across six periods and five tiers, against a baseline set whose standalone LLM used the same Opus backbone. For bonds with at most $1 million in trailing 30-day volume, MAE was 29.31 bp in calm early February and 47.20 bp in volatile early April, versus 41.71 and 56.90 bp for standalone Opus. Across tiers, its trade-count-weighted MAE advantage over LightGBM widened from 0.77 bp in the calm period to 2.19 bp in the volatile period. SHARP returned an estimate for every evaluation trade, whereas the last same-side trade method covered only 51–54% of the least-liquid tier in those two periods. Error comparisons with that method are restricted to trades both could price.",
+          "practicalApplication": "Promising uses are preparing indicative quotes and checking valuations for infrequently traded bonds. A reviewer can inspect the trades and adjustments used. Lower-confidence estimates also had larger errors within each liquidity tier, making the score useful for prioritizing review. In early February, however, the Opus version averaged 57–142 seconds and an estimated $0.09–$0.45 per trade across tiers. This favors precomputation or human review over immediate automated responses.",
+          "methodology": "The evaluation covered six periods from February 1 to May 1, 2026, using TRACE dealer–client trades of at least $250,000. Only trades reported before each target execution time were available as history; the target trade size was not an input. Up to four agents searched the bond's own trades, same-issuer peers, same-rating and same-sector peers, and then a broader comparable universe. At each stage, the agent selected a lookback from windows spanning 1–60 days and a time-decay profile. Search stopped at a confidence score of 7 out of 10 or when no additional trades remained. The first agent estimated both YTW and spread to Treasuries; subsequent estimates incorporated comparable-bond differences and past prediction errors in the selected domain. The authors converted predictions to yield and compared mean and median absolute errors with LightGBM, Chronos-2, a standalone LLM, and Last Trade on the trades common to each comparison.",
+          "limitations": "The test covers only about three months of realized institutional-sized trades. It does not validate prices at times without trades, executability at a specified order size, or trading profits. The ablations test the effect of broadening the comparable universe but do not isolate structured output, joint yield–spread estimation, correction using past errors, or final synthesis. Standard errors from five repeated runs do not measure trade-sampling uncertainty. About a quarter of factual claims in the explanations could not be checked automatically, and about 89% of the checkable claims were supported. This is not an expert audit.",
+          "reason": "For illiquid bonds, the ability to return a price matters alongside error. In the least-liquid tier in early April, own-bond trades alone supported estimates for 317 of 369 trades. Adding comparables covered all 369 and reduced MAE from 36.92 to 34.19 bp on the same 317 trades. Showing that the accuracy gain did not come from dropping hard-to-price trades makes this paper worth reading for researchers in electronic corporate bond pricing.",
+          "tags": [
+            "Corporate bond market microstructure",
+            "Intraday transaction yield estimation",
+            "Illiquid bonds",
+            "Comparable-bond valuation",
+            "TRACE trade data",
+            "Multi-agent LLMs"
+          ]
+        }
+      }
+    },
+    "2612.38066": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.38607": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.38654": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.38665": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.38850": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.01,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.38928": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.39067": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.08,
+        "execution": 0.06,
+        "practical": 0.15
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "金融系列のレビュー境界への接近度から、境界通過確率や通過までの時間を評価する「Distance to Drift」を提案する研究です。",
+        "mainResult": "150系列の評価では、適応的に校正した境界の通過頻度は目標の0.85～1.19倍で、正規分布に基づく境界では最大3倍に達しました。解析的な通過確率は全16の標本・期間組み合わせで一定確率予測を上回り、境界までの相対距離より系列の通過リスクをよく順位付けしました。",
+        "practicalApplication": "一般的な金融系列の監視で、レビュー境界の校正、通過リスクの予測、確認対象の優先順位付けに使える可能性があります。ただし、電子取引、金利モデル、イールドカーブに直接焦点を当てた手法ではありません。",
+        "methodology": "ブラウン運動を基準に初回通過を近似し、過去の最大乖離のローリング分位点で境界を適応的に校正しています。150系列を用いて境界通過頻度、通過確率予測、系列のリスク順位付けを比較しています。",
+        "limitations": "評価対象は株価、為替、暗号資産、市場指標などで、要旨にはデータ期間や系列構成、比較設定の詳細が示されていません。ブラウン運動近似や適応的校正の他市場・運用環境での有効性も、要旨だけでは判断できません。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "金融監視の一般的な方法論としては関連性がありますが、対象サイトの電子執行、マーケットマイクロストラクチャ、金利モデル、イールドカーブ、金利の主題には直接該当しないため、対象外と判定します。",
+        "tags": [
+          "金融リスク監視",
+          "境界通過",
+          "初回通過確率",
+          "適応的校正"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study proposes Distance to Drift, which uses a financial series’ proximity to a review boundary to assess crossing probabilities and time to crossing.",
+          "mainResult": "In tests on 150 series, adaptively calibrated boundaries were crossed 0.85–1.19 times as often as targeted, while boundaries based on the normal distribution were crossed up to three times as often. Analytical crossing probabilities beat a constant-rate forecast in all 16 sample-horizon combinations, and ranked crossing risk better than relative proximity to the boundary.",
+          "practicalApplication": "The approach may support boundary calibration, crossing-risk forecasts, and review prioritization for general financial-series monitoring. It does not directly address electronic trading, interest-rate models, or yield curves.",
+          "methodology": "The study uses a Brownian benchmark for first-passage approximations and adaptively calibrates boundaries using rolling quantiles of past largest departures. It evaluates crossing frequencies, probability forecasts, and risk rankings across 150 series.",
+          "limitations": "The evaluation covers stocks, exchange rates, cryptocurrencies, and market indicators, but the abstract does not specify the data periods, series composition, or detailed comparison setup. The abstract alone does not establish how well the Brownian approximation and adaptive calibration generalize to other markets or operating environments.",
+          "reason": "The paper offers a general financial-monitoring methodology, but it does not directly address the site’s core topics of electronic execution, market microstructure, interest-rate models, yield curves, or rates, so it is classified as out of scope.",
+          "tags": [
+            "financial risk monitoring",
+            "boundary crossing",
+            "first-passage probability",
+            "adaptive calibration"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.39317": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.03,
+        "practical": 0.11
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本研究は企業信用リスク評価向けのベンチマークDeepCreditBenchを提案し、デフォルト予測、環境間移転、信用レポート生成を評価する。電子取引、マーケット・マイクロストラクチャ、金利モデル、イールドカーブを主題とする研究ではない。",
+        "mainResult": "要約によれば、ゼロショットLLMのデフォルト予測ROC-AUCは0.755–0.804だが、10モデル中7モデルは閾値0.5でデフォルトの4分の1未満しか検出しなかった。信用格付けの完全一致率は最高35.71%で、格付け移行では一定の格下げ予測を上回るモデルがなかった。",
+        "practicalApplication": "企業信用評価モデルを複数の環境やタスクで比較するためのベンチマークとして、融資・投資判断支援システムの検証に利用できる可能性がある。",
+        "methodology": "30経済圏、11業種、3つのマクロ経済体制にまたがる84,305件を用い、5つの教師あり機械学習モデルと10のLLMを評価する。観測デフォルト事象に加え、PDと格付けをNUS-CRIのモデルベース参照値と比較した。",
+        "limitations": "提示情報は要約に限られ、データ構築、分割方法、評価の統計的不確実性は確認できない。LLM評価の中心はゼロショットであり、NUS-CRI参照値との不一致が実際の信用損失予測の誤りを意味するとは限らない。デフォルトを多く含む標本での格付け移行結果は一般化に注意が必要である。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "企業信用リスク評価には関連するが、対象サイトの電子取引、マーケット・マイクロストラクチャ、金利・イールドカーブの研究領域とは実質的な関連がない。",
+        "tags": [
+          "企業信用リスク",
+          "デフォルト予測",
+          "大規模言語モデル",
+          "ベンチマーク"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study proposes DeepCreditBench, a benchmark for corporate credit risk assessment, evaluating default prediction, cross-environment transfer, and credit report generation. It does not focus on electronic trading, market microstructure, interest-rate models, or yield curves.",
+          "mainResult": "According to the abstract, zero-shot LLMs achieve default-prediction ROC-AUCs of 0.755–0.804, but seven of ten detect fewer than a quarter of defaults at a 0.5 threshold. The highest exact agreement with reference credit grades is 35.71%, and no model beats a constant downgrade prediction for rating migration.",
+          "practicalApplication": "The benchmark may help compare corporate credit assessment models across tasks and environments and support validation of systems used in lending or investment decisions.",
+          "methodology": "The authors evaluate five supervised machine-learning models and ten LLMs on 84,305 instances spanning 30 economies, 11 industries, and three macroeconomic regimes. They compare predictions with observed default events and PD and rating references from NUS-CRI.",
+          "limitations": "Only the abstract is available, so data construction, split design, and statistical uncertainty cannot be assessed. The main LLM evaluation is zero-shot, and disagreement with NUS-CRI references does not necessarily imply incorrect prediction of actual credit losses. Rating-migration results on a default-enriched sample require caution when generalizing.",
+          "reason": "The paper is relevant to corporate credit risk assessment but is not materially related to the site's focus on electronic trading, market microstructure, interest rates, or yield curves.",
+          "tags": [
+            "corporate credit risk",
+            "default prediction",
+            "large language models",
+            "benchmark"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.39375": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.39489": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.96,
+        "practical": 0.21
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "本研究は、固定曲線型CFMMと公正価値に応じて再提示されるPropAMMについて、loss-versus-rebalancing（LVR）を比較する。",
+        "mainResult": "著者らは、LVRを価格の局所時間と深度測度の積分として表す恒等式を示し、Brownian価格の下で固定クォート梯子の間隔を狭めると曲線のLVRに収束することを証明する。再センタリングされるPropAMMでは、情報遅延が$L$のとき、半スプレッド$h$控除後の期待損失をBachelierストラングル$2σ\\sqrt{L}\\,ψ(h/(σ\\sqrt{L}))$として与える。",
+        "practicalApplication": "PropAMMの再提示頻度、情報遅延、スプレッド設定の分析や、CFMMとPropAMMの損失要因の比較に役立つ可能性がある。Ethereumの注文順序付けが一定条件下で総LVRをゼロにし得るという含意も示す。",
+        "methodology": "局所時間と深度測度による理論分析を行い、原子的深度測度で恒等式を証明する。Brownian価格、コンパクト台の保有密度、情報遅延と約定時点に関する仮定の下で、固定クォートと再センタリング型クォートを比較する。",
+        "limitations": "結論は抽象に記載された確率過程・注文タイミング等の仮定に依存し、実データでの検証や実運用時の費用・制約は示されていない。Ethereumでのゼロ総LVRも、提示された十分条件が成立する場合に限られる。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "オンチェーンAMMの価格更新、情報遅延、注文順序が損失に与える影響を数理的に区別しており、マーケット・マイクロストラクチャ研究として有用である。",
+        "tags": [
+          "PropAMM",
+          "CFMM",
+          "loss-versus-rebalancing",
+          "局所時間",
+          "情報遅延",
+          "注文順序"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This study compares loss-versus-rebalancing (LVR) for fixed-curve CFMMs and PropAMMs that update quotes around fair value.",
+          "mainResult": "The authors express LVR as an integral of the price's local time against a depth measure, and prove that, under a Brownian price, a fixed quote ladder converges to the curve's LVR as its spacing shrinks. For a recentered PropAMM with information lag $L$, they give the expected charge net of half-spread $h$ as the Bachelier strangle $2σ\\sqrt{L}\\,ψ(h/(σ\\sqrt{L}))$.",
+          "practicalApplication": "The results may help analyze quote-update frequency, information lag, and spread setting for PropAMMs, and compare loss drivers in CFMMs and PropAMMs. They also imply that Ethereum ordering can make gross LVR zero under specified conditions.",
+          "methodology": "The paper develops a theoretical analysis using local time and depth measures and proves the identity for atomic depth measures. It compares fixed and recentered quotes under assumptions including a Brownian price, compactly supported holding density, and specified information lag and trade timing.",
+          "limitations": "The conclusions depend on the stochastic-process and order-timing assumptions stated in the abstract; empirical validation and real-world operating costs or constraints are not reported. The Ethereum zero-gross-LVR result applies only when the stated sufficient conditions hold.",
+          "reason": "It mathematically distinguishes how quote updates, information lag, and ordering affect losses in on-chain AMMs, making it relevant to market-microstructure research.",
+          "tags": [
+            "PropAMM",
+            "CFMM",
+            "loss-versus-rebalancing",
+            "local time",
+            "information lag",
+            "transaction ordering"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "固定された価格曲線で取引するCFMMと、公正価格に合わせて気配を更新するPropAMMでは、古い価格で取引することによる損失の測り方が異なる。本稿は、定積プールの損失をプール価値・時間当たりの率として、PropAMMの損失を情報トレーダーの到来１回当たりの金額として捉える。後者で重要なのはブロック長そのものではなく、取引相手の情報が約定可能な気配に織り込まれた情報よりどれだけ新しいかである。",
+        "mainResult": "情報の遅れを $L>0$、半スプレッドを $h$、ボラティリティを $\\sigma$ とする。公正価格を中心とする両側の単位気配に対し、窓の終端で情報トレーダーが有利な場合だけ取引すると、半スプレッド控除後の期待損失は $2a\\psi(h/a)$ となる。ここで $a=\\sigma\\sqrt{L}$、$\\psi(z)=\\phi(z)-z[1-\\Phi(z)]$ で、$\\phi$ と $\\Phi$ は標準正規分布の密度関数と分布関数である。遅れを短くすると、到来当たりの損失は $h=0$ なら $\\sqrt{L}$ に比例して減り、$h>0$ を固定すると任意のべきより速くゼロに近づく。一方、定積プールでは、手数料の一次近似で総LVRは価値・時間当たり $\\sigma^2/8$ に保たれ、短いブロックは裁定利益を減らしてプールが受け取る手数料の割合を高める。",
+        "practicalApplication": "気配更新の便益は、ブロック長をそのまま使わず、実際の情報の遅れと半スプレッドで評価できる。論文のSOLの試算では、半スプレッドを $0.6\\,\\mathrm{bp}$ に固定し、遅れを $0.4\\,\\mathrm{s}$ から $0.05\\,\\mathrm{s}$ に縮めると、情報トレーダーの到来当たりの期待損失は想定元本比で $0.217\\,\\mathrm{bp}$ から $0.004\\,\\mathrm{bp}$ に下がる。一方、約定した情報取引の出来高当たりでは $0.472\\,\\mathrm{bp}$ から $0.104\\,\\mathrm{bp}$ への低下である。時間当たりの便益を更新費用と比較するには、約定件数だけでなく、取引を見送った場合も含む到来率が必要になる。",
+        "methodology": "著者らは伊藤・田中・マイヤー公式を用い、保有量関数 $x$ から得る板の厚みの測度 $\\mu=-\\mathrm{d}x$ と価格の局所時間 $\\Lambda^k$ により、LVRを $\\tfrac12\\int\\Lambda^k\\,\\mu(\\mathrm{d}k)$ と表す。各価格で補充する気配にはこの式が経路ごとに成り立つが、一度しか約定しない気配の損失と一致するのは期待値であり、その値はBachelier型ストラングルでも求められる。また、ブラウン価格と連続で台がコンパクトな深度密度の下では、中心を動かさず補充する価格ラダーを細かくすると、曲線のLVRに収束することを示す。",
+        "limitations": "数値は実現損失の検証ではなく、一定ボラティリティのブラウン運動、正確な公正価格、窓の終端での単発の取引判断に基づく試算である。公正価格の推定誤差は遅れをなくしても残り得る。ジャンプや連続監視による初回到達時の約定には、同じ閉形式を使えない。CFMMの手数料配分式はブロック内の価格変動が手数料帯に比べて小さい領域の近似で、著者らの導出には未証明の極限定理を使う段階がある。Ethereumの一部ビルダーの順序規則も、即時送信・同一通信遅延の下でタイミング条件を満たすにすぎない。スプレッド控除前の期待LVRがゼロになるには、取引方向と採否が最終更新時点で決まり、全参加者の情報の下で価格がマルチンゲールであることが十分条件となるが、順序規則だけではこれらを保証しない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "既知の局所時間表現とオプション評価を、更新される気配の有効期間に適用した点に価値がある。到来当たり、約定出来高当たり、時間当たりを区別することで、執行速度の改善が損失自体を減らす場合と、手数料による補償を増やす場合を切り分けられる。実現収益の予測値としてではなく、取引設計と実証分析の基準として推奨する。",
+        "tags": [
+          "市場マイクロストラクチャー",
+          "プロプライエタリAMM",
+          "定関数マーケットメーカー",
+          "リバランス対比損失（LVR）",
+          "逆選択",
+          "情報の遅れ",
+          "局所時間",
+          "トランザクションの順序付け"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "A CFMM that trades on a fixed curve and a PropAMM that updates its quotes around fair value require different measures of the cost of trading at stale prices. The paper measures a constant-product pool’s loss per unit of pool value per unit of time, but a PropAMM’s loss per informed arrival. For the latter, the relevant time is not the block length itself, but how much newer the taker’s information is than the information in the executable quote.",
+          "mainResult": "Let $L>0$ be the information lag, $h$ the half-spread, and $\\sigma$ the volatility. For a two-sided unit quote centered at fair value, if an informed taker trades only when profitable at the end of the window, expected loss net of the half-spread is $2a\\psi(h/a)$. Here $a=\\sigma\\sqrt{L}$ and $\\psi(z)=\\phi(z)-z[1-\\Phi(z)]$, where $\\phi$ and $\\Phi$ are the standard normal density and distribution function. As lag shrinks, loss per arrival falls in proportion to $\\sqrt{L}$ when $h=0$ and tends to zero faster than any power of $L$ for fixed $h>0$. By contrast, to first order in the fee, total constant-product LVR remains $\\sigma^2/8$ per unit of value per unit of time. Shorter blocks reduce arbitrage profit and increase the share returned to the pool as fees.",
+          "practicalApplication": "The benefit of refreshing a quote can be assessed using the actual information lag and half-spread rather than substituting the block length. In the paper’s SOL illustration, holding the half-spread at $0.6\\,\\mathrm{bp}$ and cutting lag from $0.4\\,\\mathrm{s}$ to $0.05\\,\\mathrm{s}$ lowers expected loss per informed arrival from $0.217\\,\\mathrm{bp}$ to $0.004\\,\\mathrm{bp}$ of notional. Per unit of executed informed volume, the decline is from $0.472\\,\\mathrm{bp}$ to $0.104\\,\\mathrm{bp}$. Comparing the benefit per unit of time with update costs requires an arrival rate that includes decisions not to trade, not just a fill count.",
+          "methodology": "The authors use the Itô–Tanaka–Meyer formula to express LVR as $\\tfrac12\\int\\Lambda^k\\,\\mu(\\mathrm{d}k)$, where $\\Lambda^k$ is price local time and $\\mu=-\\mathrm{d}x$ is the depth measure derived from the holdings function $x$. The identity holds path by path for quotes replenished at each price. For a one-shot quote, the losses agree only in expectation, and that expectation can also be priced as a Bachelier strangle. For a Brownian price and a continuous, compactly supported depth density, the authors also show that refining a replenished ladder without recentering it yields the curve’s LVR in the limit.",
+          "limitations": "The numbers are illustrations, not tests against realized losses. They assume constant-volatility Brownian price changes, exact fair value, and a single trading decision at the end of the window. Fair-value estimation error can persist even when lag vanishes. The same closed form does not apply to jumps or continuously monitored first-passage fills. The CFMM fee split is an approximation for block price moves small relative to the fee band, and one step in the authors’ derivation relies on an unproved limit theorem. The ordering rule used by some Ethereum builders supplies only a timing condition under immediate submission and equal communication latency. Sufficient conditions for zero expected gross LVR are that trade direction and inclusion be determined by the last update and that price be a martingale given all participants’ information; ordering alone does not guarantee them.",
+          "reason": "The contribution is to apply established local-time and option-pricing results to the lifetime of a quote that is repeatedly updated. Distinguishing loss per arrival, per unit of executed volume, and per unit of time clarifies when faster execution reduces the loss itself and when it increases compensation through fees. The paper is recommended as a benchmark for execution design and empirical analysis, not as a forecast of realized profitability.",
+          "tags": [
+            "market microstructure",
+            "proprietary AMMs",
+            "constant-function market makers",
+            "loss-versus-rebalancing (LVR)",
+            "adverse selection",
+            "information lag",
+            "local time",
+            "transaction ordering"
+          ]
+        }
+      }
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 657,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 711,
+      "estimatedCostUsd": 2.7594e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.36566v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 817,
+      "outputTokens": 729,
+      "reasoningTokens": 63,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1546,
+      "estimatedCostUsd": 0.000446,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.36566v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 762,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 816,
+      "estimatedCostUsd": 3.2004e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.37828v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 908,
+      "outputTokens": 904,
+      "reasoningTokens": 143,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1812,
+      "estimatedCostUsd": 0.000543,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.37828v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 788,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 842,
+      "estimatedCostUsd": 3.3096e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.37911v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 967,
+      "outputTokens": 947,
+      "reasoningTokens": 109,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1914,
+      "estimatedCostUsd": 0.00057,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.37911v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 20604,
+      "outputTokens": 2920,
+      "reasoningTokens": 733,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 20392,
+      "totalTokens": 23524,
+      "estimatedCostUsd": 0.322416,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 9,
+      "paperIds": [
+        "2612.37911v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 630,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 684,
+      "estimatedCostUsd": 2.646e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.38066v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 679,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 733,
+      "estimatedCostUsd": 2.8518e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.38607v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 685,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 739,
+      "estimatedCostUsd": 2.877e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.38654v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 641,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 695,
+      "estimatedCostUsd": 2.6922e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.38665v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 715,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 769,
+      "estimatedCostUsd": 3.003e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.38850v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 686,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 740,
+      "estimatedCostUsd": 2.8812e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.38928v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 718,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 772,
+      "estimatedCostUsd": 3.0156e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39067v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 868,
+      "outputTokens": 926,
+      "reasoningTokens": 103,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1794,
+      "estimatedCostUsd": 0.00055,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39067v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 787,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 841,
+      "estimatedCostUsd": 3.3054e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39317v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 962,
+      "outputTokens": 870,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1832,
+      "estimatedCostUsd": 0.000531,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39317v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 725,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 779,
+      "estimatedCostUsd": 3.045e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39375v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 761,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 815,
+      "estimatedCostUsd": 3.1962e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39489v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 916,
+      "outputTokens": 1078,
+      "reasoningTokens": 99,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1994,
+      "estimatedCostUsd": 0.000631,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39489v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 24370,
+      "outputTokens": 3111,
+      "reasoningTokens": 675,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 24158,
+      "totalTokens": 27481,
+      "estimatedCostUsd": 0.367716,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 23,
+      "paperIds": [
+        "2612.39489v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
