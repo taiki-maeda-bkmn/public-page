@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-25",
+  "fingerprint": "d3203dbebca9ff92a6357c2f3f3f9681e7d1382f468ded2290d5058b38031e83",
+  "candidateFingerprints": {
+    "2612.39940": "eb6cdd9acb1c455053212f635c2fa909a5422bd6782fc847dee833dfa6361773",
+    "2612.39990": "8a4ad88007de2ecac8e0c83ec2a9d64d2343239b431ff6a71dfda453c3b3d6ab",
+    "2612.40052": "99ee97ca01f51371cfb079e825363c8f2b7068609895103ad32de609106e8af1",
+    "2612.40114": "2851630a103355da3e449f251d66c031a30d124a2e9772526a150d1954ee781a",
+    "2612.40115": "96e9ea62d073f0f852c9e971c459c632e062e2cb00902c9ebc04ec2a38b3b4a3",
+    "2612.40219": "a0737c29e58c6bb663ca094d23ac508d0135048fa2110ba15b6157c878118310",
+    "2612.40368": "bb4530ee579dc410c80a64e068ad555604c2e9808f1ea7279d0301a6af0d69c0",
+    "2612.40417": "225efa12db920547dea1c1bb80ee4355d0d26da70680e7e30a208f7cfca35577",
+    "2612.40434": "823098eb55ed83e74e44c71d2d7d83973f4f526f67fd39672faf36e87aa1ea7a",
+    "2612.40535": "6ddfb5458460947b78ad57a94c05cb2faa4077b93ded988224a3c16b4c869829",
+    "2612.40709": "47fb7c0bafdf853b45796ef0990be5ef704f2af910fadc2604c156de71be45d9",
+    "2612.40729": "40a0f3ada169687f451b59513cd928642b1144c6ef6a7b54499e400711265cd0",
+    "2612.41197": "d886d454aae8a195e9ff1076c70f6a1f84cfed3f3f31391ced44b91e01503844",
+    "2612.41262": "f0e4d8e8fa04303e5af5436d8fc9156546b219bd0c783b744dbbb7aa63cbdebc",
+    "2612.41379": "362cff43bc2229e73ba35129820e4ac37e4e1e36f2c9f56d2e20b28b38ec9181"
+  },
+  "results": {
+    "2612.39940": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.39990": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.08,
+        "execution": 0.04,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.40052": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.3,
+        "practical": 0.31
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本論文は、輸送中に質量が失われる非保存的最適輸送問題に対する、NC-Sinkhornというスケーラブルな解法を提案します。",
+        "mainResult": "要旨によれば、辺ごとの質量保持率を扱う結合Newton法を導入し、反復あたりの計算量を$O(NM)$に保ちます。最大$N=5000$のベンチマークでLPソルバーより600倍超高速であり、特定の構造では$O(N+M)$の更新も示したと報告しています。",
+        "practicalApplication": "取引コストや税を考慮したポートフォリオ再調整への応用を示し、大規模ポートフォリオでリアルタイム計算が可能と報告しています。ただし、金融執行や市場マイクロ構造、金利・イールドカーブの分析を主題とする研究ではありません。",
+        "methodology": "辺依存の質量保持写像を組み込んだ非保存的最適輸送を定式化し、双対整合性条件を結合Newton法で満たすSinkhorn型ソルバーを構成します。収束性と実行可能性の評価、およびポートフォリオ再調整とMixture-of-Expertsでの実験を報告しています。",
+        "limitations": "評価は要旨に記載されたベンチマークと応用例に限られ、比較条件、取引コスト・税の具体的モデル、実運用での執行品質や市場影響は示されていません。報告された速度向上が実市場の運用でも得られるかは判断できません。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "数理最適化の手法として興味深く、ポートフォリオ再調整への応用もありますが、本サイトの中心領域との関連は限定的です。",
+        "tags": [
+          "最適輸送",
+          "Sinkhorn法",
+          "ポートフォリオ再調整",
+          "取引コスト",
+          "数値最適化"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This paper proposes NC-Sinkhorn, a scalable method for non-conservative optimal transport in which mass dissipates during transit.",
+          "mainResult": "According to the abstract, a coupled Newton method handles edge-dependent mass preservation while keeping per-iteration complexity at $O(NM)$. On benchmarks up to $N=5000$, it reportedly runs over 600 times faster than LP solvers, with $O(N+M)$ updates available for a particular structure.",
+          "practicalApplication": "The paper demonstrates an application to portfolio rebalancing with transaction costs and taxes, reporting real-time solves for large portfolios. However, its main focus is not execution, market microstructure, interest-rate models, or yield curves.",
+          "methodology": "The authors formulate non-conservative optimal transport with an edge-dependent mass-preservation map and construct a Sinkhorn-type solver that enforces a dual consistency condition using a coupled Newton step. They report convergence and feasibility analyses, plus experiments in portfolio rebalancing and Mixture-of-Experts routing.",
+          "limitations": "The abstract provides only benchmark and application summaries; it does not specify comparison conditions, detailed transaction-cost or tax models, or execution quality and market impact in live use. It is therefore unclear whether the reported speedup would carry over to real-market operations.",
+          "reason": "The numerical optimization method is potentially useful and includes a portfolio-rebalancing application, but its relevance to the site's core topics is limited.",
+          "tags": [
+            "optimal transport",
+            "Sinkhorn method",
+            "portfolio rebalancing",
+            "transaction costs",
+            "numerical optimization"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.40114": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.01,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.40115": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.05,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.40219": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.05,
+        "practical": 0.06
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.40368": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.98,
+        "execution": 0.04,
+        "practical": 0.34
+      },
+      "screenAnalysis": {
+        "classification": "yield_curve",
+        "summary": "論文は、共分散推定誤差が制約付き債券ヘッジに及ぼす影響を分析し、誤差と曲線再構成残差の関係を特徴づける。",
+        "mainResult": "米国・ドイツ・日本の3ポートフォリオを用いた月次検証では、過去の制約付き損失による選択は9ケース中7ケースでボラティリティを低下させたが、多重性調整後に有意なケースはなかった。直接共分散推定を含む比較では、固定標本共分散を上回ったのは3ケースで、売買回転率は増加した。",
+        "practicalApplication": "イールドカーブ再構成や共分散モデルの選択が制約付き債券ヘッジに与える影響を評価する際、再構成精度だけでなくヘッジ損失と売買回転率も検証する枠組みとして参考になる。",
+        "methodology": "凸制約下でのヘッジ位置の不変条件、位置変化の上界、候補モデル側の後悔保証を理論的に示し、1994～2023年の3市場・3ポートフォリオの月次ヘッジと制御実験で検証する。",
+        "limitations": "実証結果は著者自身が探索的と位置づけており、多重性調整後に改善は残らない。対象は3市場の3ポートフォリオで、要旨だけでは設定や制御実験の詳細を評価できない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "イールドカーブ再構成と制約付き金利ヘッジを結びつける理論・実証研究で、対象分野に合致する。ただし実証的な改善の証拠は限定的である。",
+        "tags": [
+          "イールドカーブ再構成",
+          "債券ヘッジ",
+          "共分散推定",
+          "制約付き最適化",
+          "ヘッジ損失"
+        ],
+        "english": {
+          "classification": "yield_curve",
+          "summary": "The paper analyzes how covariance-estimation errors affect constrained bond hedges and characterizes the relationship between those errors and curve-reconstruction residuals.",
+          "mainResult": "In monthly tests on three portfolios in the United States, Germany, and Japan, selection by past constrained losses reduced volatility in seven of nine cases, but no case remained significant after multiplicity adjustment. In comparisons including direct covariance estimates, the method outperformed the fixed sample covariance in three cases and increased turnover.",
+          "practicalApplication": "The framework can inform evaluation of how yield-curve reconstruction and covariance-model selection affect constrained bond hedges, by assessing hedge losses and turnover as well as reconstruction accuracy.",
+          "methodology": "The paper derives hedge-position invariance conditions under convex constraints, bounds position changes, and presents a candidate-side regret certificate. It tests these results using monthly hedges for three portfolios across three markets from 1994 to 2023, along with controlled experiments.",
+          "limitations": "The authors describe the empirical exercise as exploratory, and no improvements remain after multiplicity adjustment. The study covers three portfolios in three markets; the abstract does not provide enough detail to assess the setup or controlled experiments.",
+          "reason": "This theoretical and empirical study links yield-curve reconstruction with constrained interest-rate hedging, making it relevant to the target area. However, evidence of empirical improvement is limited.",
+          "tags": [
+            "yield-curve reconstruction",
+            "bond hedging",
+            "covariance estimation",
+            "constrained optimization",
+            "hedging loss"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "yield_curve",
+        "summary": "利回り曲線を正確に再構成できても、ヘッジ手段の分散を過小評価すれば、必要以上に大きなポジションを取り得る。本稿は、共分散推定の誤差を「基準ヘッジ後に残るポートフォリオと各ヘッジ手段との共分散がどれだけ変わるか」で評価する。米国・ドイツ・日本の検証では、出力層を再推定したオートエンコーダーにエクスポージャー加重を施すと、未ヘッジ時のポートフォリオの再構成誤差は全9ケースで低下したが、各モデルが選んだポジションで低下したのは1ケースだけだった。",
+        "mainResult": "基準と候補の共分散を $C,\\widehat{C}$、ヘッジ手段のエクスポージャー行列を $H$、基準ヘッジ後のエクスポージャーを $v_C$ とすると、最適性を左右する誤差は $g=H^{\\top}(\\widehat{C}-C)v_C$ である。基準解が内点なら、ポジションが変わらない必要十分条件は $g=0$ である。取引上限・下限では、誤差がゼロでなくても同じポジションが最適になり得る。ポジションが動く場合、その大きさは誤差の方向に沿った目的関数の曲率にも依存する。\n\n固定ベンチマークの比較では、標本共分散を直接使うヘッジの実現ボラティリティが9ケース中8ケースで最小、97.5%期待ショートフォールが7ケースで最小だった。4つの曲線表現モデルに限ると、過去の制約付きヘッジ損失による選択は、曲線の再構成誤差による選択より7ケースでボラティリティを下げた。ただし差の中央値はポートフォリオ価値換算でわずか $-0.011\\,\\mathrm{bp}$ で、Holm補正後に有意な低下はなかった。直接推定法も含む6候補から損失で選ぶと、標本共分散の固定使用よりボラティリティが低かったのは3ケースにとどまり、年間売買回転率の中央値は0.18から0.53に上がった。",
+        "practicalApplication": "モデル検証では、まず同じポジション制約とペナルティで標本共分散ヘッジを作り、候補モデルとの差を測る。再構成誤差は共通のポジションと各モデル自身のポジションの両方で測れば、曲線の当てはまりと取引変更の影響を区別できる。候補ポジションからは基準目的関数に対する超過損失の上界も計算でき、両方の解が内点なら上界は損失に一致する。これはモデル変更の診断であって、翌月の損失予測ではない。主分析の直接ヘッジが推定する係数は、曲線の10年限に対してわずか3個である。シミュレーションでは、手段数が多く履歴が短い場合ほど次元削減が有用になりやすく、既存のリッジ正則化やポジション制約はその追加効果を弱め得た。",
+        "methodology": "1994年1月から2023年3月まで、3市場の1年から10年のゼロクーポン金利の日次変化を使い、直近756観測でヘッジを毎月更新した。デュレーション7年のブレット、バーベル、ラダーを、2年・5年・10年の3手段でヘッジする。通常とエクスポージャー加重のPCA・オートエンコーダーを、標本共分散およびLedoit–Wolf縮小推定と比較した。ネットワークの出力層を訓練データのみで最小二乗再推定すると、当てはめ値と残差が直交し、再構成値の共分散に残差の共分散行列全体を足せば標本共分散が復元される。実現リスクは金利ショックによる厳密な再評価で測定した。モデル選択には完了済みの直近12か月のみを用い、339回の月次選択をブロック・ブートストラップと多重比較補正で評価した。",
+        "limitations": "選択手順は過去の結果を見て設計され、未使用と確認された検証標本はない。ブートストラップは推定済みのモデルとポジションを固定しており、手順を探索した不確実性までは反映しない。過去時点で同じ推定曲線が利用できたかも未確認である。一定年限の金利ショック損益は取引可能な債券の総収益ではなく、キャリー、ロールダウン、資金調達、市場インパクトを含まない。標本共分散を基準にした損失上界は、未知の真の共分散に対する損失を保証しない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "金利ヘッジのモデル検証を担当する読者に勧める。曲線の再構成精度が売買判断の精度とずれる理由を示し、どの共分散誤差を調べるべきかを具体化している。読む価値はこの診断法と直接推定を含む比較設計にあり、モデルを毎月切り替える戦略の優位性にあるのではない。",
+        "tags": [
+          "イールドカーブ",
+          "金利ヘッジ",
+          "共分散推定",
+          "制約付き最適化",
+          "主成分分析",
+          "オートエンコーダー",
+          "モデル選択"
+        ],
+        "english": {
+          "classification": "yield_curve",
+          "summary": "Even a model that reconstructs the yield curve accurately can take an excessive position if it understates a hedging instrument’s variance. The paper evaluates covariance estimation error by asking how much it changes each instrument’s covariance with the portfolio left after a reference hedge. In the US, German, and Japanese tests, exposure weighting reduced portfolio reconstruction error for output-refitted autoencoders in all nine unhedged cases, but in only one case at the models’ own hedge positions.",
+          "mainResult": "Let $C,\\widehat{C}$ denote the reference and candidate covariances, $H$ the instrument exposure matrix, and $v_C$ the exposure remaining after the reference hedge. The error that affects optimality is $g=H^{\\top}(\\widehat{C}-C)v_C$. If the reference solution is interior, the position is unchanged if and only if $g=0$. At a position limit, the same position can remain optimal despite a nonzero error. When the position does change, the size of the move also depends on objective curvature in the direction of the error.\n\nAmong the fixed benchmarks, the direct sample-covariance hedge had the lowest realized volatility in eight of nine cases and the lowest 97.5% expected shortfall in seven. Among four curve representations, selecting by past constrained hedge loss rather than curve reconstruction error lowered volatility in seven cases. The median difference was only $-0.011\\,\\mathrm{bp}$ of portfolio value, and no reduction survived Holm adjustment. When the choice expanded to six candidates including direct estimators, loss-based selection produced lower volatility than always using sample covariance in only three cases, while median annual turnover rose from 0.18 to 0.53.",
+          "practicalApplication": "For model validation, first construct a sample-covariance hedge with the same position limits and penalty as the candidate. Measure reconstruction error both at a common position and at each model’s own position to separate changes in curve fit from the effect of changing the trade. The candidate position also yields an upper bound on excess loss under the reference objective; the bound equals the loss when both solutions are interior. This diagnoses a model change rather than predicting next month’s loss. Despite the ten curve maturities, the direct hedge in the main study estimates only three slopes. In simulations, dimension reduction was more likely to help with more instruments and shorter histories; existing ridge regularization or position limits could weaken its incremental benefit.",
+          "methodology": "From January 1994 to March 2023, hedges were updated monthly using the latest 756 daily changes in one- to ten-year zero-coupon yields in three markets. Two-, five-, and ten-year instruments hedged bullet, barbell, and ladder portfolios, each with seven-year duration. Ordinary and exposure-weighted PCA and autoencoders were compared with sample covariance and Ledoit–Wolf shrinkage. A training-only least-squares refit of the network output layer makes fitted values orthogonal to residuals, so adding the full residual covariance matrix to the covariance of reconstructed values recovers sample covariance. Realized risk was measured by exact repricing under yield shocks. Model selection used only the preceding twelve completed months; 339 monthly choices were evaluated using a block bootstrap and multiple-comparison adjustment.",
+          "limitations": "The selection protocol was designed after historical results had been observed, with no verified untouched evaluation sample. The bootstrap holds fitted models and positions fixed and does not capture uncertainty from searching over protocols. It is also unverified whether the same estimated curves were available in real time. Fixed-maturity yield-shock P&L is not a tradable bond total return: it excludes carry, roll-down, funding, and market impact. A loss bound computed against sample covariance does not guarantee a bound on loss relative to the unknown true covariance.",
+          "reason": "Recommended for readers who validate interest-rate hedging models. The paper explains why curve reconstruction accuracy can diverge from hedge decision quality and identifies which covariance errors to inspect. Its value lies in the diagnostic and the comparison against direct estimators, not in evidence that switching models monthly is a superior strategy.",
+          "tags": [
+            "Yield curves",
+            "Interest-rate hedging",
+            "Covariance estimation",
+            "Constrained optimization",
+            "Principal component analysis",
+            "Autoencoders",
+            "Model selection"
+          ]
+        }
+      }
+    },
+    "2612.40417": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.01,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.40434": {
+      "status": "awaiting_pdf",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.7,
+        "practical": 0.05
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "本モノグラフは、情報取得費用や取引容量などの制約がある経済で、価格に残る非効率性の下限を複数のモデルについて導出する。",
+        "mainResult": "要旨によれば、情報費用と価格誤差の関係、有限容量下の誤差下限、戦略的取引者がいる場合の未解決分散、固定容量費用が価格発見に与える影響について、条件付き均衡下限を示す。特定のガウス戦略モデルでは、事前分散の$1/3$が未解決であり、固定費用の一部の設定では容量費用に応じた下限を報告する。",
+        "practicalApplication": "取引容量や情報費用を考慮した価格発見の評価、ならびに価格効率性の理論的ベンチマーク設計に関係し得る。要旨は実証プロトコルにも触れるが、実データでの効果や実装可能性は示していない。",
+        "methodology": "異なる市場構造・選好・情報環境を置いた均衡モデルで下限を証明し、有限状態の結果や検証定理を用いる。代数的・有限状態の中核はLean 4で検査し、一部の下限は外向き丸め区間演算で評価したと報告する。",
+        "limitations": "結果は要旨に記されたモデル仮定と均衡クラスに条件づけられ、現実市場への一般化は未確認である。オンデマンド容量の場合には一様な均衡下限が未解決とされ、要旨だけでは定理の詳細や実証的妥当性を評価できない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "市場の情報効率性と価格発見を、情報費用・容量・戦略的取引の制約と結びつける包括的な理論研究であり、マーケット・マイクロストラクチャーとの関連が明確である。",
+        "tags": [
+          "市場効率性",
+          "価格発見",
+          "情報費用",
+          "取引容量",
+          "均衡理論",
+          "戦略的取引"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This monograph derives lower bounds on residual price inefficiency across several economies with constraints such as information costs and trading capacity.",
+          "mainResult": "According to the abstract, it establishes conditional equilibrium lower bounds relating information costs to price errors, finite-capacity errors, unresolved variance under strategic trading, and the effects of fixed capacity charges on price discovery. In a specific Gaussian strategic model, one-third of prior variance remains unresolved; in some fixed-charge settings, it reports bounds that depend on capacity charges.",
+          "practicalApplication": "The results may inform evaluations of price discovery that account for information costs and trading capacity, and provide theoretical benchmarks for price efficiency. The abstract also mentions an empirical protocol, but does not report real-data effects or implementation feasibility.",
+          "methodology": "The paper proves bounds in equilibrium models with differing market structures, preferences, and information environments, using results for finite-state settings and verification theorems. It reports that algebraic and finite-state cores were checked in Lean 4 and that selected bounds use outward-rounded interval arithmetic.",
+          "limitations": "The results are conditional on the model assumptions and equilibrium classes described in the abstract, and their generalization to real markets is unestablished. A uniform equilibrium floor for on-demand capacity is stated to remain open, and the abstract alone does not allow assessment of theorem details or empirical validity.",
+          "reason": "This comprehensive theoretical study links informational efficiency and price discovery to constraints on information costs, capacity, and strategic trading, making it clearly relevant to market microstructure.",
+          "tags": [
+            "Market efficiency",
+            "Price discovery",
+            "Information costs",
+            "Trading capacity",
+            "Equilibrium theory",
+            "Strategic trading"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 590,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 644,
+      "estimatedCostUsd": 2.478e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39940v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 682,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 736,
+      "estimatedCostUsd": 2.8644e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.39990v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 765,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 819,
+      "estimatedCostUsd": 3.213e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40052v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 934,
+      "outputTokens": 818,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1752,
+      "estimatedCostUsd": 0.000502,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40052v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 808,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 862,
+      "estimatedCostUsd": 3.3936e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40114v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 640,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 694,
+      "estimatedCostUsd": 2.688e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40115v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 588,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 642,
+      "estimatedCostUsd": 2.4696e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40219v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 658,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 712,
+      "estimatedCostUsd": 2.7636e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40368v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 819,
+      "outputTokens": 959,
+      "reasoningTokens": 88,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1778,
+      "estimatedCostUsd": 0.000561,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40368v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 19906,
+      "outputTokens": 3647,
+      "reasoningTokens": 1201,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 19694,
+      "totalTokens": 23553,
+      "estimatedCostUsd": 0.344516,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 27,
+      "paperIds": [
+        "2612.40368v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 690,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 744,
+      "estimatedCostUsd": 2.898e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40417v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 793,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 847,
+      "estimatedCostUsd": 3.3306e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40434v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 943,
+      "outputTokens": 863,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1806,
+      "estimatedCostUsd": 0.000526,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.40434v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
