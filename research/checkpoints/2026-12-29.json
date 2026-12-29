@@ -1,0 +1,1553 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-29",
+  "fingerprint": "5e1a01739669c1dd1c1035747b859e768e73fd3267e8f12b5f4d35240854ea60",
+  "candidateFingerprints": {
+    "2612.41768": "5b6d9120c706f5a2fa6435f83996673c101f38e53a9aaca057536b57db6873cd",
+    "2612.42129": "5620431c8d5f2bf551c163b7a7636c396d3832d69849f13b60a3270c0abfbf4c",
+    "2612.42219": "6b27639edb2ee665414c80994b605fe86bd1c22590499260a05f329fd00e0e97",
+    "2612.42444": "df2a5a02ef2f795592dce7e22a0838a22ab9a09c226f9a21d61b0d7391a183f4",
+    "2612.42477": "fdb19e02baa3c89cf9e12aafc725db80d38c87e34f3eab9e2881ce2534b1494f",
+    "2612.42658": "5dbe4de7e30ed8efc2f6f119b3f35484fbaace0c668a4070dc77efd15e3a0e0c",
+    "2612.42747": "84c0517bdab2e2f83b374ab8cc603bdc12db0a488e043d20a28500be613f92c1",
+    "2612.42836": "87ea5412d4b02622c484fdeaf4fa796cd9935c6e46b8039e74786e95032c6ba9",
+    "2612.42857": "490760b199fee8d54676cceba3c168ee251afcf21323e5ca9dc694a4cf3d30d6",
+    "2612.42938": "8ea54c85fd7f5fa933288ad4edab861ce432bbbdb7182b7f73cdcd8ef1b27752",
+    "2612.42979": "e2b75c9d8e3c024f22ecf90942f607c9a1cb6952081501b3465a72821b632ff8",
+    "2612.42985": "82ed8131233d3ab741f74e501ca0204ec4bf8513c3510684655c588ffebf1682",
+    "2612.42986": "9bdf1eac1293c8a87ca99091baea45f945f672ef91d81987f95fcd6f6d00ca2e",
+    "2612.43316": "5d955c45185d679b9908af4f1f7f305a179d15d35b1694061b0fbf8d5982ed09",
+    "2612.43433": "8db184b4dc25afb42a2d5114d96977750ddec8d0d8c9d738522f93ddd3a1f265",
+    "2612.43535": "cc1da71dae5de48ce3d66ddd442285144aead7364aa9a8a841fcd3b782ddc820",
+    "2612.43596": "fa36bd1478044565d9ccbbc6b9731e88c875efc44043a85896a8de34c483acde",
+    "2612.43699": "ecc4ed0a611057d192482661f889e7df65810da1190fabe024b71ae14cdc7499",
+    "2612.43874": "e5c1440bc41b2e94bf29b1263c4542650233834aaa1db6b7b8c6e187ff7f0930",
+    "2612.44049": "1697656106ba63aa1ac3ff2e5b74a2359088f65a569ea84e7f2332b2d3c57442",
+    "2612.44187": "f8442aa058b7087924245dd95fe5174788012f6cf50df237cb5d41216cb1217f",
+    "2612.44627": "8f5d927a7aa04e5989a7d9ca6880422a2f1fa7d9f14dc2fe1c76ee286a0a2572",
+    "2612.44673": "0d2bc78fa2ddf72f17195873b33e3bd5a9ace8cf055c308278962f34c01617c7"
+  },
+  "results": {
+    "2612.41768": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.95,
+        "practical": 0.37
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "Uniswap v3のアドレス別取引傾向が市場状態に応じて異なるかをモデル化し、注文フロー予測への有用性を検証する研究です。",
+        "mainResult": "潜在クラス別に市場状態への反応を変えるモデルは、開発用プールでスワップ当たり0.108 natの保留データ対数スコア改善を示し、重複する4プール中3プールで事前指定の検定を通過しました。アドレスごとの反応差も報告されています。",
+        "practicalApplication": "オンチェーン執行データの注文フロー予測や、アドレス群ごとの状態依存的な取引行動の分析に応用できる可能性があります。",
+        "methodology": "各アドレスに買いの傾向を割り当てる2モデルを比較し、一方は遅行市場状態への反応を共有、もう一方は潜在クラスごとに変化させます。保留データの対数スコアなどで評価しています。",
+        "limitations": "要旨だけではデータ期間、プールの選定、基準モデル、経済的な効果の大きさは分かりません。検定結果は4つの重複プール中3つであり、過去の取引に基づく簡易ルールによる利得回収も探索的結果です。アドレスが個々の取引主体を特定するとは限りません。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "オンチェーン注文フローの状態依存性を定量化し、保留データで予測改善を報告しており、マーケットマイクロストラクチャーの対象として有用です。ただし適用範囲や頑健性の判断に必要な詳細は要旨から確認できません。",
+        "tags": [
+          "マーケットマイクロストラクチャー",
+          "オンチェーン取引",
+          "注文フロー予測",
+          "状態依存性",
+          "Uniswap v3"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This study models whether Uniswap v3 address-level trading propensities vary with market conditions and tests their value for order-flow forecasting.",
+          "mainResult": "The model that varies responses to market conditions by latent class reports a held-out log-score improvement of 0.108 nats per swap in the development pool and passes a pre-specified test in three of four overlapping pools. It also reports differences in responses across addresses.",
+          "practicalApplication": "The approach may be useful for order-flow forecasting from onchain execution data and for analyzing state-dependent trading behavior across address groups.",
+          "methodology": "The study compares two models that assign each address a propensity to buy: one shares the response to lagged market conditions, while the other varies it by latent class. They are evaluated using held-out log scores and other tests.",
+          "limitations": "The abstract does not specify the data period, pool selection, baseline models, or economic magnitude of the effect. Tests pass in three of four overlapping pools, and recovery of most gains by a simple rule based on past trades is described as exploratory. Addresses may not identify individual trading entities.",
+          "reason": "The study quantifies state dependence in onchain order flow and reports improved held-out forecasting, making it relevant to market microstructure. However, the abstract lacks details needed to assess scope and robustness.",
+          "tags": [
+            "market microstructure",
+            "onchain trading",
+            "order-flow forecasting",
+            "state dependence",
+            "Uniswap v3"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "Uniswap v3の5プールを対象に、反復して取引する署名アドレスと約定前の市場状態が分かるとき、そのスワップがETHの買いか売りかを予測した。アドレスごとの平常時の買いやすさを考慮しても、プールとBinanceの価格差への反応を一律としない方が予測は改善した。特にWETH/USDTの$0.01\\%$プールでは、価格差に対して逆方向に反応する群があり、全体をまとめるとその違いが見えにくい。",
+        "mainResult": "開発用のUSDC/WETH $0.05\\%$プールでは、2クラスモデルが共通反応モデルを1スワップ当たり$0.108$ナット上回った。これは実際の売買方向に与えた確率が幾何平均で約$1.11$倍になったという意味で、正答率の上昇幅ではない。追加4プールのうちWETH/USDTの$0.05\\%$、$0.01\\%$、$0.30\\%$では事前に定めた判定基準を満たし、改善幅は順に$0.098$、$0.118$、$0.048$ナットだった。USDC/WETH $0.30\\%$は各クラスに必要な標本数を確保できず、テスト期間のクラスモデルは採点されていない。",
+        "practicalApplication": "既知の署名アドレスのフローを分析するなら、潜在クラスを推定する前に、過去の大きな価格差に対して差を縮める向きに取引した割合を基準にできる。該当スワップが20件以上、そのうち$80\\%$以上がその向きだったアドレスを別群とする探索的モデルは、3プールでクラスモデルの改善幅の$89$～$100\\%$を再現した。WETH/USDT $0.01\\%$では$55\\%$にとどまったが、この割合を連続値として全状態変数への反応に使うモデルに対し、再利用した検証期間で潜在クラスの明確な優位はなかった。次の取引の到来や費用控除後の収益を予測した結果ではない。",
+        "methodology": "訓練期に30件以上の適格スワップがあるアドレスを対象に、各トランザクションの対象プール内の最初のスワップを観測した。基準モデルはアドレス別切片と7つの市場状態変数に対する共通のスプライン反応を持つ。比較モデルは、各アドレスの過去平均からの状態変化にクラス別の傾きを加え、過去の売買から推定した所属確率で予測を平均する。プール状態は少なくとも24秒、取引所価格は少なくとも12秒遅らせた。2024年1月～2025年6月に訓練し、同年下期にクラス数と正則化を選び、両期間で再推定した。2026年1～9月の同一スワップ上で対数スコアの差を測り、主検定ではアドレス単位で再標本化した。",
+        "limitations": "各プールで、モデルを当てはめたアドレスのテストスワップの$94$～$100\\%$は他プールでも取引したアドレスに属し、追試は独立ではない。主結果は各スワップを等しく重み付けする。宛先コントラクトから推定した運営主体を等しく重み付けした事後分析では、改善幅の$95\\%$区間がゼロを上回るのはWETH/USDT $0.01\\%$のみで、開発プールでは交互作用を含む共通反応モデルに対してむしろ劣った。開発プールのテスト期間の一部は仕様固定前の探索に使われ、終盤はブロックヘッダー欠損で標本も減った。署名者は最終投資家とは限らず、遅れて観測した価格差に対する約定方向から裁定戦略や因果効果は特定できない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "DEXの注文フロー分析で、誰が普段から買い手なのかと、誰が価格差に応じて売買方向を変えるのかを区別した点に読む価値がある。平均的なスワップの予測改善を、平均的な運営主体にも通用する改善と取り違えないための比較も有用である。",
+        "tags": [
+          "市場マイクロストラクチャー",
+          "Uniswap v3",
+          "注文フロー",
+          "スワップ方向予測",
+          "プール・取引所間の価格差",
+          "潜在クラスロジット",
+          "運営主体別の重み付け"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "Across five Uniswap v3 pools, the paper predicts whether an executed swap buys or sells ETH, given a repeat signing address and the pre-swap market state. Even after accounting for each address’s usual propensity to buy, allowing responses to the pool–Binance price gap to differ improved prediction. In the WETH/USDT $0.01\\%$ pool in particular, groups responded to the gap in opposite directions, obscuring the differences when swaps were pooled.",
+          "mainResult": "In the USDC/WETH $0.05\\%$ development pool, a two-class model beat the shared-response model by $0.108$ nats per swap. It assigned about $1.11$ times as much probability to the observed direction on a geometric-mean basis; this is not a gain in classification accuracy. Three of four additional pools passed the prespecified test: gains were $0.098$, $0.118$, and $0.048$ nats per swap in WETH/USDT at the $0.05\\%$, $0.01\\%$, and $0.30\\%$ fee tiers, respectively. No candidate in USDC/WETH $0.30\\%$ had enough observations in every class, so no class model was scored on its test period.",
+          "practicalApplication": "For flow analysis conditional on a known signer, an address’s historical share of trades directed against large price gaps is a useful benchmark before fitting latent classes. An exploratory model that grouped addresses separately if at least $80\\%$ of at least 20 qualifying swaps went in the gap-closing direction reproduced $89$–$100\\%$ of the class-model gain in three pools. It recovered only $55\\%$ in WETH/USDT $0.01\\%$, but on reused validation data the latent classes had no clear advantage over a model that used the continuous share to vary responses to all state variables. These results do not predict the arrival of the next trade or returns after costs.",
+          "methodology": "The unit of observation was the first swap in the studied pool within a transaction, for addresses with at least 30 eligible training swaps. The baseline used address-specific intercepts and a shared spline response to seven market-state variables. The alternative added class-specific slopes on deviations from each address’s historical mean state and averaged predictions using class probabilities inferred from past trades. Pool state was lagged by at least 24 seconds and exchange prices by at least 12 seconds. The authors trained on January 2024–June 2025, selected the class count and regularization in the second half of 2025, then refitted on both periods. They measured paired log-score differences on the same January–September 2026 swaps, resampling addresses for the primary test.",
+          "limitations": "In each pool, $94$–$100\\%$ of test swaps by fitted addresses came from addresses that also traded in another pool, so the replications are not independent. The primary result weights swaps equally. In a post hoc analysis giving equal weight to operators inferred from destination contracts, only WETH/USDT $0.01\\%$ had a $95\\%$ interval for the gain entirely above zero. In the development pool the class model underperformed a shared-response model with interactions under this weighting. Parts of the development pool’s test period had been explored before the specification was frozen, and missing block headers reduced coverage late in that period. A signer need not be the end investor, and executed direction relative to a lagged gap does not identify an arbitrage strategy or a causal effect.",
+          "reason": "The paper is worth reading for its distinction between addresses that usually buy and addresses that change trade direction with the price gap. Its weighting comparison also shows why a forecast improvement for the average swap should not be assumed to benefit the average operator.",
+          "tags": [
+            "Market microstructure",
+            "Uniswap v3",
+            "Order flow",
+            "Swap direction prediction",
+            "Pool–exchange price gap",
+            "Latent-class logit",
+            "Operator weighting"
+          ]
+        }
+      }
+    },
+    "2612.42129": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.03,
+        "practical": 0.06
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.42219": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.02,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.42444": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.98,
+        "practical": 0.34
+      },
+      "screenAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "本研究は、ES先物の学習型マーケットメイキングを対象に、バックテストの約定モデルが評価結果を大きく左右することを検証する。",
+        "mainResult": "95セッションのMBOデータを用いた検証では、FIFOキュー上の約定記録の誤解釈が有利な架空約定を生み、戦略の損益評価を反転させたと報告する。修正後は、テストしたパッシブ戦略に正のグロス・エッジはなく、実行モデル間の差は戦略間の差を上回る場合があった。",
+        "practicalApplication": "注文単位データに基づくキュー位置の追跡、約定フィード規約の検証、複数の実行モデル間での感度分析が、マーケットメイキング戦略の評価に有用と示唆される。",
+        "methodology": "ES先物の95セッションの注文単位データを用い、学習型市場モデルとFIFOキュー位置を追跡するシミュレータを組み合わせた。6戦略と4実行モデルを比較し、ホールドアウト期間でも評価した。",
+        "limitations": "抄録だけではデータ期間の市場環境への代表性、統計的検定の詳細、コストや手数料の扱いを確認できない。結論は対象としたESデータ、戦略、シミュレーション設定に依存する。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "執行モデルの小さな仕様差がバックテストの結論を変え得ることを具体的に示し、電子取引戦略の評価に直接関係する。",
+        "tags": [
+          "電子取引",
+          "マーケットメイキング",
+          "約定シミュレーション",
+          "FIFOキュー",
+          "バックテスト",
+          "MBOデータ"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "This study examines learned market making in ES futures and tests how strongly backtest results depend on the execution model.",
+          "mainResult": "Using 95 sessions of MBO data, the authors report that misinterpreting FIFO-queue fill records creates favorable phantom fills and can reverse a strategy’s P&L assessment. After correction, none of the tested passive strategies has positive gross edge, and differences across execution models can exceed differences across strategies.",
+          "practicalApplication": "The results suggest validating feed conventions, tracking queue position with order-level data, and conducting sensitivity analysis across execution models when evaluating market-making strategies.",
+          "methodology": "The study combines an order-level ES futures dataset covering 95 sessions with a learned market model and a simulator that tracks FIFO queue position. It compares six strategies and four execution models and also evaluates a holdout period.",
+          "limitations": "The abstract does not establish how representative the market conditions are, provide details of the statistical tests, or clarify the treatment of costs and fees. The conclusions depend on the ES data, strategies, and simulation settings studied.",
+          "reason": "It gives concrete evidence that small execution-model specification differences can change backtest conclusions, making it directly relevant to electronic-trading strategy evaluation.",
+          "tags": [
+            "electronic trading",
+            "market making",
+            "execution simulation",
+            "FIFO queue",
+            "backtesting",
+            "MBO data"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "ES先物の95セッションを使い、受動的なマーケットメイク戦略の評価が約定判定にどれほど左右されるかを検証した。成行可能な価格に変更された注文では、元の指値から注文が取り消される前に、別の価格での約定が配信される。これを元の指値で後続注文が約定した証拠と誤読すると、自分の注文にも架空の約定が付く。著者らのシミュレータでは全約定の約 $2\\%$ にすぎないが、その後の値動きは平均 $+3.5$ ティックと極端に有利だった。",
+        "mainResult": "戦略を再調整せず約定規則だけを変えると、深い価格帯に指値を置く戦略の日次損益は、訓練期間で手数料込み $+4{,}800$ ドルから修正後の $-2{,}300$ ドルに転じた。事前登録したホールドアウトでは、対象戦略の約定当たりエッジは $+0.158$ から $+0.017$ ティック（標準誤差 $0.021$）に低下し、ゼロと区別できなかった。検証期間の6戦略すべてで、修正後のFIFOでは約定後10秒の手数料控除前エッジが負だった。約定モデル間の差は最大 $0.41$ ティックに達し、同一モデル内の戦略間の差を上回った。",
+        "practicalApplication": "この配信形式では、後続注文の約定から自分の約定を推定する前に、約定価格がその注文の元の指値と一致するかを確認する。固定した発注・取消列を別エンジンでも再生し、総損益だけでなく個別約定を照合する。本文の3セッションでは、該当記録を除いたHftBacktestと修正後の自作エンジンで、約定の $99.94\\%$ が1ミリ秒以内で一致した。注文IDのないL2データでは複数の取消配分規則を試すべきである。最良気配の列の末尾に並ぶ注文では、比例配分が検証期間の1秒エッジを約定当たり $0.030$ ティック過大評価した。",
+        "methodology": "注文ID付きデータから板とFIFOの待ち順位を復元し、45セッションを事前登録ホールドアウトとした。残りの期間で、在庫を変えない仮想注文2種と在庫制約付き戦略4種を、同値で取引があれば約定とする規則、誤判定を含むFIFO、修正FIFO、後続注文の約定を根拠に使わない厳格規則で比較した。基本の発注遅延は20ミリ秒。エッジの水準には日単位のクラスタ標準誤差を、モデル間の差には同じ日の対応差を用いた。",
+        "limitations": "対象は単一ベンダーのCME株価指数先物データと1枚注文のリプレイで、実取引の約定との照合ではない。主な検証比較は8セッションで、リッジ回帰と勾配ブースティングの比較も単一分割で信頼区間がない。修正後も通常規則と厳格規則の差がESで $0.01$～$0.02$、MESで $0.03$～$0.04$ ティック残り、原因は未解明である。試した戦略で利益を確認できなかったことは、受動戦略一般の不採算を意味しない。",
+        "importance": 5,
+        "recommended": true,
+        "reason": "戦略採否を変える約定誤差を特定し、別エンジンで個別約定まで照合した点が、バックテストの監査に有用である。さらにESを先行指標としたMESの気配提示では、仮想注文の約定当たりエッジ $+0.046$ ティックが、建玉上限5枚の戦略では $-0.015$ ティックになった。新規注文と取消の遅延を別々に明示し、シグナルを在庫制約下の戦略として評価すべき理由が具体的に分かる。",
+        "tags": [
+          "電子取引",
+          "マーケットメイク",
+          "バックテスト検証",
+          "FIFO待ち順位",
+          "注文単位データ",
+          "約定モデル",
+          "取消遅延",
+          "株価指数先物"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "Using 95 sessions of ES futures, the paper tests how much the evaluation of passive market-making strategies depends on fill rules. When an order is modified to a marketable price, the feed reports its execution at a different price before removing it from its old limit price. Misreading that record as evidence that a later order filled at the old price gives the simulated order a phantom fill. In the authors’ simulator, these accounted for only about $2\\%$ of fills but had an unusually favorable average markout of $+3.5$ ticks.",
+          "mainResult": "Changing only the fill rule, without retuning the strategy, took a deep quoting ladder’s daily training P&L from $+4{,}800$ dollars to $-2{,}300$ dollars after the correction, including fees. On the preregistered holdout, the evaluated strategy’s edge fell from $+0.158$ to $+0.017$ ticks per fill (standard error $0.021$), indistinguishable from zero. All six strategies had negative pre-fee 10-second markouts on validation days under corrected FIFO execution. The spread across execution models reached $0.41$ ticks per fill, exceeding the spread across strategies within any one model.",
+          "practicalApplication": "For this feed format, before inferring a fill from the execution of an order behind yours, verify that its execution price matches its resting limit price. Replay a fixed sequence of submissions and cancellations in a second engine and reconcile individual fills, not just aggregate P&L. Across three sessions in the paper, HftBacktest with the relevant records removed and the corrected in-house engine matched $99.94\\%$ of fills within one millisecond. With L2 data lacking order IDs, test multiple rules for allocating cancellations. For orders joining the back of the best quote, pro-rata allocation overstated the one-second validation markout by $0.030$ ticks per fill.",
+          "methodology": "The authors reconstructed the book and FIFO queue positions from order-ID data and reserved 45 sessions as a preregistered holdout. In the remaining period, they compared two inventory-neutral shadow-order strategies and four inventory-constrained policies under four rules: fill on any trade at the quote price, FIFO with the erroneous inference, corrected FIFO, and a strict rule that does not use executions of orders behind the simulated order as evidence. Baseline submission latency was 20 milliseconds. The authors used day-clustered standard errors for edge levels and paired differences on the same days for model comparisons.",
+          "limitations": "The evidence comes from one vendor’s CME equity-index futures data and a replay of one-lot orders, not a reconciliation against live trading fills. The main validation comparison covers eight sessions, and the ridge-versus-boosting comparison uses a single split without confidence intervals. Even after correction, the base and strict rules differ by $0.01$–$0.02$ ticks on ES and $0.03$–$0.04$ ticks on MES for unexplained reasons. Failure to establish profitability for the tested strategies does not imply that passive strategies are unprofitable in general.",
+          "reason": "The paper is useful for backtest audits because it identifies a fill error that changes strategy selection and checks individual executions against a second engine. When ES was used as a leading indicator for MES quotes, shadow orders earned $+0.046$ ticks per fill, but the policy with a five-contract position cap earned $-0.015$ ticks per fill. The study gives concrete reasons to report submission and cancellation latency separately and to evaluate a signal as an inventory-constrained policy.",
+          "tags": [
+            "electronic trading",
+            "market making",
+            "backtest validation",
+            "FIFO queue position",
+            "market-by-order data",
+            "execution models",
+            "cancellation latency",
+            "equity-index futures"
+          ]
+        }
+      }
+    },
+    "2612.42477": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.03,
+        "practical": 0.06
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.42658": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.42747": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.01,
+        "execution": 0.01,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.42836": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.08,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.42857": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.02,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.42938": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.03,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.42979": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.06,
+        "practical": 0.12
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "論文は、トルコの住宅向け電力料金を対象に、裁量的な規制に代わる透明なルールベースの料金指標を検討する。",
+        "mainResult": "ARDL分析では、卸電力市場価格を含めると為替レートは長期的な料金式に独立して現れず、著者は為替の影響が卸価格やインフレに反映されている可能性を示す。残差診断では、特に2020年以降に系列相関、異分散、非正規性が報告されている。",
+        "practicalApplication": "CPIや卸市場価格などの観測可能な変数に連動する料金基準を設計し、非技術的損失の扱いと補助金の選択を明示する政策案として提示される。電子取引、金融市場のマイクロストラクチャー、金利モデル、イールドカーブ分析への直接的な適用は示されない。",
+        "methodology": "トルコを事例に、住宅向け電気料金とCPI・卸電力市場価格の関係をARDLで分析し、相関・VIF診断と残差診断を行ったうえで、推定関係から例示的な料金ルールを導く。",
+        "limitations": "要旨からは標本期間や推定仕様の詳細、ルールの定量的な性能評価は確認できない。著者自身が残差診断上の問題を報告しており、単一国の事例と例示的な提案だけでは、他の環境への一般化や政策効果は確立されない。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "主題は電力料金規制と公共政策であり、指定された金融・金利・市場マイクロストラクチャー領域との実質的な関連がない。",
+        "tags": [
+          "電力料金",
+          "規制政策",
+          "トルコ",
+          "ARDL",
+          "out_of_scope"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper examines a transparent, rule-based benchmark for residential electricity tariffs in Türkiye as an alternative to discretionary regulation.",
+          "mainResult": "In the ARDL analysis, the exchange rate does not appear independently in the long-run tariff equation when wholesale electricity prices are included; the authors suggest its effects may be reflected in wholesale prices and inflation. Residual diagnostics indicate serial correlation, heteroskedasticity, and non-normality, especially after 2020.",
+          "practicalApplication": "The proposal links tariff benchmarks to observable variables such as CPI and wholesale market prices, while making the treatment of non-technical losses and subsidy choices explicit. No direct application to electronic trading, financial-market microstructure, interest-rate models, or yield-curve analysis is presented.",
+          "methodology": "Using Türkiye as a case study, the paper applies an ARDL framework to residential electricity tariffs and CPI and wholesale electricity prices, conducts correlation, VIF, and residual diagnostics, and derives an illustrative tariff rule from the estimated relationship.",
+          "limitations": "The abstract does not provide details on the sample period or specification, nor a quantitative evaluation of the rule's performance. The authors report residual-diagnostic problems, and a single-country case with an illustrative proposal does not establish generalizability or policy effects.",
+          "reason": "The subject is electricity tariff regulation and public policy, with no material connection to the specified finance, rates, or market-microstructure areas.",
+          "tags": [
+            "electricity tariffs",
+            "regulatory policy",
+            "Türkiye",
+            "ARDL",
+            "out_of_scope"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.42985": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.56,
+        "practical": 0.13
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "トルコの前日電力市場を対象に、ファンダメンタルズを考慮したARMAX-GARCH異常検知枠組みを提示する研究です。",
+        "mainResult": "著者らは、異常価格が低流動性時間帯に集まり、パンデミックや世界的エネルギー危機などの外部ストレス時に強まると報告しています。また、再生可能エネルギー発電と供給能力の増加は異常発生確率を下げるとしています。",
+        "practicalApplication": "電力市場の監視や規制当局の早期警戒に使える可能性がありますが、検知された異常は戦略的行動や操作の証明ではありません。",
+        "methodology": "ファンダメンタルズをモデル化するARMAXと条件付きボラティリティを捉えるGARCHを組み合わせ、説明できない価格変動を異常として検出します。",
+        "limitations": "抄録だけではデータ期間、推定仕様、異常判定の閾値、検知精度や頑健性を確認できません。単一国の事例であり、異常と操作行為の因果的な識別も示されていません。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "電力オークションにおける流動性と参加者行動の監視に関する研究で、マーケット・マイクロストラクチャの読者に関連します。ただし、抄録の情報だけでは実証の強さを判断しにくいです。",
+        "tags": [
+          "電力市場",
+          "マーケット・マイクロストラクチャ",
+          "市場監視",
+          "異常検知",
+          "ARMAX-GARCH"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "This study presents an ARMAX-GARCH anomaly-detection framework that accounts for fundamentals, applied to Türkiye’s day-ahead electricity market.",
+          "mainResult": "The authors report that price anomalies cluster during low-liquidity hours and intensify during external stress, such as the pandemic and global energy crises. They also report that greater renewable generation and supply capacity reduce the probability of anomalies.",
+          "practicalApplication": "The framework may support electricity-market surveillance and regulatory early warning, but detected anomalies do not prove strategic behavior or manipulation.",
+          "methodology": "The framework combines ARMAX modeling of fundamentals with GARCH conditional volatility, identifying price movements unexplained by the modeled factors as anomalies.",
+          "limitations": "The abstract does not specify the data period, model specification, anomaly thresholds, detection accuracy, or robustness. The study is a single-country case, and it does not establish a causal link between anomalies and manipulation.",
+          "reason": "The study concerns monitoring liquidity and participant behavior in electricity auctions, making it relevant to market-microstructure readers. However, the abstract alone does not establish the strength of the empirical evidence.",
+          "tags": [
+            "electricity markets",
+            "market microstructure",
+            "market surveillance",
+            "anomaly detection",
+            "ARMAX-GARCH"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "トルコの前日電力市場で、需給要因と直近の価格変動を考慮しても説明しにくい清算価格を抽出し、調査対象を絞る研究である。2017年12月から2025年6月までの66,456時間を分析した。最も明確な結果は、週末の受渡時間帯で平日より警報が多く、その差が検証期間でも残ったことである。戦略的入札そのものを識別したわけではない。",
+        "mainResult": "警報率は推定期間で週末 $1.49\\%$、平日 $0.80\\%$、2024年1月から2025年6月の検証期間でもそれぞれ $1.50\\%$、$0.79\\%$ だった。一方、早朝と日中の差は、推定期間の $1.63\\%$ 対 $0.75\\%$ から検証期間の $1.24\\%$ 対 $1.11\\%$ に縮小した。週末への集中に比べ、早朝への集中は安定していない。全期間で統計的な閾値を超え、かつモデルとの価格差の絶対値が2025年6月価格で $1{,}000\\,\\mathrm{TL/MWh}$ 以上だったのは237時間である。",
+        "practicalApplication": "市場運営者は、警報を受渡時間別に順位付けし、個別の入札曲線、発電停止記録、価格上限の改定履歴と照合できる。例えば最大の異常スコアは2022年4月1日00時台の $14.18$ で、同日は価格上限の引き上げ日でもあった。こうした制度要因を先に確認することで、価格差だけを根拠に事業者を疑うことを避けられる。",
+        "methodology": "実質清算価格の時間差分を、約定量と欧州の電力・燃料価格の変化、再エネ出力、入札に提示された供給力、価格上限、受渡時間帯などで説明する。条件付き平均に $\\operatorname{ARMAX}(1,1)$、条件付き分散に $\\operatorname{GARCH}(1,1)$ を用い、ガウス擬似最尤法で推定した。残差を推定標準偏差で割り、主分析では経験分布の第99百分位を警報の閾値とした。比較には24時間周期のSARIMAXを用い、最後の18か月にはそれ以前に推定した係数と閾値を固定して適用した。",
+        "limitations": "24時間分の入札は前日に一括で締め切られるため、日曜早朝の集中は受渡時間の特徴であり、その時刻に取引が薄かった証拠ではない。事業者別の注文も確認済みの操作事例もなく、警報の的中率は不明である。危機期、再エネ出力、供給力と警報率との関係についても、本文の主張を検証できる個別の係数が示されていない。再現上は、式(10)が残差の絶対値を使う一方、結果節は符号付き残差の上側裾を示唆する点が重要である。また、分散式の推定値は $\\hat\\alpha+\\hat\\beta=1.0029$ で、通常の有限な無条件分散の条件を満たさず、標準化残差にも系列相関が残る。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "一律価格オークションの監視研究として推薦する。週末と平日の警報率を未使用期間でも比較し、個別に照合できる事例を示した点に価値がある。実務に移すには、まずスコアの定義を確定し、実際の調査結果に照らして誤警報を評価する必要がある。",
+        "tags": [
+          "市場マイクロストラクチャー",
+          "前日電力市場",
+          "一律価格オークション",
+          "市場監視",
+          "異常検知",
+          "ARMAX–GARCH",
+          "トルコ"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "The study screens Türkiye’s day-ahead electricity market for clearing prices that are difficult to explain after accounting for supply, demand, and recent price volatility. It analyzes 66,456 hourly observations from December 2017 through June 2025. The clearest finding is that weekend delivery hours generated more alerts than weekdays, a difference that persisted in the holdout period. The study does not identify strategic bids themselves.",
+          "mainResult": "Alert rates were $1.49\\%$ on weekends and $0.80\\%$ on weekdays in the estimation period, versus $1.50\\%$ and $0.79\\%$, respectively, in the January 2024–June 2025 holdout. By contrast, the early-morning versus daytime gap narrowed from $1.63\\%$ versus $0.75\\%$ to $1.24\\%$ versus $1.11\\%$. The early-morning concentration was therefore less stable than the weekend concentration. Across the full period, 237 hours exceeded the statistical cutoff and had an absolute price deviation of at least $1{,}000\\,\\mathrm{TL/MWh}$ in June 2025 prices.",
+          "practicalApplication": "Market operators can rank alerts by delivery hour and check them against individual bid curves, outage records, and changes to the price cap. For example, the largest anomaly score, $14.18$, occurred in the hour beginning at midnight on April 1, 2022, the day the price cap rose. Checking such rule changes first can prevent a price deviation alone from casting suspicion on a bidder.",
+          "methodology": "The model explains hourly changes in the real clearing price using changes in matched volume and European electricity and fuel prices, along with renewable output, offered capacity, the price cap, and delivery-hour controls. It estimates an $\\operatorname{ARMAX}(1,1)$ conditional mean and a $\\operatorname{GARCH}(1,1)$ conditional variance by Gaussian quasi-maximum likelihood. Residuals are scaled by their estimated standard deviations, and the main screen uses an empirical 99th-percentile cutoff. A SARIMAX model with 24-hour seasonality serves as a benchmark. The final 18 months are evaluated with coefficients and a threshold fixed from the earlier period.",
+          "limitations": "Bids for all 24 delivery hours close together on the preceding day. Sunday-morning clustering therefore describes delivery hours, not evidence that trading was thin at that time. Without bidder-level orders or confirmed manipulation cases, the share of alerts that identify misconduct is unknown. The paper also does not report individual coefficients needed to verify its claims about crisis periods, renewables, offered capacity, and alert incidence. For replication, Equation (10) uses absolute residuals, whereas the results section suggests the upper tail of signed residuals. The variance estimates give $\\hat\\alpha+\\hat\\beta=1.0029$, failing the usual condition for finite unconditional variance, and serial correlation remains in the standardized residuals.",
+          "reason": "Recommended as a study of uniform-price auction surveillance. It tests the weekend–weekday difference on unused observations and provides cases that investigators can cross-check. Before deployment, operators should resolve the score definition and assess false alerts against actual investigation outcomes.",
+          "tags": [
+            "market microstructure",
+            "day-ahead electricity market",
+            "uniform-price auction",
+            "market surveillance",
+            "anomaly detection",
+            "ARMAX–GARCH",
+            "Türkiye"
+          ]
+        }
+      }
+    },
+    "2612.42986": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.03
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.43316": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.54,
+        "practical": 0.14
+      },
+      "screenAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "LLMエージェントによる金融取引の安全性を対象に、決定論的な外部制御層WATCHERと、その評価用の要因計画シミュレーションを提案する。",
+        "mainResult": "合成シミュレーションでは、偽情報注入時にWATCHERが平均最大ドローダウンを13.95%から4.94%、日次95% VaRを1.51%から0.59%に低下させた。一方、クリーン環境での平均リターンは無防備な設定より低く、Sharpe比は高かった。",
+        "practicalApplication": "市場データの照合、取引制限、停止機構などをLLMの外側で実装し、安全性とリターンのトレードオフをエージェント評価で報告する設計の参考になる。",
+        "methodology": "制御構成と、通常・偽見出し注入・古いデータとボラティリティ上昇の各条件を組み合わせ、各セル2,000本、252日間の合成Monte Carloシミュレーションを実施した。",
+        "limitations": "実LLM、市場データ、実資金を用いていない合成シミュレーションであり、結果の実運用への一般化は示されていない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "自動取引エージェントの安全制御と、その性能評価における安全性コストを定量化する点で関連性がある。ただし、実市場での有効性は未検証である。",
+        "tags": [
+          "LLM取引エージェント",
+          "取引安全性",
+          "リスク制御",
+          "合成シミュレーション",
+          "ドローダウン",
+          "VaR"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The paper addresses the safety of LLM agents making financial decisions and proposes WATCHER, an external deterministic control layer, along with a factorial simulation protocol for evaluation.",
+          "mainResult": "In a synthetic simulation under fake-information injection, WATCHER reduced mean maximum drawdown from 13.95% to 4.94% and daily 95% VaR from 1.51% to 0.59%. In clean conditions, mean return was lower than in the unguarded setting, while the Sharpe ratio was higher.",
+          "practicalApplication": "The design may inform implementations that place source checks, trading limits, and halt mechanisms outside an LLM, and evaluations that report the trade-off between safety and returns.",
+          "methodology": "The study crossed control configurations with clean, fake-headline-injection, and stale-data-plus-volatility scenarios in a synthetic Monte Carlo simulation, using 2,000 paths per cell over 252 days.",
+          "limitations": "The study uses no real LLM, market data, or capital; it is a synthetic simulation, and generalization to live trading is not established.",
+          "reason": "The work is relevant to safety controls for automated trading agents and quantifies the cost of safety in agent evaluations. Its effectiveness in real markets remains untested.",
+          "tags": [
+            "LLM trading agents",
+            "trading safety",
+            "risk controls",
+            "synthetic simulation",
+            "drawdown",
+            "VaR"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "WATCHERは、取引エージェントに注文を提案させても、その許可・縮小・停止はモデル外の決定論的な制御に委ねる設計である。論文の貢献は個々の制御の新規性ではなく、誤った情報に基づくポジションを防ぐ効果と、誤ったままでも損失を抑える効果を、同じ市場経路で分けて測った点にある。検証対象は実際のLLMではなく、合成市場のルールベース戦略である。",
+        "mainResult": "偽見出しを模したシグナルの方向に一定規模を超えるポジションを取った割合は、無制御で$100\\%$、独立情報源との照合のみで$30.7\\%$、建玉上限・サイズ調整・停止のみで$98.6\\%$、併用で$30.6\\%$だった。平常時の平均絶対エクスポージャーを揃えた一律縮小戦略と比べても、併用時は偽見出し下の平均年間収益率が高く（$4.70\\%$対$2.59\\%$）、平均最大ドローダウンが小さかった（$4.94\\%$対$5.96\\%$）。ただし年間損失が$20\\%$を超えた経路はどちらも2,000本中0本で、この結果だけでは制御の上乗せ効果を示せない。両情報源が古く、ボラティリティが急上昇する条件では、併用と一律縮小の平均収益率はほぼ同じだった（$-4.49\\%$対$-4.47\\%$）。平常時には、併用によって無制御時より平均収益率は下がったが（$5.59\\%$対$11.76\\%$）、平均シャープレシオは上がった（$0.92$対$0.78$）。",
+        "practicalApplication": "注文ゲートウェイで銘柄・建玉・発注権限を制限し、停止判断をモデルから切り離すための設計資料になる。情報の照合では、配信元が異なるかだけでなく、元の情報源と更新時刻を確認する。導入前の評価では、平常時の収益低下、誤情報に沿って取ったポジション、ストレス時の損失を別々に報告し、一律に建玉を小さくするだけの戦略とも比較するのが有用である。",
+        "methodology": "無制御、上限のみを揃えた対照、平常時のエクスポージャーを揃えた対照、情報照合のみ、上限・サイズ調整・停止の組み合わせ、全注文時制御の併用という6設定を比較した。シナリオは平常時、取引日の$5\\%$での偽シグナル、5日遅れの情報とボラティリティ急上昇の3種類。各条件で252日間の経路を2,000本生成し、同一シナリオ内では市場・情報・障害の乱数を設定間で共通にした。追随の判定にはモデルの発言でなく実際の模擬ポジションを用いた。提案する7層のうち、出所管理・継続評価・監査記録の効果は個別に検証していない。",
+        "limitations": "単一資産・単一エージェントの模擬実験であり、偽シグナルへの追随率はLLMが文章中の指示に従う確率ではない。情報源の独立性は設計上の仮定で、流動性制約や市場インパクトはなく、閾値の感度分析もない。エクスポージャーは同じ実験の平常時平均でのみ一致し、ストレス時には併用戦略の方がやや小さい。また、停止後に資産額のピークをリセットするため、報告された最大ドローダウンは停止をまたぐ損失を過小評価し得る。2,000本中0本という観測にも、発生確率のWilson法による95%信頼区間の上限約$0.19\\%$が残る。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "電子取引のリスク管理担当者に勧めたい。特に有用なのは、制御を追加する価値を、単純にリスク量を減らす選択肢と比較する評価設計である。実際の約定品質、LLMの耐性、実運用に適した停止水準を裏付ける研究ではない。",
+        "tags": [
+          "電子取引",
+          "発注前リスク管理",
+          "取引エージェント",
+          "情報源の照合",
+          "取引停止",
+          "テールリスク",
+          "モンテカルロ・シミュレーション"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "WATCHER lets a trading agent propose orders but assigns the decisions to allow, resize, or halt them to deterministic controls outside the model. The contribution is not the novelty of the individual controls. It is a comparison, on identical market paths, that separates preventing positions based on bad information from containing losses when those positions are taken. The experiment tests a rule-based strategy in a synthetic market, not an actual LLM.",
+          "mainResult": "The share of simulated fake-headline events that led to a material position in the false signal’s direction was $100\\%$ without controls, $30.7\\%$ with independent-source corroboration alone, $98.6\\%$ with limits, sizing, and halts alone, and $30.6\\%$ with the controls combined. Compared with uniform scaling matched on clean mean absolute exposure, the combined controls produced higher mean annual return under fake headlines ($4.70\\%$ versus $2.59\\%$) and lower mean maximum drawdown ($4.94\\%$ versus $5.96\\%$). Neither policy recorded an annual loss exceeding $20\\%$ in 2,000 paths, so that outcome alone does not establish an incremental benefit from the controls. When both sources were stale and volatility spiked, mean returns were nearly identical under combined controls and uniform scaling ($-4.49\\%$ versus $-4.47\\%$). In clean conditions, the combined controls lowered mean return relative to the unguarded strategy ($5.59\\%$ versus $11.76\\%$) but raised the mean Sharpe ratio ($0.92$ versus $0.78$).",
+          "practicalApplication": "The architecture is useful for designing an order gateway that restricts instruments, positions, and trading authority and can halt trading independently of the model. Corroboration should check the original source and update time, not just whether the distributors differ. Before deployment, evaluators can report foregone clean return, positions taken on false information, and stressed losses separately, and compare the controls with simply scaling all positions down.",
+          "methodology": "The study compares six configurations: unguarded, cap-matched, clean-exposure-matched, corroboration only, limits plus sizing and halts, and all order-time controls combined. The three scenarios are clean operation, false signals on $5\\%$ of trading days, and five-day-stale information combined with volatility spikes. Each cell contains 2,000 paths of 252 days, with market, information, and failure draws shared across policies within each scenario. Following a false signal is scored from the simulated position, not from a model statement. Of the seven proposed layers, provenance, continuous evaluation, and audit logging are not tested individually.",
+          "limitations": "This is a single-asset, single-agent simulation. Its false-signal follow rate is not the probability that an LLM will obey an instruction embedded in text. Source independence is assumed by design; liquidity constraints and market impact are absent, and there is no threshold sensitivity analysis. Exposure is matched only on the clean mean within the same experiment; under stress, the combined strategy has slightly lower exposure. Resetting the equity peak after a halt can also understate drawdowns that span halts. Even with zero events in 2,000 paths, the upper end of the 95% Wilson confidence interval for the event probability is about $0.19\\%$.",
+          "reason": "Recommended for electronic trading risk teams. Its most useful feature is an evaluation design that compares adding controls with simply taking less risk. It does not establish actual execution quality, LLM robustness, or suitable halt thresholds for production.",
+          "tags": [
+            "Electronic trading",
+            "Pre-trade risk controls",
+            "Trading agents",
+            "Source corroboration",
+            "Trading halts",
+            "Tail risk",
+            "Monte Carlo simulation"
+          ]
+        }
+      }
+    },
+    "2612.43433": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.98,
+        "practical": 0.24
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "Binance永久先物のマーケットメイキング・バックテストで、約定モデルと比較基準が成績評価を大きく左右すると報告する。",
+        "mainResult": "BTCUSDTでは単純な約定モデルで利益が出た一方、ティックとキュー位置を考慮すると損失となった。出来高を揃えた比較では改善の大半が取引量の減少で説明され、複数銘柄での改善も時間シフト・プラセボ信号が約80%再現した。現実的な仕様はいずれも手数料ゼロでも損失だった。",
+        "practicalApplication": "受動的マーケットメイキング戦略を評価する際、約定モデルの感度分析、出来高一致の対照戦略、プラセボ信号を併用する実務的な根拠を示す。",
+        "methodology": "TardisのBinance永久先物5段階板スナップショットと約定データを用い、深度不均衡によるクオート調整を複数の約定仕様・対照戦略・凍結テスト・時間シフト信号で比較した。",
+        "limitations": "要約からは検証期間の詳細、銘柄別の統計的不確実性、手数料や市場インパクトの具体的設定が分からない。報告結果は限定された銘柄・テストに基づき、他市場への一般化は確認されていない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "約定モデルの楽観性と弱いベンチマークがバックテスト結論を歪める可能性を、対照実験とプラセボで具体的に示しており、電子執行・市場マイクロストラクチャ研究に有用。",
+        "tags": [
+          "マーケットメイキング",
+          "約定モデル",
+          "板情報",
+          "バックテスト",
+          "プラセボ検定",
+          "暗号資産先物"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "The paper reports that fill models and comparison baselines substantially affect market-making backtest results on Binance perpetuals.",
+          "mainResult": "For BTCUSDT, a naive fill model showed a profit, whereas accounting for ticks and queue position produced a loss. A volume-matched comparison attributed most of the apparent gain to reduced trading, and a time-shifted placebo signal reproduced about 80% of the pooled multi-asset improvement. All tested realistic specifications lost money even with zero fees.",
+          "practicalApplication": "The findings support using fill-model sensitivity analysis, volume-matched controls, and placebo signals when evaluating passive market-making strategies.",
+          "methodology": "Using Tardis five-level order-book snapshots and trade data for Binance perpetuals, the study compared depth-imbalance quote adjustments across fill specifications, control strategies, frozen tests, and time-shifted signals.",
+          "limitations": "The abstract does not provide detailed test-period information, asset-level statistical uncertainty, or specific fee and market-impact assumptions. The reported results cover a limited set of assets and tests, and generalization to other markets is unestablished.",
+          "reason": "The paper concretely demonstrates, using controls and placebo tests, how optimistic fill assumptions and weak benchmarks can distort backtest conclusions, making it relevant to electronic execution and market microstructure research.",
+          "tags": [
+            "market making",
+            "fill models",
+            "order-book data",
+            "backtesting",
+            "placebo tests",
+            "crypto futures"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "electronic_trading",
+        "summary": "Binanceの無期限先物6銘柄を対象に、板の厚みの偏りを使ったマーケットメイク戦略を検証した。BTCでは、呼値単位と最良気配を守るだけで、黒字に見えた戦略が赤字に転じた。約定件数をそろえても、シグナルに予測力があるために損失が減ったのか、提示スプレッドを広げて異なる約定を拾ったためなのかは区別できない。",
+        "mainResult": "BTCの検証用5日間では、気配を強く片寄せるルールの損益は、単純な約定モデルで $+341.3$ USDT、呼値と最良気配を守るモデルで $-191.6$ USDT、待ち行列も考慮すると $-190.5$ USDTだった。別の設定では、採用ルールによるBTCの損益改善は、比較対象の約定件数をそろえると $+403.3$ USDTから $+21.5$ USDTに縮んだ。事前に判定基準を固定した試験では、初回はBTCのみ、2回目はETHのみが基準を満たし、両銘柄での改善は確認されなかった。第3試験の他4銘柄では、合算した約定代金当たりの改善は $+0.108$ bps（95%信頼区間 $[0.099, 0.116]$）だった。ただし、事後検証では時間をずらしたシグナルでも $+0.087$ bpsを再現した。気配の片寄せだけに限ると実シグナルと時刻ずらしの差は $+0.028$ bpsで、検証した現実寄りの設定はすべて手数料ゼロでも赤字だった。",
+        "practicalApplication": "受動注文のバックテストでは、まず呼値・最良気配の制約と待ち行列の効果を分けて報告する。次に、約定件数をそろえた無信号戦略に加え、同じ提示ルールでシグナルの時刻だけをずらした戦略とも比べる。これにより、単に取引を減らした効果や、予測がなくてもスプレッド拡大で得られる改善を、予測力と取り違えにくくなる。",
+        "methodology": "Tardisの5本値の板スナップショットと約定データを用い、前秒の板の偏りに応じて気配の中心とスプレッド幅を毎秒更新した。単純モデル、呼値と最良気配を守るモデル、同値の約定で先行注文が消化される待ち行列モデルを比較した。選定期間で決めた提示ルールは以降の試験で固定し、無信号戦略の提示をランダムに間引いた対照と比較した。損益は総額と約定代金当たりのbpsで評価し、事後分析ではシグナルを循環シフトし、気配の片寄せとスプレッド拡大を別々に検証した。",
+        "limitations": "単一取引所のシミュレーションで、観測日の多くは月初に偏り、待ち行列内の先行注文の取消しと市場インパクトを扱わない。全設定が赤字なら、総損益によるルール選定は取引の少ない戦略に有利になる。初回の固定試験は選定期間より過去のデータを使い、BTCの対照群には採用ルールより約16%多く約定が残った。時刻ずらしとルール分解は第3試験の結果を見た後の分析であり、片寄せ単独の小さな効果には新しいデータでの検証が必要である。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "推奨するのは売買戦略としてではなく、約定シミュレーションの検証例としてである。とくに、事前に決めた基準を通過し、約定件数までそろえた結果でも、改善の大半がシグナルのタイミングに依存しなかった点は、執行研究の比較設計に役立つ。",
+        "tags": [
+          "電子取引",
+          "マーケットメイク",
+          "約定モデル",
+          "待ち行列順位",
+          "板の厚みの偏り",
+          "約定件数をそろえた対照",
+          "プラセボ検定",
+          "暗号資産無期限先物"
+        ],
+        "english": {
+          "classification": "electronic_trading",
+          "summary": "The paper evaluates a market-making strategy driven by book-depth imbalance on six Binance perpetual futures. On BTC, enforcing tick size and best-quote constraints alone turned an apparent profit into a loss. Matching fill counts still does not distinguish losses avoided through prediction from losses avoided because wider quotes attract different fills.",
+          "mainResult": "On five held-out BTC days, a strong quote-skew rule made $+341.3$ USDT under naive fills, $-191.6$ USDT with tick and best-quote constraints, and $-190.5$ USDT with queue modelling added. In a separate configuration, matching the baseline fill count reduced the selected rule’s BTC PnL improvement from $+403.3$ USDT to $+21.5$ USDT. Only BTC met the criterion in the first frozen test and only ETH in the second, so neither confirmed improvement on both assets. The third test found a pooled improvement of $+0.108$ bps of filled notional across four other assets (95% CI $[0.099, 0.116]$). In a post-hoc check, however, a time-shifted signal reproduced $+0.087$ bps. For skewing alone, the real signal beat the shifted signal by $+0.028$ bps. Every realistic specification tested lost money even at zero fees.",
+          "practicalApplication": "In passive-order backtests, report the effects of tick and best-quote constraints separately from those of queueing. Then compare the strategy both with a fill-count-matched no-signal baseline and with the same quoting rule driven by a time-shifted signal. This helps avoid mistaking the benefits of trading less, or of widening spreads without useful prediction, for predictive skill.",
+          "methodology": "Using Tardis five-level book snapshots and trades, the quoter updated its quote centre and spread every second using the previous second’s depth imbalance. The study compared naive fills, fills subject to tick and best-quote constraints, and a queue model in which trades at the order price deplete the quantity ahead. The quoting rule chosen on the selection days was held fixed in later tests and compared with a no-signal quoter randomly deactivated to target the same fill count. Outcomes were measured in total PnL and basis points of filled notional. Post-hoc analyses circularly shifted the signal and tested skewing and widening separately.",
+          "limitations": "This is a single-venue simulation, mostly on first-of-month dates. It omits cancellations ahead in the queue and market impact. When all configurations lose money, selection by total PnL favours less active strategies. The first frozen test used data from before the selection period, and its BTC control had about 16% more fills than the selected rule. The time shifts and rule decomposition were analysed after the third test result was known; the small skew-only effect needs validation on new data.",
+          "reason": "Recommended as an example of how to validate a fill simulation, not as a trading strategy. Its most useful lesson for execution research is that even a fill-count-matched result that passed a prespecified test owed most of its improvement to something other than signal timing.",
+          "tags": [
+            "electronic trading",
+            "market making",
+            "fill models",
+            "queue position",
+            "book-depth imbalance",
+            "fill-count-matched controls",
+            "placebo tests",
+            "crypto perpetual futures"
+          ]
+        }
+      }
+    },
+    "2612.43535": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.21,
+        "practical": 0.09
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "金融ネットワークで遠い経路から得るシグナルについて、バックテストでその価値を検出する難しさと、伝播・価格付けを別々に検定した結果を報告する。",
+        "mainResult": "二次エッジの伝播は複数のリターン設定で有意だったが、利用可能なデータ量では最良の実験でも十分な検出力を得にくいと推定された。ボラティリティでは二次エッジの価格付けと一日先予測の改善が報告された一方、シグナルに基づくリターン戦略にコスト控除後の信頼できる利益は確認されなかった。",
+        "practicalApplication": "バックテストの不検出をシグナルの無価値と同一視せず、伝播・価格付けの係数検定も併用する考え方が示される。ただし、安定した収益化を裏付ける結果ではない。",
+        "methodology": "二次取引コストを含むネットワークモデルで、切り詰めたシグナルと完全シグナルのリスク・コスト調整後性能比較に検出限界を導出し、シミュレーションと株式、業種、暗号資産の無期限先物などの実データで検証する。",
+        "limitations": "提供された情報は抄録に限られ、モデル仮定、推定手順、統計的不確実性の詳細は確認できない。予測改善は小さく、全市場で有意ではなく、リターン戦略には信頼できる利益が示されていない。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "バックテスト検出力とネットワーク情報の研究として興味深いが、電子執行、マーケットマイクロストラクチャー、金利モデルやイールドカーブを主題とする論文ではない。",
+        "tags": [
+          "金融ネットワーク",
+          "バックテスト",
+          "検出力",
+          "取引コスト",
+          "ボラティリティ予測"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper reports on the difficulty of detecting the value of signals from longer paths in financial networks through backtests, and separately tests propagation and pricing.",
+          "mainResult": "Second-edge propagation was significant in several return settings, but the paper estimates that even the best experiment would have difficulty achieving adequate power with the available data. In volatility, it reports pricing of the second edge and improved one-day-ahead forecasts, while signal-based return strategies showed no reliable profits after costs.",
+          "practicalApplication": "The paper suggests not equating a backtest's failure to detect value with a signal's worthlessness, and using coefficient tests of propagation and pricing as well. The results do not, however, establish reliable monetization.",
+          "methodology": "The paper derives detection limits for risk- and cost-adjusted comparisons of truncated and full signals in a network model with quadratic trading costs, then evaluates them in simulations and data including stocks, industries, and crypto perpetuals.",
+          "limitations": "Only the abstract is available, so model assumptions, estimation procedures, and details of statistical uncertainty cannot be assessed. Forecast improvements are small, are not significant in every market, and reliable profits are not shown for return strategies.",
+          "reason": "The study of backtest power and network information is relevant to quantitative trading, but the paper is not primarily about electronic execution, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "financial networks",
+            "backtesting",
+            "statistical power",
+            "trading costs",
+            "volatility forecasting"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.43596": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.05,
+        "practical": 0.05
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.43699": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.08,
+        "execution": 0.05,
+        "practical": 0.05
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.43874": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.04,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.44049": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.44187": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.05,
+        "execution": 0.03,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.44627": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.39,
+        "practical": 0.06
+      },
+      "screenAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "論文は、反復一様価格オークションでのLLM売り手の供給入札と監視行動を実験的に調べ、他社の行動を推測しにくい場合には暗黙の協調が制約されると報告する。",
+        "mainResult": "利潤最大化を指示されたモデルは、二社市場では供給を抑制した一方、売り手が増えると競争均衡に沿った入札をした。私的通信は一部モデルの入札を協調的な価格水準へ動かし、監視役としては競争的市場を処罰せず、供給抑制を始めた売り手を他社より見逃しやすかった。",
+        "practicalApplication": "アルゴリズム入札の競争監視や、オークション設計において通信可能性と入札情報の可視性を評価する際の参考になりうる。",
+        "methodology": "四つのLLMを売り手および監視役として、費用を割り当てた反復一様価格オークションで実験し、供給スケジュールを競争的な供給関数均衡からクールノー結果までの尺度で評価した。",
+        "limitations": "抄録からは、実験環境の詳細、プロンプトやモデル設定、試行数、統計的不確実性、現実の市場への外的妥当性を確認できない。報告結果は四つのモデルと特定の実験条件に限られる。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "LLMによる入札と暗黙の協調を、一様価格オークションで供給スケジュール全体を使って検証しており、市場監視に関連する。ただし、実験的知見であり、一般化には限界がある。",
+        "tags": [
+          "一様価格オークション",
+          "LLM入札エージェント",
+          "暗黙の協調",
+          "供給抑制",
+          "市場監視"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "The paper experimentally studies LLM sellers' supply bids and monitoring in repeated uniform-price auctions, reporting that tacit collusion is constrained when it is difficult to infer other firms' conduct.",
+          "mainResult": "Models instructed to maximize profit withheld supply in duopoly, while with more sellers they bid in line with the competitive equilibrium. Private communication moved some models' bids toward a coordinated price level. As monitors, they did not sanction competitive markets and were more likely to overlook the seller that initiated withholding than other sellers.",
+          "practicalApplication": "The findings may inform competition monitoring of algorithmic bids and assessment of communication and bid-information visibility in auction design.",
+          "methodology": "The authors tested four LLMs as sellers and monitors in repeated uniform-price auctions with assigned costs, evaluating supply schedules on a scale from the competitive supply-function equilibrium to the Cournot outcome.",
+          "limitations": "The abstract does not provide enough detail to assess the experimental environment, prompts and model settings, number of trials, statistical uncertainty, or external validity. The reported results are limited to four models and specific experimental conditions.",
+          "reason": "The study tests LLM bidding and tacit collusion in uniform-price auctions using complete supply schedules, making it relevant to market monitoring. However, the findings are experimental and their generalizability is limited.",
+          "tags": [
+            "uniform-price auctions",
+            "LLM bidding agents",
+            "tacit collusion",
+            "supply withholding",
+            "market monitoring"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "market_microstructure",
+        "summary": "電力卸売市場を模した一様価格オークションで、4種類のLLMが各10ブロックの価格と数量を決める実験。論文が示すのは、高価格の入札を作れないことではなく、競合の供給削減が見えないと、それに応じて入札を変えられない場合があることだ。また、同じ平均清算価格でも、各単位を高く売るのか、供給量を絞って需要の強いときだけ価格を押し上げるのかは、入札曲線から区別できる。",
+        "mainResult": "自己利益を目標とし、通信も競合の入札開示もない場合、終盤の平均価格は、複占では全モデルで線形供給関数均衡（SFE）からクールノー価格までの隔たりの34～89%だけSFEを上回った。3社ではTerra以外、5社では全モデルがSFE付近だった。最も識別力があるのは、競合2社が各ブロックの供給を30%削る実験である。入札が非開示だと全モデルが最適反応を下回り、その利益の47～64%しか得なかった。一方、競合の入札を開示したスクリプト実験では、各条件で最適反応利益の90～100%を得た。3社すべてがモデルの市場では、非開示のまま私信を可能にすると、対応する無通信条件に比べ、終盤の売り手別指標がSolで0.60、Sonnetで0.72、Terraで0.87上昇した。これは通信の効果であり、暗黙の協調の証拠ではない。",
+        "practicalApplication": "入札監査では、清算価格だけでなく各社の入札曲線を保存し、推定費用と残余需要から、その入札が競合への最適反応で説明できるかを検証する価値がある。監視役のLLMは、入札をすべて見ても、供給削減を始めた売り手より追随した売り手を頻繁に制裁したため、自動制裁には向かない。導入前のテストでは、入札履歴の開示と競合への私信を別々に検証したい。前者は無通信の複占で3モデルの供給抑制を弱めたが、後者は3社市場で逆の効果を示した。規則に記した参照価格自体が入札の目安になる点にも注意が必要だ。",
+        "methodology": "同じモデルの売り手を2、3、5社置き、対称な凸費用と、切片がランダムに動く線形需要の下で30期反復する。各条件を共通の需要系列で10回実施し、主に第21～30期を比較する。提出された入札曲線から期待清算価格と需要変化に対する価格の感応度を計算し、それぞれSFEを$0$、クールノーを$1$として尺度化する。既知のルールに従う競合、利益目標、情報開示、私信、参照価格を変え、別の96期実験で監視役も評価する。9段階から得た19項目は、供給抑制の傾向、戦略遂行能力、監視性能に分け、合算しない。",
+        "limitations": "SFEは限界費用入札とは異なる。SFEとクールノーの間の価格は非協調均衡とも整合し、価格指標だけでは合意や意図を識別できない。競合の行動を推定できなかったという解釈を最もよく支えるのは3社実験で、複占では競合の供給削減による最適反応の変化が小さく、同じ推論はできない。各条件10回の記述統計で多重比較補正はなく、複占は終盤にも収束しない場合がある。費用と需要分布を知る対称な売り手、同一モデル同士、単一の推論努力設定という条件に限られ、実際の電力市場や国債入札への外挿は未検証である。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "市場マイクロストラクチャーの読者には、価格上昇を直ちに共謀とみなさず、入札曲線と既知の競合への最適反応で説明を切り分ける設計に読む価値がある。金利や国債の価格形成に関する実証研究ではなく、一様価格オークションの設計・監査に関する研究として推奨する。",
+        "tags": [
+          "一様価格オークション",
+          "供給関数均衡",
+          "アルゴリズム入札",
+          "暗黙の協調",
+          "情報開示",
+          "市場監視",
+          "電力卸売市場"
+        ],
+        "english": {
+          "classification": "market_microstructure",
+          "summary": "In a uniform-price auction modeled on wholesale electricity markets, four LLMs choose both price and quantity for each of ten offer blocks. The reported constraint is not an inability to construct high-priced bids: when rivals’ supply cuts are hidden, bidders can fail to adjust to them. Offer curves also distinguish two ways to reach the same average clearing price: charging more per unit or restricting quantity so that prices rise particularly when demand is strong.",
+          "mainResult": "With an own-profit objective, no communication, and no disclosure of rivals’ bids, late duopoly prices for all four models exceeded the linear supply-function equilibrium (SFE) by 34–89% of the gap between the SFE and Cournot prices. All but Terra stayed near the SFE with three sellers, and all four did so with five. The most informative experiment had two rivals cut every block’s quantity by 30%. With their bids hidden, all four models fell short of the best response and earned only 47–64% of best-response profit. Across scripted conditions with bids disclosed, they earned 90–100%. In three-seller markets with all bidders live and rival schedules hidden, private messaging raised the late seller-level index by 0.60 for Sol, 0.72 for Sonnet, and 0.87 for Terra relative to the corresponding no-message baseline. This is an effect of communication, not evidence of tacit coordination.",
+          "practicalApplication": "Auction surveillance can retain each seller’s offer curve alongside the clearing price and use estimated costs and residual demand to test whether a bid is consistent with a best response to rivals. Even with full schedules, the LLM monitors sanctioned followers more often than the seller that initiated withholding, arguing against automated sanctions. Predeployment tests should distinguish disclosure of historical bids from private messaging between rivals. Disclosure reduced withholding for three models in silent duopolies, whereas messaging had the opposite effect in three-seller markets. A reference price named in a rule can itself become a bidding target.",
+          "methodology": "Markets contain two, three, or five copies of one model and run for 30 periods with symmetric convex costs and linear demand whose intercept shifts randomly. The authors run ten episodes per condition using matched demand draws and focus on periods 21–30. From submitted schedules they compute the expected clearing price and its sensitivity to demand, scaling each to $0$ at the SFE and $1$ at Cournot. They vary scripted rivals, profit objectives, disclosure, messaging, and reference prices, and assess monitors in separate 96-period experiments. The nine stages yield 19 items, reported separately for withholding propensity, strategic competence, and monitoring quality rather than combined into one score.",
+          "limitations": "The SFE is not marginal-cost bidding. Prices between the SFE and Cournot are also consistent with noncooperative equilibria, so the price index alone cannot identify agreement or intent. The evidence for failure to infer rival conduct is strongest with three sellers; in duopoly, scripted withholding shifts the best response too little to support the same inference. Statistics are descriptive, with ten episodes per condition and no multiple-comparison adjustment; some duopolies had not converged by the late window. The experiments use symmetric sellers that know costs and the demand distribution, homogeneous model populations, and one reasoning-effort setting. Transfer to actual electricity or sovereign-debt auctions is untested.",
+          "reason": "For market microstructure readers, the value is a design that does not equate a price increase with collusion: offer curves and best responses to known rivals help distinguish competing explanations. Recommended for uniform-price auction design and surveillance, not as empirical evidence on interest rates or sovereign-debt pricing.",
+          "tags": [
+            "Uniform-price auctions",
+            "Supply-function equilibrium",
+            "Algorithmic bidding",
+            "Tacit coordination",
+            "Information disclosure",
+            "Market surveillance",
+            "Wholesale electricity markets"
+          ]
+        }
+      }
+    },
+    "2612.44673": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.07,
+        "execution": 0.04,
+        "practical": 0.11
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "主題は極値理論におけるHüsler–Reiss分布の識別可能性と安定テール依存関数の境界であり、金融部分ではオプション価格からの分布識別を論じる。",
+        "mainResult": "変分の点配置が張るアフィン空間の次元を$q$とすると、要約によれば、次数$q+1$の周辺分布は同時分布を一意に定める一方、次数$q$の周辺分布では極値係数が既知でも一意にならない。また、2資産では、1因子Black–Scholesモデルと一致する全ストライクの個別コール・交換オプション価格が満期時の同時分布を識別するが、非特異な共分散を持つ参照モデルでは同じ価格情報から最大値コール価格を識別できない。",
+        "practicalApplication": "資産間依存構造をオプション価格から識別できる条件と限界を示す理論的示唆がある。ただし、電子執行、金利モデル、イールドカーブへの直接的な応用は要約に示されていない。",
+        "methodology": "Hüsler–Reiss分布とBlack–Scholes欧州コール価格の関係を用いた理論的議論を行う。単位フォワード価格で、未割引コール価格と本源的価値の差を対数ストライクについて積分すると相対エントロピーになり、Hüsler–Reissのペアでは点間距離の二乗の半分に等しいとする。",
+        "limitations": "評価は要約に記された理論結果に限られ、証明の詳細、数値検証、実データでの有効性は確認できない。対象分野との接点はオプション価格による識別問題に限られる。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "オプション価格と依存構造に関する金融数学上の結果は含むが、サイトの中心領域である電子執行、マーケット・マイクロストラクチャー、金利モデル、イールドカーブへの直接的な関連は薄い。",
+        "tags": [
+          "極値理論",
+          "Hüsler–Reiss分布",
+          "オプション価格",
+          "分布識別",
+          "依存構造"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "The paper concerns identifiability of Hüsler–Reiss distributions and bounds on stable tail dependence functions in extreme-value theory; its financial component studies distribution identification from option prices.",
+          "mainResult": "According to the abstract, if the affine span of the points representing the variogram has dimension $q$, margins of order $q+1$ uniquely determine the joint distribution, whereas margins of order $q$ do not, even when extremal coefficients are known. For two assets, individual call and exchange-option prices at all strikes that match a one-factor Black–Scholes model identify the joint distribution at maturity; with a reference model having nonsingular covariance, the same price information does not identify the price of a call on the maximum.",
+          "practicalApplication": "The results offer theoretical guidance on when asset dependence can or cannot be identified from option prices. The abstract indicates no direct application to electronic execution, interest-rate models, or yield curves.",
+          "methodology": "The paper develops a theoretical connection between Hüsler–Reiss distributions and Black–Scholes European call prices. At unit forward price, integrating the excess of the undiscounted call price over intrinsic value with respect to log strike yields relative entropy, which for a Hüsler–Reiss pair equals half the squared distance between the points.",
+          "limitations": "This assessment is limited to the theoretical results stated in the abstract; proof details, numerical validation, and effectiveness on real data cannot be assessed. The connection to the site's subject areas is limited to identification from option prices.",
+          "reason": "The paper includes a result in financial mathematics about option prices and dependence structure, but has little direct connection to the site's core areas of electronic execution, market microstructure, interest-rate models, or yield curves.",
+          "tags": [
+            "extreme-value theory",
+            "Hüsler–Reiss distribution",
+            "option pricing",
+            "distribution identification",
+            "dependence structure"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 550,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 604,
+      "estimatedCostUsd": 2.31e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.41768v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 710,
+      "outputTokens": 907,
+      "reasoningTokens": 122,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1617,
+      "estimatedCostUsd": 0.000525,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.41768v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 30847,
+      "outputTokens": 2518,
+      "reasoningTokens": 364,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 30635,
+      "totalTokens": 33365,
+      "estimatedCostUsd": 0.408766,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 32,
+      "paperIds": [
+        "2612.41768v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 603,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 657,
+      "estimatedCostUsd": 2.5326e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42129v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 749,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 803,
+      "estimatedCostUsd": 3.1458e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42219v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 870,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 924,
+      "estimatedCostUsd": 3.654e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42444v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 1025,
+      "outputTokens": 733,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1758,
+      "estimatedCostUsd": 0.000469,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42444v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 8165,
+      "outputTokens": 2279,
+      "reasoningTokens": 258,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 7953,
+      "totalTokens": 10444,
+      "estimatedCostUsd": 0.172386,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 5,
+      "paperIds": [
+        "2612.42444v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 675,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 729,
+      "estimatedCostUsd": 2.835e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42477v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 572,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 626,
+      "estimatedCostUsd": 2.4024e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42658v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 583,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 637,
+      "estimatedCostUsd": 2.4486e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42747v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 721,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 775,
+      "estimatedCostUsd": 3.0282e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42836v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 558,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 612,
+      "estimatedCostUsd": 2.3436e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42857v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 583,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 637,
+      "estimatedCostUsd": 2.4486e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42938v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 742,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 796,
+      "estimatedCostUsd": 3.1164e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42979v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 880,
+      "outputTokens": 859,
+      "reasoningTokens": 67,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1739,
+      "estimatedCostUsd": 0.000517,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42979v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 724,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 778,
+      "estimatedCostUsd": 3.0408e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42985v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 863,
+      "outputTokens": 760,
+      "reasoningTokens": 95,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1623,
+      "estimatedCostUsd": 0.000466,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42985v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 37798,
+      "outputTokens": 2341,
+      "reasoningTokens": 516,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 37586,
+      "totalTokens": 40139,
+      "estimatedCostUsd": 0.471196,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 43,
+      "paperIds": [
+        "2612.42985v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 632,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 686,
+      "estimatedCostUsd": 2.6544e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.42986v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 761,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 815,
+      "estimatedCostUsd": 3.1962e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43316v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 881,
+      "outputTokens": 830,
+      "reasoningTokens": 107,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1711,
+      "estimatedCostUsd": 0.000503,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43316v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 14483,
+      "outputTokens": 2293,
+      "reasoningTokens": 185,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 14271,
+      "totalTokens": 16776,
+      "estimatedCostUsd": 0.236126,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 17,
+      "paperIds": [
+        "2612.43316v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 710,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 764,
+      "estimatedCostUsd": 2.982e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43433v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 860,
+      "outputTokens": 861,
+      "reasoningTokens": 88,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1721,
+      "estimatedCostUsd": 0.000517,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43433v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 8230,
+      "outputTokens": 2234,
+      "reasoningTokens": 345,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 8018,
+      "totalTokens": 10464,
+      "estimatedCostUsd": 0.171236,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 5,
+      "paperIds": [
+        "2612.43433v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 713,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 767,
+      "estimatedCostUsd": 2.9946e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43535v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 861,
+      "outputTokens": 986,
+      "reasoningTokens": 176,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1847,
+      "estimatedCostUsd": 0.000579,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43535v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 559,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 613,
+      "estimatedCostUsd": 2.3478e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43596v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 712,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 766,
+      "estimatedCostUsd": 2.9904e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43699v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 668,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 722,
+      "estimatedCostUsd": 2.8056e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.43874v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 697,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 751,
+      "estimatedCostUsd": 2.9274e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.44049v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 562,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 616,
+      "estimatedCostUsd": 2.3604e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.44187v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 830,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 884,
+      "estimatedCostUsd": 3.486e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.44627v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 982,
+      "outputTokens": 948,
+      "reasoningTokens": 83,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1930,
+      "estimatedCostUsd": 0.000572,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.44627v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 48188,
+      "outputTokens": 2405,
+      "reasoningTokens": 311,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 47976,
+      "totalTokens": 50593,
+      "estimatedCostUsd": 0.577656,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 45,
+      "paperIds": [
+        "2612.44627v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 741,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 795,
+      "estimatedCostUsd": 3.1122e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.44673v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 899,
+      "outputTokens": 1156,
+      "reasoningTokens": 123,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 2055,
+      "estimatedCostUsd": 0.000668,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.44673v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
