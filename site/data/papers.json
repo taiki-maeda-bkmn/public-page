@@ -2,6 +2,91 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-29-daily-openai-01",
+      "date": "2026-12-29",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.42444v1",
+          "title": "When Backtests Lie: Execution Assumptions in Learned Market Making",
+          "authors": [
+            "Sunny Zhang",
+            "Katherine Shaw",
+            "Manas Kohli",
+            "Bosco Yu"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 10,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.41768v1",
+          "title": "State-Conditional Trading Behavior Across Onchain Execution Identities",
+          "authors": [
+            "Wen-Ting Wang",
+            "Shen-Ning Tung"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.43433v1",
+          "title": "How Much Does the Fill Model Matter? Fill Realism, Volume Matching and Placebo Tests in Market-Making Simulations on Binance Perpetuals",
+          "authors": [
+            "Anand Sisodiya"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.44627v1",
+          "title": "Inference limits tacit collusion among language-model sellers in a uniform-price auction",
+          "authors": [
+            "Nunzio Lore",
+            "Dmitry Kharlapenko"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.42985v1",
+          "title": "Detecting strategic bidding and market manipulation in electricity markets: An ARMAX-GARCH anomaly-detection framework with evidence from Turkiye",
+          "authors": [
+            "Erkan Erdogdu"
+          ],
+          "topics": [
+            "Market microstructure"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.43316v1",
+          "title": "Who Watches the Trader? A Control Architecture and Factorial Simulation for LLM/Agentic AI Safety in Financial Decision-Making",
+          "authors": [
+            "Naresh Tiwari"
+          ],
+          "topics": [
+            "Electronic trading"
+          ],
+          "schedulerRating": 6,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-24-daily-openai-01",
       "date": "2026-12-24",
       "kind": "daily",
