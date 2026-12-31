@@ -2,6 +2,57 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2026-12-31-daily-openai-01",
+      "date": "2026-12-31",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": [
+        {
+          "arxivId": "2612.47514v1",
+          "title": "Interest-rate sensitivities of extrapolated discount curves",
+          "authors": [
+            "Damir Filipovic",
+            "Joshua Hayes",
+            "Tsunehiro Tsujimoto"
+          ],
+          "topics": [
+            "Yield curves"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.48816v1",
+          "title": "Does the Same Rating Curve Fit Guaranteed Bonds? Official Fair Yields and Bank Guarantees in Taiwan",
+          "authors": [
+            "Ming-Fong Sie"
+          ],
+          "topics": [
+            "Yield curves"
+          ],
+          "schedulerRating": 8,
+          "schedulerRatingScale": 10
+        },
+        {
+          "arxivId": "2612.47244v1",
+          "title": "Monetary Policy and Informal Labor Markets",
+          "authors": [
+            "Satadru Das",
+            "Chetan Ghate",
+            "Subhadeep Halder",
+            "Debojyoti Mazumder",
+            "Sreerupa Sengupta",
+            "Satyarth Singh"
+          ],
+          "topics": [
+            "Rates"
+          ],
+          "schedulerRating": 4,
+          "schedulerRatingScale": 10
+        }
+      ]
+    },
+    {
       "editionId": "2026-12-30-daily-openai-01",
       "date": "2026-12-30",
       "kind": "daily",
