@@ -1,0 +1,760 @@
+{
+  "schemaVersion": 2,
+  "batchDate": "2026-12-31",
+  "fingerprint": "313700109498febf0298e8841a2a31239666114fbe58739f80dceb9e20fd482d",
+  "candidateFingerprints": {
+    "2612.47244": "5c224740907673146ac202b455db82b2ac679eb7e71c5cc8171ff04bf9d74e54",
+    "2612.47353": "12df742216cf4add932b80a2ffe6080ba415139aeb3075093d89492a1bbde0d1",
+    "2612.47398": "4746a0fd1b9e103ac7e439114c8fa0ed0731945e7c54c042b5a46ede5b0c7953",
+    "2612.47440": "00cee0617342549d3174dd7388746710cc55a84ffd9d50c771b1b0da732df22c",
+    "2612.47514": "3fc5a52732f149cb102ff47ca36bc312a7cce868c9161c87f1f44cb17bf01859",
+    "2612.47687": "95f1785442a02af5c5de4f0b233ba817bf903e5761b393392e79f8811666b612",
+    "2612.48160": "dbe71b7cac60500069d22b9201ae7171c644ad029d0d31935e14d9879108e5bf",
+    "2612.48194": "6ead0a67f5598aa149ee5f7ff53f9620182036a3bc2a8ad0d0e71fbe4f7485ac",
+    "2612.48529": "88c43e6bbb3249ea946f4752e4c1e777a766c25a8c704667c51ec147cdfdfc4c",
+    "2612.48816": "b61ed2cdf69973115e1629a886a69889456e88bb77bf0808691e2eefa6892898",
+    "2612.48842": "6911f1aa30e3a3683f52c73a4a97546d267c58f2699828a8a43245f14d4686be"
+  },
+  "results": {
+    "2612.47244": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.33,
+        "execution": 0.02,
+        "practical": 0.04
+      },
+      "screenAnalysis": {
+        "classification": "rates",
+        "summary": "新興国・発展途上国における非公式な自営業と公式部門の公的雇用が、金融政策の波及にどう作用するかを分析する研究です。",
+        "mainResult": "労働市場の形式化の度合いに応じてニューケインジアン・フィリップス曲線の傾きが変化し、ある閾値を境に平坦化から急化へ転じると報告しています。インド向けの較正では、金融政策の波及が公式・非公式両方の労働市場を通じて生じる仕組みを示しています。",
+        "practicalApplication": "インドなど新興国の金融政策分析で、労働市場の二重構造や公的雇用をモデルに組み込む際の参考になり得ます。",
+        "methodology": "労働市場を公式・非公式に分け、サーチ・マッチング摩擦を含む中規模ニューケインジアンDSGEモデルを構築。フィリップス曲線の傾きを解析し、インド向けに較正しています。",
+        "limitations": "提供された要旨からは、較正の詳細、推定・検証方法、定量的な政策効果や頑健性は確認できません。市場マイクロストラクチャー、電子執行、イールドカーブの研究ではありません。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "金利政策の波及を扱う点では関連しますが、中心は新興国の労働市場を含むマクロモデルであり、サイトの主要領域との関連は限定的です。",
+        "tags": [
+          "金融政策波及",
+          "ニューケインジアンDSGE",
+          "二重労働市場",
+          "インド"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "This study examines how informal self-employment and public employment in the formal sector jointly affect monetary policy transmission in emerging and developing economies.",
+          "mainResult": "It reports that the slope of the New Keynesian Phillips curve varies with the degree of labor-market formality, switching from flattening to steepening across a critical threshold. Calibration for India identifies mechanisms through which monetary policy transmission operates via both formal and informal labor markets.",
+          "practicalApplication": "The study may inform monetary-policy analysis for India and other emerging economies when modeling labor-market duality and public employment.",
+          "methodology": "The authors build a medium-scale New Keynesian DSGE model with segmented formal and informal labor markets and search-and-matching frictions. They analyze the Phillips-curve slope and calibrate the model to India.",
+          "limitations": "The abstract does not provide details of the calibration, estimation or validation methods, quantitative policy effects, or robustness. The paper does not study market microstructure, electronic execution, or yield curves.",
+          "reason": "The paper concerns monetary-policy transmission, but its main focus is a macroeconomic model of emerging-market labor structures, making its relevance to the site's core areas limited.",
+          "tags": [
+            "Monetary policy transmission",
+            "New Keynesian DSGE",
+            "Dual labor markets",
+            "India"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "rates",
+        "summary": "新興国・発展途上国における非公式な自営業と公式部門の公的雇用が、金融政策の波及にどう作用するかを分析する研究です。",
+        "mainResult": "労働市場の形式化の度合いに応じてニューケインジアン・フィリップス曲線の傾きが変化し、ある閾値を境に平坦化から急化へ転じると報告しています。インド向けの較正では、金融政策の波及が公式・非公式両方の労働市場を通じて生じる仕組みを示しています。",
+        "practicalApplication": "インドなど新興国の金融政策分析で、労働市場の二重構造や公的雇用をモデルに組み込む際の参考になり得ます。",
+        "methodology": "労働市場を公式・非公式に分け、サーチ・マッチング摩擦を含む中規模ニューケインジアンDSGEモデルを構築。フィリップス曲線の傾きを解析し、インド向けに較正しています。",
+        "limitations": "提供された要旨からは、較正の詳細、推定・検証方法、定量的な政策効果や頑健性は確認できません。市場マイクロストラクチャー、電子執行、イールドカーブの研究ではありません。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "金利政策の波及を扱う点では関連しますが、中心は新興国の労働市場を含むマクロモデルであり、サイトの主要領域との関連は限定的です。",
+        "tags": [
+          "金融政策波及",
+          "ニューケインジアンDSGE",
+          "二重労働市場",
+          "インド"
+        ],
+        "english": {
+          "classification": "rates",
+          "summary": "This study examines how informal self-employment and public employment in the formal sector jointly affect monetary policy transmission in emerging and developing economies.",
+          "mainResult": "It reports that the slope of the New Keynesian Phillips curve varies with the degree of labor-market formality, switching from flattening to steepening across a critical threshold. Calibration for India identifies mechanisms through which monetary policy transmission operates via both formal and informal labor markets.",
+          "practicalApplication": "The study may inform monetary-policy analysis for India and other emerging economies when modeling labor-market duality and public employment.",
+          "methodology": "The authors build a medium-scale New Keynesian DSGE model with segmented formal and informal labor markets and search-and-matching frictions. They analyze the Phillips-curve slope and calibrate the model to India.",
+          "limitations": "The abstract does not provide details of the calibration, estimation or validation methods, quantitative policy effects, or robustness. The paper does not study market microstructure, electronic execution, or yield curves.",
+          "reason": "The paper concerns monetary-policy transmission, but its main focus is a macroeconomic model of emerging-market labor structures, making its relevance to the site's core areas limited.",
+          "tags": [
+            "Monetary policy transmission",
+            "New Keynesian DSGE",
+            "Dual labor markets",
+            "India"
+          ]
+        }
+      }
+    },
+    "2612.47353": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.47398": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.08,
+        "execution": 0.09,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.47440": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.32,
+        "practical": 0.03
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "本研究は、価格比較サイト上で販売者評価記録と品質認証シールが需要にどう関連するかを分析しています。電子取引市場の実証研究ですが、執行、板・注文フロー、金利モデルやイールドカーブを主題としていません。",
+        "mainResult": "同一商品・同一週の販売者間比較では、評価記録の表示はクリック数の増加と関連し、評価点自体には測定可能な関連がありませんでした。認証シールは最大でも一種類のみ需要を押し上げるという理論的結果が示されましたが、実証上の正の結果は少数販売者に基づき、差分の差分設計では有意ではありません。",
+        "practicalApplication": "価格比較サイトや小売業者は、既存の認証と重複するシールが追加情報を与えるか、利用者が認証を認知するための注意コストを考慮して表示施策を検討できます。",
+        "methodology": "オーストリアの価格比較サイトにおける88小売業者、94件の認証状態変更、約106万件の商品・小売業者・週観測を分析し、需要との関連を推定しています。さらに、認証の重複と注意コストを含む寡占モデルを提示しています。",
+        "limitations": "要旨からは因果識別の詳細や推定の頑健性を確認できません。認証の正の実証結果は5小売業者に依存し、差分の差分設計では有意でないため、一般化には慎重さが必要です。",
+        "importance": 1,
+        "recommended": false,
+        "reason": "価格比較サイト上の認証と需要を扱う消費者・小売市場の研究であり、対象サイトの中心領域である電子執行、マーケットマイクロストラクチャー、金利・イールドカーブ研究との関連は限定的です。",
+        "tags": [
+          "価格比較サイト",
+          "品質認証",
+          "オンライン小売",
+          "需要",
+          "寡占モデル"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study analyzes how seller rating records and quality seals are associated with demand on a price-comparison platform. It is an empirical study of electronic commerce, but does not focus on execution, order books or order flow, interest-rate models, or yield curves.",
+          "mainResult": "In comparisons across sellers listing the same product in the same week, a visible rating record was associated with more click-throughs, while the rating grade itself had no measurable association. The theoretical result says that at most one type of seal raises demand; the positive empirical result, however, rests on few retailers and is not significant in the difference-in-differences design.",
+          "practicalApplication": "Price-comparison platforms and retailers can consider whether seals duplicate existing certifications and account for consumers’ attention costs when designing display policies.",
+          "methodology": "The study analyzes approximately 1.06 million product-retailer-week observations, 88 retailers, and 94 changes in certification status on an Austrian price-comparison platform. It estimates associations with demand and presents an oligopoly model incorporating overlapping certifications and attention costs.",
+          "limitations": "The abstract does not provide enough detail to assess causal identification or robustness. The positive empirical result for a seal depends on five retailers and is not significant in the difference-in-differences design, so generalization requires caution.",
+          "reason": "This is a study of certifications and demand on a price-comparison platform. Its connection to the site’s core topics—electronic execution, market microstructure, and interest-rate or yield-curve research—is limited.",
+          "tags": [
+            "price-comparison platform",
+            "quality certification",
+            "online retail",
+            "demand",
+            "oligopoly model"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.47514": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.99,
+        "execution": 0.04,
+        "practical": 0.34
+      },
+      "screenAnalysis": {
+        "classification": "yield_curve",
+        "summary": "長期負債の評価に用いる割引曲線の外挿方法について、市場曲線ショックに対する感応度を分析した研究です。",
+        "mainResult": "外挿方法によって60年後のキャッシュフローの現在価値は最大15％異なり、究極フォワードレートへの収束を指定する方法では平行デュレーションがおよそ半減したと報告しています。また、外挿点直前のフォワードへの感応度をヘッジする20年債の必要量は、方法により5倍の差がありました。",
+        "practicalApplication": "保険会社や年金基金の長期負債評価、外挿方法の比較、ヘッジ設計に役立つ可能性があります。",
+        "methodology": "外挿を市場曲線から任意に長い満期まで延長する規則と定義し、一般的な方法について割引係数の一次・二次感応度を導出しています。ユーロ・スワップデータを用いて方法間の差を比較しています。",
+        "limitations": "要旨だけでは導出の仮定やデータ期間、頑健性検証の詳細が分かりません。定量結果はユーロ・スワップデータと検討対象の外挿方法に依存し、他市場への一般化は確認できません。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "長期債務の評価とヘッジに直結する曲線外挿の感応度を扱い、方法選択が評価額やヘッジ量に与える大きな差を示しているためです。",
+        "tags": [
+          "イールドカーブ",
+          "曲線外挿",
+          "割引係数",
+          "金利感応度",
+          "保険・年金",
+          "ヘッジ"
+        ],
+        "english": {
+          "classification": "yield_curve",
+          "summary": "This study analyzes the sensitivity to market-curve shocks of extrapolated discount curves used to value long-dated liabilities.",
+          "mainResult": "It reports that the present value of a cash flow due in 60 years varies by up to 15% across extrapolation methods, while methods prescribing convergence to an ultimate forward rate roughly halve parallel duration. The amount of 20-year bonds required to hedge sensitivity to forwards just below the extrapolation point differs fivefold across methods.",
+          "practicalApplication": "The results may help insurers and pension funds value long-dated liabilities, compare extrapolation methods, and design hedges.",
+          "methodology": "The paper defines extrapolation as a rule extending the market curve to arbitrarily long maturities and derives first- and second-order sensitivities of discount factors for general methods. It compares methods using euro swap data.",
+          "limitations": "The abstract does not provide details on derivation assumptions, the data period, or robustness checks. The quantitative results depend on the euro swap data and the extrapolation methods considered; generalization to other markets is not established.",
+          "reason": "The paper addresses curve-extrapolation sensitivities directly relevant to long-term liability valuation and hedging, and reports substantial differences in valuations and hedge amounts across methods.",
+          "tags": [
+            "yield curve",
+            "curve extrapolation",
+            "discount factors",
+            "interest-rate sensitivity",
+            "insurance and pensions",
+            "hedging"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "yield_curve",
+        "summary": "同じユーロ金利スワップデータを使っても、20年を超える割引曲線をどう延長するかで、60年後の負債の現価以上に、必要なヘッジ量が変わる。論文は、遠渡・スワップ・スポットの各金利を固定する3手法と、終局フォワードレート（UFR）に収束させるSmith–Wilson法、EIOPA LLFR法を比較し、その差がどの年限の市場金利から生じるかを示す。",
+        "mainResult": "外挿点より先のキャッシュフローのデュレーションは、外挿点の割引係数に由来する共通部分と、そこから支払日までのフォワード金利の応答を積分した部分に分かれる。長期金利がショックに反応すればデュレーションは満期に比例して増える一方、外挿フォワードの応答が可積分なら有限値に収束する。ユーロの試算では、60年後の単位支払いの現価は0.1311から0.1503で、平行デュレーションは金利を固定する3手法の約60年に対し、Smith–Wilson法で29.14年、EIOPA LLFR法で29.00年だった。単一支払いのキー・レート凸性は $C_{ij}=D_iD_j+E_{ij}$ と分解できる。外挿フォワードが市場フォワードに対してアフィンなら超過凸性 $E_{ij}$ はゼロだが、Smith–Wilson法の60年支払いでは平行シフトに対して $-83.7$ となった。",
+        "practicalApplication": "保険・年金の負債ヘッジでは、平行デュレーションだけでなく、どの年限のDV01を相殺するかが重要になる。60年後の単位負債について、15年から20年のフォワード金利を一様に動かしたときのDV01を相殺するには、20年ゼロクーポン債がフラット・フォワード法で2.26単位、EIOPA LLFR法で0.42単位必要だった（本文5.5節）。このヘッジは他の年限のDV01や凸性までは相殺しない。特にユーロのLLFRは算出ウェイトの71%を20年より先のフォワード期間に置くため、20年を超える市場入力への感応度も別に管理する必要がある。",
+        "methodology": "外挿を市場の瞬間フォワード曲線からその延長部分への写像として定式化し、滑らかさの仮定の下で割引係数の1階・2階の方向微分を導く。数値比較にはEIOPAのワークブックのユーロ・スワップ金利から構築した月次曲線を使い、UFRは年複利3.3%、収束速度は $\\alpha=0.11$ とした。フォワードまたはスポット金利に矩形・三角形のショックを加えるたびに曲線を再構築・再外挿し、10 bpの中心差分で得た感応度を解析式と照合した。",
+        "limitations": "実証はユーロの単一断面で、入力価格の基準日は明記されず、ワークブックの版の日付を評価日と仮定している。測っているのは構築済みの曲線へのショックであり、取引可能なスワップの気配値への直接の感応度ではない。Smith–Wilson法も収束速度を固定して割引係数に適合させており、市場データに応じて再較正する実装には数値をそのまま移せない。スポット金利の区間別感応度は境界の扱いや差分幅に左右される。実現ヘッジ損益や、異なる評価日の曲線が無裁定モデルと整合するかは検証していない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "長期負債の曲線構築・リスク管理を担う読者に有用である。平行デュレーションがほぼ同じ2つのUFR手法でも、年限別のリスクと必要なヘッジ量は異なることを、解析式と具体的なポジションの両方で確かめられる。特定手法の優劣を示す研究ではなく、実装やリスク報告を検証するための比較基準として推薦する。",
+        "tags": [
+          "割引曲線の外挿",
+          "キー・レートDV01",
+          "超過凸性",
+          "終局フォワードレート",
+          "Smith–Wilson法",
+          "EIOPA LLFR法",
+          "資産負債管理"
+        ],
+        "english": {
+          "classification": "yield_curve",
+          "summary": "Even with the same euro swap data, the choice of how to extend the discount curve beyond 20 years changes the hedge required for a 60-year liability much more than it changes its present value. The paper compares three methods that freeze a forward, swap, or spot rate with two that converge to an ultimate forward rate (UFR), Smith–Wilson and EIOPA LLFR. It identifies which market maturities drive the differences.",
+          "mainResult": "The duration of a cash flow beyond the extrapolation point has two parts: a common contribution from the discount factor at that point, and the integrated response of forward rates from there to the payment date. Duration grows in proportion to maturity if the long rate responds to the shock, but converges to a finite value if the extrapolated forward-rate response is integrable. In the euro example, the present value of a unit payment at 60 years ranged from 0.1311 to 0.1503. Its parallel duration was about 60 years under the three flat-rate methods, versus 29.14 years under Smith–Wilson and 29.00 under EIOPA LLFR. Key-rate convexity for a single payment decomposes as $C_{ij}=D_iD_j+E_{ij}$. Excess convexity $E_{ij}$ vanishes if extrapolated forwards are affine in market forwards, but for the 60-year payment under Smith–Wilson it was $-83.7$ for a parallel shift.",
+          "practicalApplication": "For insurance and pension liability hedging, the maturity bucket whose DV01 is being offset matters as much as the parallel duration. To offset the DV01 of a unit 60-year liability against a uniform shift in 15–20-year forwards, Section 5.5 reports that 2.26 units of a 20-year zero-coupon bond were needed under flat-forward extrapolation, versus 0.42 under EIOPA LLFR. This hedge does not neutralize other buckets’ DV01 or eliminate convexity. In particular, 71% of the euro LLFR weight falls on forward periods beyond 20 years, so exposure to market inputs beyond that point must be tracked separately.",
+          "methodology": "The authors represent extrapolation as a map from the market instantaneous forward curve to its continuation. Under smoothness assumptions, they derive first and second directional derivatives of discount factors. The numerical comparison uses a monthly curve constructed from euro swap rates in an EIOPA workbook, with an annually compounded UFR of 3.3% and convergence speed $\\alpha=0.11$. The authors rebuild and re-extrapolate the curve after each box or hat shock to forward or spot rates, then check sensitivities obtained by 10 bp central differences against the analytical formulas.",
+          "limitations": "The empirical analysis uses one euro cross section. The input prices have no stated reference date, so the authors use the workbook version date as the valuation date. The shocks act on constructed curve inputs, not directly on tradable swap quotes. Smith–Wilson is fitted to discount factors with a fixed convergence speed; its numerical results do not carry over unchanged to implementations that recalibrate to market data. Bucketed spot-rate sensitivities depend on boundary conventions and finite-difference step size. The paper tests neither realized hedge P&L nor whether curves on successive valuation dates are consistent with an arbitrage-free model.",
+          "reason": "Useful for readers who build curves or manage long-dated liability risk. The formulas and hedge positions show why even two UFR methods with nearly identical parallel durations can place risk in different maturities and require different hedges. The paper is recommended as a benchmark for validating implementations and risk reports, not as evidence that one method is superior.",
+          "tags": [
+            "Discount curve extrapolation",
+            "Key-rate DV01",
+            "Excess convexity",
+            "Ultimate forward rate",
+            "Smith–Wilson method",
+            "EIOPA LLFR method",
+            "Asset–liability management"
+          ]
+        }
+      }
+    },
+    "2612.47687": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.02,
+        "execution": 0.03,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.48160": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.06,
+        "execution": 0.03,
+        "practical": 0.08
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.48194": {
+      "status": "screened_out",
+      "jevScores": {
+        "rates": 0.08,
+        "execution": 0.04,
+        "practical": 0.1
+      },
+      "screenAnalysis": {
+        "classification": "out_of_scope",
+        "summary": "待機時間が行使判断に依存するスイング・オプションについて、最適行使戦略の存在、価格評価方程式の特徴づけ、数値評価法を論じる研究です。",
+        "mainResult": "マルコフ型ジャンプ拡散過程の下で最適行使戦略の存在を示し、結合PIDE–QVIによる価値の特徴づけと粘性解の存在・比較原理を確立したと報告しています。動的Chebyshev法による数値評価も提示しています。",
+        "practicalApplication": "待機時間制約を含むスイング・オプションの評価や行使判断の分析に応用できる可能性がありますが、電子取引、金利モデル、イールドカーブへの直接的な貢献は要旨から確認できません。",
+        "methodology": "マルコフ型ジャンプ拡散モデルを用いた理論解析により最適戦略とPIDE–QVIを扱い、粘性解の性質を証明したうえで、動的Chebyshev法による数値実験を行っています。",
+        "limitations": "要旨にはモデルの具体的な設定、数値実験の条件や定量的結果、計算性能の比較が記載されていません。",
+        "importance": 2,
+        "recommended": false,
+        "reason": "スイング・オプションの理論・数値評価には関連しますが、本サイトの電子執行、マーケット・マイクロストラクチャー、金利・イールドカーブの重点領域とは直接結びつきません。",
+        "tags": [
+          "スイング・オプション",
+          "最適行使",
+          "ジャンプ拡散",
+          "PIDE–QVI",
+          "動的Chebyshev法"
+        ],
+        "english": {
+          "classification": "out_of_scope",
+          "summary": "This study examines swing options with exercise-dependent waiting constraints, covering the existence of optimal exercise strategies, characterization of option value, and numerical valuation.",
+          "mainResult": "The abstract reports proving the existence of an optimal exercise strategy under a Markovian jump-diffusion process, characterizing value through a coupled PIDE–QVI, and establishing existence and a comparison principle for viscosity solutions. It also presents numerical valuation using a dynamic Chebyshev method.",
+          "practicalApplication": "The methods may support valuation and exercise-decision analysis for swing options with waiting constraints, but the abstract does not establish a direct contribution to electronic trading, interest-rate models, or yield curves.",
+          "methodology": "The authors conduct theoretical analysis under a Markovian jump-diffusion model, derive results on optimal strategies and the PIDE–QVI, prove properties of viscosity solutions, and run numerical experiments using a dynamic Chebyshev method.",
+          "limitations": "The abstract does not specify the model details, numerical-experiment conditions or quantitative results, or comparative computational performance.",
+          "reason": "The paper is relevant to swing-option theory and numerical valuation, but is not directly aligned with the site's focus on electronic execution, market microstructure, interest rates, or yield curves.",
+          "tags": [
+            "swing options",
+            "optimal exercise",
+            "jump-diffusion",
+            "PIDE–QVI",
+            "dynamic Chebyshev method"
+          ]
+        }
+      },
+      "finalAnalysis": null
+    },
+    "2612.48529": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.01,
+        "execution": 0.02,
+        "practical": 0.02
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    },
+    "2612.48816": {
+      "status": "completed",
+      "jevScores": {
+        "rates": 0.98,
+        "execution": 0.06,
+        "practical": 0.45
+      },
+      "screenAnalysis": {
+        "classification": "yield_curve",
+        "summary": "台湾の銀行保証債について、格付け別の公式フェア利回り曲線が発行時利回りを適切に捉えるかを検証する。",
+        "mainResult": "保証債のクーポンは公式フェア利回りを中央値で23.4bp上回り、統制後の差は12.1bpだった。2022～2024年の推定値を用いた18.8bpの上乗せ調整は、2025年と2026年の保証債の平均絶対誤差を縮小したが、年ごとに偏差は安定しなかった。",
+        "practicalApplication": "台湾の保証債評価で、格付け別曲線への発行体区分別調整を検討する際の参考になる。ただし、報告された補正値を他市場へそのまま適用する根拠はない。",
+        "methodology": "2022年以降の台湾ドル建て債券1,275銘柄と公式フェア利回りを用い、保証債と無担保社債の発行時利回りを比較。発行時期・債券条件を統制し、過去期間で推定した上乗せ幅を2025～2026年に評価した。",
+        "limitations": "対象は台湾の債券であり、保証債の偏差は年ごとに安定しない。原因は特定されておらず、発行体規模などを統制すると同格付けの保証債と無担保債の差は有意でなくなるため、保証そのものへの因果帰属はできない。",
+        "importance": 3,
+        "recommended": true,
+        "reason": "格付け別利回り曲線の評価誤差と実務的な補正案を示す点で関連性がある一方、対象市場が限定され、偏差の原因と持続性も未確定である。",
+        "tags": [
+          "利回り曲線",
+          "債券評価",
+          "銀行保証債",
+          "フェア利回り",
+          "台湾"
+        ],
+        "english": {
+          "classification": "yield_curve",
+          "summary": "The paper tests whether Taiwan’s official rating-based fair-yield curve fits bank-guaranteed bonds at issuance.",
+          "mainResult": "Coupons of guaranteed bonds exceeded official fair yields by a median of 23.4 basis points, with a controlled difference of 12.1 basis points. An 18.8-basis-point add-on estimated from 2022–2024 reduced the mean absolute error for guaranteed bonds in 2025 and 2026, but the deviation was not stable across years.",
+          "practicalApplication": "The results may inform consideration of issuer-segment adjustments to rating-based curves when valuing guaranteed bonds in Taiwan. They do not establish grounds for applying the reported adjustment directly in other markets.",
+          "methodology": "Using 1,275 New Taiwan dollar bonds and official fair yields since 2022, the study compares issuance yields of guaranteed and unsecured corporate bonds. It controls for timing and bond terms, then evaluates an add-on estimated from an earlier period in 2025–2026.",
+          "limitations": "The sample is limited to Taiwanese bonds, and the guaranteed-bond deviation is not stable across years. Its cause remains unidentified; after controlling for issuer size and other characteristics, the yield difference between guaranteed and same-rating unsecured bonds is not significant. The study therefore cannot attribute the difference causally to the guarantee itself.",
+          "reason": "The paper is relevant because it measures rating-curve valuation errors and tests a practical adjustment, but its market scope is narrow and the cause and persistence of the deviation remain uncertain.",
+          "tags": [
+            "yield curve",
+            "bond valuation",
+            "bank-guaranteed bonds",
+            "fair yields",
+            "Taiwan"
+          ]
+        }
+      },
+      "finalAnalysis": {
+        "classification": "yield_curve",
+        "summary": "台北取引所（TPEx）が公表する格付け別利回り曲線は、銀行保証付き社債の発行条件に合うのか。本稿の比較では、無保証社債の表面利率は概ね公式の公正利回りに近いが、銀行保証付きの非劣後社債では、保証銀行の格付けに基づく公正利回りを一貫して上回る傾向がある。これは発行時の評価に関する結果であり、保証そのものの価値を測ったものではない。",
+        "mainResult": "発行時の表面利率が公正利回りを上回る幅の中央値は、非劣後の保証付き社債118銘柄で23.4 bp、無保証社債539銘柄で2.3 bpだった。発行月、格付け、年限、発行額、償還方式を調整しても、乖離幅は保証付きの方が12.1 bp大きい。曲線を使わない比較でも、保証付き社債の表面利率は、格付け・年限・発行日の近い無保証社債より中央値で11.3 bp高く、保証銀行自身の非劣後債より回帰推定で20.3 bp高かった。ただし財務データのある標本では、発行体の規模・レバレッジ・収益性を加えると、公正利回りからの乖離幅の差は8.5 bpから4.4 bpに、無保証社債との表面利率の差は8.3 bpから6.5 bpに縮み、いずれも5％水準で有意ではなくなった。",
+        "practicalApplication": "保証付き社債の新発時評価では、格付け別曲線をそのまま使う場合と、保証付き銘柄だけに上乗せする場合を比較する価値がある。2022～2024年の59銘柄から求めた18.8 bpを公正利回りに加えると、表面利率に対する平均絶対誤差は2025年に19.7 bpから6.4 bpへ、2026年に30.7 bpから13.7 bpへ低下した。一方、2023年の乖離の中央値はわずか5.4 bpだった。18.8 bpを恒久的な補正値とせず、新発債で継続検証し、無保証社債や既発債に一律適用しないことが重要である。",
+        "methodology": "2026年12月時点で残存する新台湾ドル建て固定利付債1,275銘柄を調査した。公開データでは保証の有無と弁済順位が別項目でないため、発行資料などと照合し、保証付き劣後債26銘柄を非劣後債136銘柄から分けた。公式評価の検証には、2022年以降の発行後14日以内に初めて公表された公正利回りを用いた。別途、同一格付けノッチ、年限差半年以内、発行日差30日以内の無保証社債とマッチングし、固定効果回帰でも比較した。推定の不確実性は発行体単位の再標本化やクラスター標準誤差で評価した。",
+        "limitations": "実際の発行価格は観測できず、額面発行を仮定して表面利率を発行利回りの代理としている。公正利回りも約定値ではなく気配に基づくモデル値で、発行から30日以上経過した取引との比較は8銘柄・10観測に限られる。非劣後の保証付き社債136銘柄のうち94銘柄は建設会社の発行だが、無保証社債に同業の銘柄はなく、発行体規模の重なりも乏しい。保証契約の詳細も確認できず、乖離の原因は特定できない。上乗せ幅の算出には後年の銘柄を使っていないものの、著者はそのデータを見た後に検証方法を設計しており、前向きな検証ではない。",
+        "importance": 4,
+        "recommended": true,
+        "reason": "格付け別曲線を実際の新発条件と照合し、公式利回りの乖離がどの程度で、簡単な補正でどこまで縮むかを示した点が、債券評価の実務に役立つ。特に、価格評価には23.4 bpという乖離全体が関係する一方、無保証社債に比べた調整後の追加的な乖離は12.1 bpであり、どちらも保証の因果効果ではないという区別が明確である。",
+        "tags": [
+          "格付け別利回り曲線",
+          "銀行保証付き社債",
+          "発行時評価",
+          "信用スプレッド",
+          "台湾債券市場",
+          "弁済順位"
+        ],
+        "english": {
+          "classification": "yield_curve",
+          "summary": "Does the Taipei Exchange’s (TPEx) rating-based yield curve fit the terms on which bank-guaranteed corporate bonds are issued? The paper finds that unsecured corporate bond coupons are generally close to official fair yields, whereas senior bank-guaranteed bond coupons tend to exceed fair yields based on the guarantor’s rating. This is a finding about valuation at issuance, not a measure of the value of the guarantee itself.",
+          "mainResult": "The median excess of the issue coupon over the fair yield was 23.4 bp for 118 senior guaranteed bonds and 2.3 bp for 539 unsecured corporate bonds. After adjustment for issue month, rating, tenor, issue size and repayment type, the deviation was 12.1 bp larger for guaranteed bonds. In comparisons that did not use a yield curve, guaranteed bonds paid a median 11.3 bp more than unsecured bonds matched on rating, tenor and issue date, and a regression-estimated 20.3 bp more than their own guarantor’s senior debentures. In the subsample with issuer accounts, however, adding size, leverage and profitability reduced the differential in fair-yield deviations from 8.5 to 4.4 bp and the coupon gap to unsecured bonds from 8.3 to 6.5 bp. Neither remained significant at the 5% level.",
+          "practicalApplication": "For newly issued guaranteed bonds, it is worth comparing the unadjusted rating curve with an add-on specific to guaranteed issues. Adding 18.8 bp, estimated from 59 issues in 2022–2024, reduced mean absolute error relative to coupons from 19.7 to 6.4 bp in 2025 and from 30.7 to 13.7 bp in 2026. Yet the median deviation in 2023 was just 5.4 bp. The 18.8 bp adjustment should be tested on successive new issues rather than treated as permanent or applied indiscriminately to unsecured or seasoned bonds.",
+          "methodology": "The study examined 1,275 fixed-rate New Taiwan dollar bonds outstanding in December 2026. Because the open data do not record guarantee status and seniority separately, the author checked issue documents and other sources to distinguish 26 guaranteed subordinated bonds from 136 senior guaranteed bonds. The official valuation test used the first fair yield published within 14 days of issuance for bonds issued from 2022 onward. A separate analysis matched guaranteed bonds to unsecured bonds at the same rating notch, within half a year in tenor and 30 days in issue date, and checked the comparison with fixed-effects regressions. Issuer-level resampling and clustered standard errors were used to assess uncertainty.",
+          "limitations": "Actual issue prices are unobserved, so coupons proxy for issue yields under the assumption of issuance at par. Fair yields are quote-based model values, not transaction yields, and the comparison with trades at least 30 days after issuance rests on 10 observations across eight bonds. Construction companies issued 94 of the 136 senior guaranteed bonds but none of the unsecured bonds, and the groups overlap little in issuer size. Detailed guarantee contracts were unavailable, leaving the cause of the deviation unidentified. Although later issues were not used to estimate the add-on, the author had seen them before designing the test, so it was not a prospective validation.",
+          "reason": "The paper tests a rating-based curve against actual new-issue terms and quantifies both the valuation gap and how much a simple correction reduced it. A useful distinction for practitioners is that the full 23.4 bp deviation matters for price valuation, whereas 12.1 bp is the adjusted excess deviation relative to unsecured bonds. Neither figure is a causal effect of the guarantee.",
+          "tags": [
+            "Rating-based yield curves",
+            "Bank-guaranteed corporate bonds",
+            "Valuation at issuance",
+            "Credit spreads",
+            "Taiwan bond market",
+            "Debt seniority"
+          ]
+        }
+      }
+    },
+    "2612.48842": {
+      "status": "jev_excluded",
+      "jevScores": {
+        "rates": 0.03,
+        "execution": 0.04,
+        "practical": 0.04
+      },
+      "screenAnalysis": null,
+      "finalAnalysis": null
+    }
+  },
+  "usage": [
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 636,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 690,
+      "estimatedCostUsd": 2.6712e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47244v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 818,
+      "outputTokens": 911,
+      "reasoningTokens": 157,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1729,
+      "estimatedCostUsd": 0.000537,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47244v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 791,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 845,
+      "estimatedCostUsd": 3.3222e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47353v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 742,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 796,
+      "estimatedCostUsd": 3.1164e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47398v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 726,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 780,
+      "estimatedCostUsd": 3.0492e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47440v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 872,
+      "outputTokens": 830,
+      "reasoningTokens": 0,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1702,
+      "estimatedCostUsd": 0.000502,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47440v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 678,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 732,
+      "estimatedCostUsd": 2.8476e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47514v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 845,
+      "outputTokens": 885,
+      "reasoningTokens": 87,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1730,
+      "estimatedCostUsd": 0.000527,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47514v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 41747,
+      "outputTokens": 2444,
+      "reasoningTokens": 388,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 41535,
+      "totalTokens": 44191,
+      "estimatedCostUsd": 0.514806,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 50,
+      "paperIds": [
+        "2612.47514v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 798,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 852,
+      "estimatedCostUsd": 3.3516e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.47687v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 623,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 677,
+      "estimatedCostUsd": 2.6166e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.48160v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 540,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 594,
+      "estimatedCostUsd": 2.268e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.48194v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 710,
+      "outputTokens": 794,
+      "reasoningTokens": 88,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1504,
+      "estimatedCostUsd": 0.000468,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.48194v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 660,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 714,
+      "estimatedCostUsd": 2.772e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.48529v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 714,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 768,
+      "estimatedCostUsd": 2.9988e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.48816v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "screen",
+      "model": "gpt-6-luna",
+      "requestedModel": "gpt-6-luna",
+      "effort": "low",
+      "inputTokens": 851,
+      "outputTokens": 931,
+      "reasoningTokens": 106,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 0,
+      "totalTokens": 1782,
+      "estimatedCostUsd": 0.000551,
+      "pricingDate": "2026-10-03",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.48816v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 16131,
+      "outputTokens": 2629,
+      "reasoningTokens": 516,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 15919,
+      "totalTokens": 18760,
+      "estimatedCostUsd": 0.266046,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 17,
+      "paperIds": [
+        "2612.48816v1"
+      ],
+      "outcome": "completed"
+    },
+    {
+      "stage": "triage",
+      "model": "jev-1.14.0",
+      "requestedModel": "jev-1.14.0",
+      "effort": "n/a",
+      "inputTokens": 799,
+      "outputTokens": 54,
+      "reasoningTokens": null,
+      "cachedInputTokens": null,
+      "cacheWriteTokens": null,
+      "totalTokens": 853,
+      "estimatedCostUsd": 3.3558e-05,
+      "pricingDate": "2026-11-30",
+      "sourceScope": "abstract",
+      "pdfPages": null,
+      "paperIds": [
+        "2612.48842v1"
+      ],
+      "outcome": "completed"
+    }
+  ]
+}
