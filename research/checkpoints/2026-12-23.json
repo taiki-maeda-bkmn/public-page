@@ -1538,6 +1538,26 @@
         "2612.37585v1"
       ],
       "outcome": "completed"
+    },
+    {
+      "stage": "paper",
+      "model": "gpt-6.2-astra",
+      "requestedModel": "gpt-6.2-astra",
+      "effort": "high",
+      "inputTokens": 23123,
+      "outputTokens": 2152,
+      "reasoningTokens": 232,
+      "cachedInputTokens": 0,
+      "cacheWriteTokens": 22911,
+      "totalTokens": 25275,
+      "estimatedCostUsd": 0.316886,
+      "pricingDate": "2026-11-21",
+      "sourceScope": "full_text",
+      "pdfPages": 15,
+      "paperIds": [
+        "2612.37585v1"
+      ],
+      "outcome": "completed"
     }
   ]
 }
