@@ -5524,6 +5524,12 @@
           ]
         }
       ]
+    },
+    {
+      "editionId": "2027-01-01-daily-openai-01",
+      "message": "No new arXiv batch was expected under the normal announcement schedule.",
+      "sourceText": "## January 1, 2027 — Daily review\n\nNo new arXiv batch was expected under the normal announcement schedule.\n\n### Usage for this edition\n\nModel / effort / tokens: not recorded.\n\n\n**Recommended papers: None**",
+      "papers": []
     }
   ]
 }
