@@ -2,6 +2,13 @@
   "schemaVersion": 1,
   "editions": [
     {
+      "editionId": "2027-01-02-daily-openai-01",
+      "date": "2027-01-02",
+      "kind": "daily",
+      "periodEnd": null,
+      "papers": []
+    },
+    {
       "editionId": "2027-01-01-daily-openai-01",
       "date": "2027-01-01",
       "kind": "daily",
